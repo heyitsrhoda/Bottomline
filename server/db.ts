@@ -54,6 +54,9 @@ let transactions = true;
 /** What MongoDB holds right now, per collection: id → the document as JSON. */
 const saved = new Map<string, Map<string, string>>();
 let queue: Promise<void> = Promise.resolve();
+/** Writes that failed are tried again: what was last asked to be saved, how many attempts failed in a row, and why. */
+let lastData: Data | null = null, failures = 0, lastError = '', retry: ReturnType<typeof setTimeout> | null = null;
+export const writeHealth = () => ({ ok: failures === 0, failed_attempts: failures, last_error: lastError || null });
 
 export async function connect(): Promise<Data> {
   const uri = process.env.MONGODB_URI;
@@ -81,7 +84,10 @@ export async function wipe() {
 
 /** Writes every change since the last persist. Calls are queued, so writes never interleave. */
 export function persist(data: Data): Promise<void> {
+  lastData = data;
   const ops: { name: string; write: any[] }[] = [];
+  /** What this call changed in `saved`, so a failed write can be put back and found again by the next persist. */
+  const marks: { name: string; key: string; prev: string | undefined; next: string | undefined }[] = [];
   for (const name of COLLECTIONS) {
     const before = saved.get(name) ?? new Map<string, string>(), after = new Map<string, string>(), write: any[] = [];
     for (const doc of (data as any)[name] as { id: string | number }[]) {
@@ -91,10 +97,12 @@ export function persist(data: Data): Promise<void> {
       if (name === 'audit_log' && before.has(key)) { console.error(`[mongo] refused to change audit_log row ${key}`); after.set(key, before.get(key)!); continue; }
       const { id, ...rest } = JSON.parse(json);
       write.push({ replaceOne: { filter: { _id: id }, replacement: rest, upsert: true } }); after.set(key, json);
+      marks.push({ name, key, prev: before.get(key), next: json });
     }
     for (const key of before.keys()) if (!after.has(key)) {
       if (name === 'audit_log') { console.error(`[mongo] refused to delete audit_log row ${key}`); after.set(key, before.get(key)!); continue; }
       write.push({ deleteOne: { filter: { _id: JSON.parse(before.get(key)!).id } } });
+      marks.push({ name, key, prev: before.get(key), next: undefined });
     }
     if (write.length) ops.push({ name, write });
     saved.set(name, after);
@@ -104,7 +112,7 @@ export function persist(data: Data): Promise<void> {
     const run = async (session?: any) => { for (const o of ops) await mdb.collection(o.name).bulkWrite(o.write, { session, ordered: true }); };
     if (transactions) {
       const session = mongo!.startSession();
-      try { await session.withTransaction(() => run(session)); return; }
+      try { await session.withTransaction(() => run(session)); failures = 0; lastError = ''; return; }
       catch (e: any) {
         if (e?.code !== 20 && !/replica set|Transaction numbers/i.test(String(e?.message))) throw e;
         transactions = false;
@@ -112,6 +120,14 @@ export function persist(data: Data): Promise<void> {
       } finally { await session.endSession(); }
     }
     await run();
-  }).catch((e) => { console.error('[mongo] write failed:', e.message); });
+    failures = 0; lastError = '';
+  }).catch((e) => {
+    // Nothing is lost: memory still holds the change. Forget that it was "saved", so the next persist writes it
+    // again, and schedule that persist (1 s, 2 s, 4 s ... up to 30 s) in case nothing else triggers one.
+    for (const k of marks) { const map = saved.get(k.name); if (map && map.get(k.key) === k.next) { if (k.prev === undefined) map.delete(k.key); else map.set(k.key, k.prev); } }
+    failures++; lastError = String(e?.message ?? e);
+    console.error(`[mongo] write failed (attempt ${failures}), will retry: ${lastError}`);
+    if (!retry) { retry = setTimeout(() => { retry = null; if (lastData) void persist(lastData); }, Math.min(30_000, 1000 * 2 ** (failures - 1))); retry.unref?.(); }
+  });
   return queue;
 }
