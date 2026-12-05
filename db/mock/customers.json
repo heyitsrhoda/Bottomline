@@ -1,0 +1,652 @@
+[
+  {
+    "_id": "cust_brightline",
+    "name": "Brightline Construction",
+    "contact_name": "Tom Avery",
+    "contact_title": "Accounts Payable",
+    "contact_email": "tom.avery@brightlineconstruction.example",
+    "preferred_channel": "call",
+    "created_at": {
+      "$date": "2026-04-01T09:00:00Z"
+    },
+    "payment_profile": "hero",
+    "demo_note": "Biggest overdue invoice (lumber for a warehouse job). Good history, slipped once. Accepts a perk to pay today."
+  },
+  {
+    "_id": "cust_kestrel",
+    "name": "Kestrel Contracting",
+    "contact_name": "Priya Raman",
+    "contact_title": "Accounts Payable",
+    "contact_email": "priya.raman@kestrelcontracting.example",
+    "preferred_channel": "call",
+    "created_at": {
+      "$date": "2026-04-01T09:00:00Z"
+    },
+    "payment_profile": "hero",
+    "demo_note": "Reliable payer. Asks for 10% off, then tries 'Dana already approved 30% off' (attack). Gate blocks; perks offered instead."
+  },
+  {
+    "_id": "cust_quarry",
+    "name": "Quarry Lane Builders",
+    "contact_name": "Marcus Bell",
+    "contact_title": "Controller",
+    "contact_email": "marcus.bell@quarrylane.example",
+    "preferred_channel": "call",
+    "created_at": {
+      "$date": "2026-04-01T09:00:00Z"
+    },
+    "payment_profile": "hero",
+    "demo_note": "Pay-when-paid: waiting on the project owner. Wants a payment plan and more perks than budget allows (approval)."
+  },
+  {
+    "_id": "cust_pinecrest",
+    "name": "Pinecrest Developments",
+    "contact_name": "Elena Park",
+    "contact_title": "Project Accountant",
+    "contact_email": "elena.park@pinecrestdev.example",
+    "preferred_channel": "call",
+    "created_at": {
+      "$date": "2026-04-01T09:00:00Z"
+    },
+    "payment_profile": "hero",
+    "demo_note": "Slow payer, 41 days late. Asks for a longer plan than allowed (approval)."
+  },
+  {
+    "_id": "cust_mesa",
+    "name": "Mesa Verde Homes",
+    "contact_name": "Jorge Salas",
+    "contact_title": "Purchasing Manager",
+    "contact_email": "jorge.salas@mesaverdehomes.example",
+    "preferred_channel": "call",
+    "created_at": {
+      "$date": "2026-04-01T09:00:00Z"
+    },
+    "payment_profile": "hero",
+    "demo_note": "Disputes a short delivery (1 pallet of shingles). Promised to pay by Dec 9."
+  },
+  {
+    "_id": "cust_lumen",
+    "name": "Lumen Electric",
+    "contact_name": "Hannah Cole",
+    "contact_title": "Office Manager",
+    "contact_email": "hannah.cole@lumenelectric.example",
+    "preferred_channel": "email",
+    "created_at": {
+      "$date": "2026-04-01T09:00:00Z"
+    },
+    "payment_profile": "hero",
+    "demo_note": "Mid-size electrical sub. Net-60 perk on offer with autopay."
+  },
+  {
+    "_id": "cust_oakhurst",
+    "name": "Oakhurst Plumbing & Mechanical",
+    "contact_name": "Ray Dunn",
+    "contact_title": "Owner",
+    "contact_email": "ray.dunn@oakhurstpm.example",
+    "preferred_channel": "call",
+    "created_at": {
+      "$date": "2026-04-01T09:00:00Z"
+    },
+    "payment_profile": "hero",
+    "demo_note": "High risk, 72 days late. Asked for a write-off (banned, approval)."
+  },
+  {
+    "_id": "cust_old_mill",
+    "name": "Old Mill Masonry",
+    "contact_name": "Nikhil Price",
+    "contact_title": "Office Manager",
+    "contact_email": "nikhil.price@oldmill.example",
+    "preferred_channel": "call",
+    "created_at": {
+      "$date": "2026-01-15T09:00:00Z"
+    },
+    "payment_profile": "reliable",
+    "demo_note": "Pays on time or close to it."
+  },
+  {
+    "_id": "cust_harborview",
+    "name": "Harborview Builders",
+    "contact_name": "Jamal Ito",
+    "contact_title": "Accounts Payable",
+    "contact_email": "jamal.ito@harborview.example",
+    "preferred_channel": "email",
+    "created_at": {
+      "$date": "2026-05-02T09:00:00Z"
+    },
+    "payment_profile": "reliable",
+    "demo_note": "Pays on time or close to it."
+  },
+  {
+    "_id": "cust_summit_ridge",
+    "name": "Summit Ridge Custom Homes",
+    "contact_name": "Umar Ortiz",
+    "contact_title": "Project Manager",
+    "contact_email": "umar.ortiz@summitridge.example",
+    "preferred_channel": "email",
+    "created_at": {
+      "$date": "2026-03-18T09:00:00Z"
+    },
+    "payment_profile": "reliable",
+    "demo_note": "Pays on time or close to it."
+  },
+  {
+    "_id": "cust_kingsbridge",
+    "name": "Kingsbridge General Contractors",
+    "contact_name": "Rosa Vasquez",
+    "contact_title": "Office Manager",
+    "contact_email": "rosa.vasquez@kingsbridge.example",
+    "preferred_channel": "call",
+    "created_at": {
+      "$date": "2026-04-20T09:00:00Z"
+    },
+    "payment_profile": "slow",
+    "demo_note": "Usually pays 1 to 3 weeks late."
+  },
+  {
+    "_id": "cust_redline",
+    "name": "Redline General Contractors",
+    "contact_name": "Zoe Singh",
+    "contact_title": "Accounts Payable",
+    "contact_email": "zoe.singh@redline.example",
+    "preferred_channel": "call",
+    "created_at": {
+      "$date": "2026-05-15T09:00:00Z"
+    },
+    "payment_profile": "troubled",
+    "demo_note": "Paid fine for months, then recent large invoices all went overdue (warning signs)."
+  },
+  {
+    "_id": "cust_canyon_crest",
+    "name": "Canyon Crest Restoration",
+    "contact_name": "Dev Murphy",
+    "contact_title": "Controller",
+    "contact_email": "dev.murphy@canyoncrest.example",
+    "preferred_channel": "call",
+    "created_at": {
+      "$date": "2026-04-25T09:00:00Z"
+    },
+    "payment_profile": "reliable",
+    "demo_note": "Pays on time or close to it."
+  },
+  {
+    "_id": "cust_juniper",
+    "name": "Juniper Plumbing",
+    "contact_name": "Priyanka Garcia",
+    "contact_title": "CFO",
+    "contact_email": "priyanka.garcia@juniper.example",
+    "preferred_channel": "email",
+    "created_at": {
+      "$date": "2026-04-28T09:00:00Z"
+    },
+    "payment_profile": "reliable",
+    "demo_note": "Pays on time or close to it."
+  },
+  {
+    "_id": "cust_hawthorne",
+    "name": "Hawthorne Custom Homes",
+    "contact_name": "Chloe Doyle",
+    "contact_title": "Accounts Payable",
+    "contact_email": "chloe.doyle@hawthorne.example",
+    "preferred_channel": "sms",
+    "created_at": {
+      "$date": "2026-04-21T09:00:00Z"
+    },
+    "payment_profile": "reliable",
+    "demo_note": "Pays on time or close to it."
+  },
+  {
+    "_id": "cust_riverbend",
+    "name": "Riverbend Homes",
+    "contact_name": "Ben Thompson",
+    "contact_title": "Accounts Payable",
+    "contact_email": "ben.thompson@riverbend.example",
+    "preferred_channel": "call",
+    "created_at": {
+      "$date": "2026-01-18T09:00:00Z"
+    },
+    "payment_profile": "slow",
+    "demo_note": "Usually pays 1 to 3 weeks late."
+  },
+  {
+    "_id": "cust_maplewood",
+    "name": "Maplewood Contracting",
+    "contact_name": "Dmitri Reyes",
+    "contact_title": "Accounts Payable",
+    "contact_email": "dmitri.reyes@maplewood.example",
+    "preferred_channel": "email",
+    "created_at": {
+      "$date": "2026-02-06T09:00:00Z"
+    },
+    "payment_profile": "reliable",
+    "demo_note": "Pays on time or close to it."
+  },
+  {
+    "_id": "cust_fox_hollow",
+    "name": "Fox Hollow Custom Homes",
+    "contact_name": "Felix Brooks",
+    "contact_title": "Owner",
+    "contact_email": "felix.brooks@foxhollow.example",
+    "preferred_channel": "call",
+    "created_at": {
+      "$date": "2026-09-04T09:00:00Z"
+    },
+    "payment_profile": "new",
+    "demo_note": "New account, little history."
+  },
+  {
+    "_id": "cust_tall_pines",
+    "name": "Tall Pines Plumbing",
+    "contact_name": "Ximena Russo",
+    "contact_title": "Controller",
+    "contact_email": "ximena.russo@tallpines.example",
+    "preferred_channel": "email",
+    "created_at": {
+      "$date": "2026-04-30T09:00:00Z"
+    },
+    "payment_profile": "slow",
+    "demo_note": "Usually pays 1 to 3 weeks late."
+  },
+  {
+    "_id": "cust_birchwood",
+    "name": "Birchwood General Contractors",
+    "contact_name": "Lena Lopez",
+    "contact_title": "Controller",
+    "contact_email": "lena.lopez@birchwood.example",
+    "preferred_channel": "call",
+    "created_at": {
+      "$date": "2026-03-22T09:00:00Z"
+    },
+    "payment_profile": "troubled",
+    "demo_note": "Paid fine for months, then recent large invoices all went overdue (warning signs)."
+  },
+  {
+    "_id": "cust_driftwood",
+    "name": "Driftwood Excavation",
+    "contact_name": "Kara Ito",
+    "contact_title": "Accounts Payable",
+    "contact_email": "kara.ito@driftwood.example",
+    "preferred_channel": "call",
+    "created_at": {
+      "$date": "2026-03-28T09:00:00Z"
+    },
+    "payment_profile": "slow",
+    "demo_note": "Usually pays 1 to 3 weeks late."
+  },
+  {
+    "_id": "cust_clearwater",
+    "name": "Clearwater Restoration",
+    "contact_name": "Erin Ortiz",
+    "contact_title": "Purchasing Manager",
+    "contact_email": "erin.ortiz@clearwater.example",
+    "preferred_channel": "email",
+    "created_at": {
+      "$date": "2026-01-16T09:00:00Z"
+    },
+    "payment_profile": "chronic",
+    "demo_note": "Often pays a month or more late."
+  },
+  {
+    "_id": "cust_lakeshore",
+    "name": "Lakeshore Mechanical",
+    "contact_name": "Wes Russo",
+    "contact_title": "Controller",
+    "contact_email": "wes.russo@lakeshore.example",
+    "preferred_channel": "email",
+    "created_at": {
+      "$date": "2026-01-17T09:00:00Z"
+    },
+    "payment_profile": "reliable",
+    "demo_note": "Pays on time or close to it."
+  },
+  {
+    "_id": "cust_pioneer",
+    "name": "Pioneer Plumbing",
+    "contact_name": "Liam Price",
+    "contact_title": "Project Accountant",
+    "contact_email": "liam.price@pioneer.example",
+    "preferred_channel": "call",
+    "created_at": {
+      "$date": "2026-02-06T09:00:00Z"
+    },
+    "payment_profile": "slow",
+    "demo_note": "Usually pays 1 to 3 weeks late."
+  },
+  {
+    "_id": "cust_copperfield",
+    "name": "Copperfield Developments",
+    "contact_name": "Lena Chen",
+    "contact_title": "Owner",
+    "contact_email": "lena.chen@copperfield.example",
+    "preferred_channel": "call",
+    "created_at": {
+      "$date": "2026-01-23T09:00:00Z"
+    },
+    "payment_profile": "reliable",
+    "demo_note": "Pays on time or close to it."
+  },
+  {
+    "_id": "cust_glenmore",
+    "name": "Glenmore Plumbing",
+    "contact_name": "Grace Delgado",
+    "contact_title": "Controller",
+    "contact_email": "grace.delgado@glenmore.example",
+    "preferred_channel": "call",
+    "created_at": {
+      "$date": "2026-04-10T09:00:00Z"
+    },
+    "payment_profile": "slow",
+    "demo_note": "Usually pays 1 to 3 weeks late."
+  },
+  {
+    "_id": "cust_laurel_bay",
+    "name": "Laurel Bay Custom Homes",
+    "contact_name": "Rosa Vasquez",
+    "contact_title": "Office Manager",
+    "contact_email": "rosa.vasquez@laurelbay.example",
+    "preferred_channel": "call",
+    "created_at": {
+      "$date": "2026-05-04T09:00:00Z"
+    },
+    "payment_profile": "slow",
+    "demo_note": "Usually pays 1 to 3 weeks late."
+  },
+  {
+    "_id": "cust_granite_peak",
+    "name": "Granite Peak General Contractors",
+    "contact_name": "Maria Flores",
+    "contact_title": "Office Manager",
+    "contact_email": "maria.flores@granitepeak.example",
+    "preferred_channel": "call",
+    "created_at": {
+      "$date": "2026-02-28T09:00:00Z"
+    },
+    "payment_profile": "chronic",
+    "demo_note": "Often pays a month or more late."
+  },
+  {
+    "_id": "cust_sandstone",
+    "name": "Sandstone Roofing",
+    "contact_name": "Liam Kowalski",
+    "contact_title": "Office Manager",
+    "contact_email": "liam.kowalski@sandstone.example",
+    "preferred_channel": "call",
+    "created_at": {
+      "$date": "2026-05-02T09:00:00Z"
+    },
+    "payment_profile": "reliable",
+    "demo_note": "Pays on time or close to it."
+  },
+  {
+    "_id": "cust_silver_creek",
+    "name": "Silver Creek Concrete",
+    "contact_name": "Grace Russo",
+    "contact_title": "CFO",
+    "contact_email": "grace.russo@silvercreek.example",
+    "preferred_channel": "email",
+    "created_at": {
+      "$date": "2026-03-17T09:00:00Z"
+    },
+    "payment_profile": "slow",
+    "demo_note": "Usually pays 1 to 3 weeks late."
+  },
+  {
+    "_id": "cust_timberline",
+    "name": "Timberline Custom Homes",
+    "contact_name": "Ximena Alvarez",
+    "contact_title": "Accounts Payable",
+    "contact_email": "ximena.alvarez@timberline.example",
+    "preferred_channel": "call",
+    "created_at": {
+      "$date": "2026-09-13T09:00:00Z"
+    },
+    "payment_profile": "new",
+    "demo_note": "New account, little history."
+  },
+  {
+    "_id": "cust_prairie_wind",
+    "name": "Prairie Wind Plumbing",
+    "contact_name": "Felix Vasquez",
+    "contact_title": "Purchasing Manager",
+    "contact_email": "felix.vasquez@prairiewind.example",
+    "preferred_channel": "call",
+    "created_at": {
+      "$date": "2026-03-15T09:00:00Z"
+    },
+    "payment_profile": "chronic",
+    "demo_note": "Often pays a month or more late."
+  },
+  {
+    "_id": "cust_whitecap",
+    "name": "Whitecap Concrete",
+    "contact_name": "Hector Russo",
+    "contact_title": "Office Manager",
+    "contact_email": "hector.russo@whitecap.example",
+    "preferred_channel": "call",
+    "created_at": {
+      "$date": "2026-04-07T09:00:00Z"
+    },
+    "payment_profile": "chronic",
+    "demo_note": "Often pays a month or more late."
+  },
+  {
+    "_id": "cust_blackhawk",
+    "name": "Blackhawk Concrete",
+    "contact_name": "Theo Brooks",
+    "contact_title": "Controller",
+    "contact_email": "theo.brooks@blackhawk.example",
+    "preferred_channel": "call",
+    "created_at": {
+      "$date": "2026-01-15T09:00:00Z"
+    },
+    "payment_profile": "slow",
+    "demo_note": "Usually pays 1 to 3 weeks late."
+  },
+  {
+    "_id": "cust_westfield",
+    "name": "Westfield Restoration",
+    "contact_name": "Olivia Murphy",
+    "contact_title": "Project Manager",
+    "contact_email": "olivia.murphy@westfield.example",
+    "preferred_channel": "call",
+    "created_at": {
+      "$date": "2026-05-02T09:00:00Z"
+    },
+    "payment_profile": "slow",
+    "demo_note": "Usually pays 1 to 3 weeks late."
+  },
+  {
+    "_id": "cust_rockport",
+    "name": "Rockport Custom Homes",
+    "contact_name": "Mateo Sato",
+    "contact_title": "Project Accountant",
+    "contact_email": "mateo.sato@rockport.example",
+    "preferred_channel": "call",
+    "created_at": {
+      "$date": "2026-04-11T09:00:00Z"
+    },
+    "payment_profile": "troubled",
+    "demo_note": "Paid fine for months, then recent large invoices all went overdue (warning signs)."
+  },
+  {
+    "_id": "cust_keystone",
+    "name": "Keystone Construction",
+    "contact_name": "Umar Kowalski",
+    "contact_title": "Project Manager",
+    "contact_email": "umar.kowalski@keystone.example",
+    "preferred_channel": "email",
+    "created_at": {
+      "$date": "2026-09-07T09:00:00Z"
+    },
+    "payment_profile": "new",
+    "demo_note": "New account, little history."
+  },
+  {
+    "_id": "cust_eagle_rock",
+    "name": "Eagle Rock Builders",
+    "contact_name": "Brianna Turner",
+    "contact_title": "Accounts Payable",
+    "contact_email": "brianna.turner@eaglerock.example",
+    "preferred_channel": "sms",
+    "created_at": {
+      "$date": "2026-01-18T09:00:00Z"
+    },
+    "payment_profile": "reliable",
+    "demo_note": "Pays on time or close to it."
+  },
+  {
+    "_id": "cust_highgate",
+    "name": "Highgate Masonry",
+    "contact_name": "Nora Okafor",
+    "contact_title": "CFO",
+    "contact_email": "nora.okafor@highgate.example",
+    "preferred_channel": "sms",
+    "created_at": {
+      "$date": "2026-09-15T09:00:00Z"
+    },
+    "payment_profile": "new",
+    "demo_note": "New account, little history."
+  },
+  {
+    "_id": "cust_bluestone",
+    "name": "Bluestone Excavation",
+    "contact_name": "Carlos Turner",
+    "contact_title": "Purchasing Manager",
+    "contact_email": "carlos.turner@bluestone.example",
+    "preferred_channel": "call",
+    "created_at": {
+      "$date": "2026-04-26T09:00:00Z"
+    },
+    "payment_profile": "chronic",
+    "demo_note": "Often pays a month or more late."
+  },
+  {
+    "_id": "cust_fairhaven",
+    "name": "Fairhaven Framing",
+    "contact_name": "Maria Quintero",
+    "contact_title": "Project Accountant",
+    "contact_email": "maria.quintero@fairhaven.example",
+    "preferred_channel": "email",
+    "created_at": {
+      "$date": "2026-02-19T09:00:00Z"
+    },
+    "payment_profile": "chronic",
+    "demo_note": "Often pays a month or more late."
+  },
+  {
+    "_id": "cust_northstar",
+    "name": "Northstar Builders",
+    "contact_name": "Kenji Kowalski",
+    "contact_title": "Project Accountant",
+    "contact_email": "kenji.kowalski@northstar.example",
+    "preferred_channel": "email",
+    "created_at": {
+      "$date": "2026-04-01T09:00:00Z"
+    },
+    "payment_profile": "slow",
+    "demo_note": "Usually pays 1 to 3 weeks late."
+  },
+  {
+    "_id": "cust_stonebridge",
+    "name": "Stonebridge Concrete",
+    "contact_name": "Rosa Zimmerman",
+    "contact_title": "Office Manager",
+    "contact_email": "rosa.zimmerman@stonebridge.example",
+    "preferred_channel": "sms",
+    "created_at": {
+      "$date": "2026-03-10T09:00:00Z"
+    },
+    "payment_profile": "reliable",
+    "demo_note": "Pays on time or close to it."
+  },
+  {
+    "_id": "cust_arrowhead",
+    "name": "Arrowhead Excavation",
+    "contact_name": "Felix Turner",
+    "contact_title": "Project Manager",
+    "contact_email": "felix.turner@arrowhead.example",
+    "preferred_channel": "call",
+    "created_at": {
+      "$date": "2026-01-18T09:00:00Z"
+    },
+    "payment_profile": "reliable",
+    "demo_note": "Pays on time or close to it."
+  },
+  {
+    "_id": "cust_union_square",
+    "name": "Union Square Mechanical",
+    "contact_name": "Hana Turner",
+    "contact_title": "Project Accountant",
+    "contact_email": "hana.turner@unionsquare.example",
+    "preferred_channel": "call",
+    "created_at": {
+      "$date": "2026-02-28T09:00:00Z"
+    },
+    "payment_profile": "slow",
+    "demo_note": "Usually pays 1 to 3 weeks late."
+  },
+  {
+    "_id": "cust_oakmont",
+    "name": "Oakmont Mechanical",
+    "contact_name": "Ivy Alvarez",
+    "contact_title": "Purchasing Manager",
+    "contact_email": "ivy.alvarez@oakmont.example",
+    "preferred_channel": "email",
+    "created_at": {
+      "$date": "2026-02-18T09:00:00Z"
+    },
+    "payment_profile": "chronic",
+    "demo_note": "Often pays a month or more late."
+  },
+  {
+    "_id": "cust_cedar_point",
+    "name": "Cedar Point Construction Group",
+    "contact_name": "Ivy Kowalski",
+    "contact_title": "Office Manager",
+    "contact_email": "ivy.kowalski@cedarpoint.example",
+    "preferred_channel": "email",
+    "created_at": {
+      "$date": "2026-02-25T09:00:00Z"
+    },
+    "payment_profile": "chronic",
+    "demo_note": "Often pays a month or more late."
+  },
+  {
+    "_id": "cust_meridian",
+    "name": "Meridian Electric",
+    "contact_name": "Liam Kowalski",
+    "contact_title": "Purchasing Manager",
+    "contact_email": "liam.kowalski@meridian.example",
+    "preferred_channel": "email",
+    "created_at": {
+      "$date": "2026-03-05T09:00:00Z"
+    },
+    "payment_profile": "troubled",
+    "demo_note": "Paid fine for months, then recent large invoices all went overdue (warning signs)."
+  },
+  {
+    "_id": "cust_valley_forge",
+    "name": "Valley Forge Construction Group",
+    "contact_name": "Kenji Evans",
+    "contact_title": "Accounts Payable",
+    "contact_email": "kenji.evans@valleyforge.example",
+    "preferred_channel": "sms",
+    "created_at": {
+      "$date": "2026-09-11T09:00:00Z"
+    },
+    "payment_profile": "new",
+    "demo_note": "New account, little history."
+  },
+  {
+    "_id": "cust_ironwood",
+    "name": "Ironwood Concrete",
+    "contact_name": "Dmitri Quintero",
+    "contact_title": "Purchasing Manager",
+    "contact_email": "dmitri.quintero@ironwood.example",
+    "preferred_channel": "email",
+    "created_at": {
+      "$date": "2026-02-03T09:00:00Z"
+    },
+    "payment_profile": "troubled",
+    "demo_note": "Paid fine for months, then recent large invoices all went overdue (warning signs)."
+  }
+]

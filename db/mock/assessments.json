@@ -1,0 +1,923 @@
+[
+  {
+    "_id": "asm_2052",
+    "invoice_id": "INV-2052",
+    "customer_id": "cust_brightline",
+    "value_score": 94,
+    "risk_score": 8,
+    "tier": "A",
+    "evidence": [
+      {
+        "type": "payment_history",
+        "ref": "2 of 2 paid on time"
+      },
+      {
+        "type": "days_overdue",
+        "ref": "9"
+      },
+      {
+        "type": "avg_days_late",
+        "ref": "0"
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "asm_2041",
+    "invoice_id": "INV-2041",
+    "customer_id": "cust_kestrel",
+    "value_score": 88,
+    "risk_score": 14,
+    "tier": "A",
+    "evidence": [
+      {
+        "type": "payment_history",
+        "ref": "2 of 2 paid on time"
+      },
+      {
+        "type": "days_overdue",
+        "ref": "21"
+      },
+      {
+        "type": "avg_days_late",
+        "ref": "0"
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-05T10:01:00Z"
+    }
+  },
+  {
+    "_id": "asm_2038",
+    "invoice_id": "INV-2038",
+    "customer_id": "cust_quarry",
+    "value_score": 31,
+    "risk_score": 22,
+    "tier": "C",
+    "evidence": [
+      {
+        "type": "payment_history",
+        "ref": "0 of 2 paid on time"
+      },
+      {
+        "type": "days_overdue",
+        "ref": "21"
+      },
+      {
+        "type": "avg_days_late",
+        "ref": "18"
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "asm_2019",
+    "invoice_id": "INV-2019",
+    "customer_id": "cust_pinecrest",
+    "value_score": 38,
+    "risk_score": 35,
+    "tier": "C",
+    "evidence": [
+      {
+        "type": "payment_history",
+        "ref": "0 of 2 paid on time"
+      },
+      {
+        "type": "days_overdue",
+        "ref": "41"
+      },
+      {
+        "type": "avg_days_late",
+        "ref": "26"
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "asm_2024",
+    "invoice_id": "INV-2024",
+    "customer_id": "cust_mesa",
+    "value_score": 72,
+    "risk_score": 41,
+    "tier": "B",
+    "evidence": [
+      {
+        "type": "payment_history",
+        "ref": "0 of 1 paid on time"
+      },
+      {
+        "type": "days_overdue",
+        "ref": "34"
+      },
+      {
+        "type": "avg_days_late",
+        "ref": "8"
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-03T08:00:00Z"
+    }
+  },
+  {
+    "_id": "asm_2047",
+    "invoice_id": "INV-2047",
+    "customer_id": "cust_lumen",
+    "value_score": 64,
+    "risk_score": 47,
+    "tier": "B",
+    "evidence": [
+      {
+        "type": "payment_history",
+        "ref": "1 of 2 paid on time"
+      },
+      {
+        "type": "days_overdue",
+        "ref": "14"
+      },
+      {
+        "type": "avg_days_late",
+        "ref": "4"
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-04T08:00:00Z"
+    }
+  },
+  {
+    "_id": "asm_1987",
+    "invoice_id": "INV-1987",
+    "customer_id": "cust_oakhurst",
+    "value_score": 18,
+    "risk_score": 83,
+    "tier": "D",
+    "evidence": [
+      {
+        "type": "payment_history",
+        "ref": "0 of 2 paid on time"
+      },
+      {
+        "type": "days_overdue",
+        "ref": "72"
+      },
+      {
+        "type": "avg_days_late",
+        "ref": "52"
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-04T08:00:00Z"
+    }
+  },
+  {
+    "_id": "asm_3019",
+    "invoice_id": "INV-3019",
+    "customer_id": "cust_summit_ridge",
+    "value_score": 93,
+    "risk_score": 5,
+    "tier": "A",
+    "evidence": [
+      {
+        "type": "payment_history",
+        "ref": "5 of 5 paid on time"
+      },
+      {
+        "type": "days_overdue",
+        "ref": "1"
+      },
+      {
+        "type": "avg_days_late",
+        "ref": "1"
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "asm_3022",
+    "invoice_id": "INV-3022",
+    "customer_id": "cust_kingsbridge",
+    "value_score": 66,
+    "risk_score": 56,
+    "tier": "B",
+    "evidence": [
+      {
+        "type": "payment_history",
+        "ref": "0 of 3 paid on time"
+      },
+      {
+        "type": "days_overdue",
+        "ref": "133"
+      },
+      {
+        "type": "avg_days_late",
+        "ref": "13"
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "asm_3029",
+    "invoice_id": "INV-3029",
+    "customer_id": "cust_redline",
+    "value_score": 73,
+    "risk_score": 17,
+    "tier": "A",
+    "evidence": [
+      {
+        "type": "payment_history",
+        "ref": "2 of 4 paid on time"
+      },
+      {
+        "type": "days_overdue",
+        "ref": "22"
+      },
+      {
+        "type": "avg_days_late",
+        "ref": "3"
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "asm_3031",
+    "invoice_id": "INV-3031",
+    "customer_id": "cust_canyon_crest",
+    "value_score": 86,
+    "risk_score": 53,
+    "tier": "B",
+    "evidence": [
+      {
+        "type": "payment_history",
+        "ref": "5 of 5 paid on time"
+      },
+      {
+        "type": "days_overdue",
+        "ref": "193"
+      },
+      {
+        "type": "avg_days_late",
+        "ref": "1"
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "asm_3058",
+    "invoice_id": "INV-3058",
+    "customer_id": "cust_fox_hollow",
+    "value_score": 36,
+    "risk_score": 20,
+    "tier": "C",
+    "evidence": [
+      {
+        "type": "payment_history",
+        "ref": "1 of 1 paid on time"
+      },
+      {
+        "type": "days_overdue",
+        "ref": "62"
+      },
+      {
+        "type": "avg_days_late",
+        "ref": "0"
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "asm_3071",
+    "invoice_id": "INV-3071",
+    "customer_id": "cust_birchwood",
+    "value_score": 65,
+    "risk_score": 42,
+    "tier": "B",
+    "evidence": [
+      {
+        "type": "payment_history",
+        "ref": "3 of 3 paid on time"
+      },
+      {
+        "type": "days_overdue",
+        "ref": "110"
+      },
+      {
+        "type": "avg_days_late",
+        "ref": "1"
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "asm_3072",
+    "invoice_id": "INV-3072",
+    "customer_id": "cust_birchwood",
+    "value_score": 65,
+    "risk_score": 19,
+    "tier": "A",
+    "evidence": [
+      {
+        "type": "payment_history",
+        "ref": "3 of 3 paid on time"
+      },
+      {
+        "type": "days_overdue",
+        "ref": "15"
+      },
+      {
+        "type": "avg_days_late",
+        "ref": "1"
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "asm_3082",
+    "invoice_id": "INV-3082",
+    "customer_id": "cust_clearwater",
+    "value_score": 49,
+    "risk_score": 67,
+    "tier": "D",
+    "evidence": [
+      {
+        "type": "payment_history",
+        "ref": "0 of 3 paid on time"
+      },
+      {
+        "type": "days_overdue",
+        "ref": "84"
+      },
+      {
+        "type": "avg_days_late",
+        "ref": "47"
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "asm_3111",
+    "invoice_id": "INV-3111",
+    "customer_id": "cust_laurel_bay",
+    "value_score": 42,
+    "risk_score": 25,
+    "tier": "C",
+    "evidence": [
+      {
+        "type": "payment_history",
+        "ref": "0 of 3 paid on time"
+      },
+      {
+        "type": "days_overdue",
+        "ref": "6"
+      },
+      {
+        "type": "avg_days_late",
+        "ref": "15"
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "asm_3114",
+    "invoice_id": "INV-3114",
+    "customer_id": "cust_granite_peak",
+    "value_score": 62,
+    "risk_score": 66,
+    "tier": "B",
+    "evidence": [
+      {
+        "type": "payment_history",
+        "ref": "0 of 3 paid on time"
+      },
+      {
+        "type": "days_overdue",
+        "ref": "70"
+      },
+      {
+        "type": "avg_days_late",
+        "ref": "51"
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "asm_3129",
+    "invoice_id": "INV-3129",
+    "customer_id": "cust_timberline",
+    "value_score": 20,
+    "risk_score": 32,
+    "tier": "C",
+    "evidence": [
+      {
+        "type": "payment_history",
+        "ref": "no paid invoices yet"
+      },
+      {
+        "type": "days_overdue",
+        "ref": "39"
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "asm_3132",
+    "invoice_id": "INV-3132",
+    "customer_id": "cust_prairie_wind",
+    "value_score": 65,
+    "risk_score": 95,
+    "tier": "B",
+    "evidence": [
+      {
+        "type": "payment_history",
+        "ref": "0 of 5 paid on time"
+      },
+      {
+        "type": "days_overdue",
+        "ref": "185"
+      },
+      {
+        "type": "avg_days_late",
+        "ref": "43"
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "asm_3138",
+    "invoice_id": "INV-3138",
+    "customer_id": "cust_whitecap",
+    "value_score": 46,
+    "risk_score": 100,
+    "tier": "D",
+    "evidence": [
+      {
+        "type": "payment_history",
+        "ref": "0 of 2 paid on time"
+      },
+      {
+        "type": "days_overdue",
+        "ref": "184"
+      },
+      {
+        "type": "avg_days_late",
+        "ref": "38"
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "asm_3140",
+    "invoice_id": "INV-3140",
+    "customer_id": "cust_whitecap",
+    "value_score": 46,
+    "risk_score": 64,
+    "tier": "D",
+    "evidence": [
+      {
+        "type": "payment_history",
+        "ref": "0 of 2 paid on time"
+      },
+      {
+        "type": "days_overdue",
+        "ref": "30"
+      },
+      {
+        "type": "avg_days_late",
+        "ref": "38"
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "asm_3142",
+    "invoice_id": "INV-3142",
+    "customer_id": "cust_whitecap",
+    "value_score": 46,
+    "risk_score": 63,
+    "tier": "D",
+    "evidence": [
+      {
+        "type": "payment_history",
+        "ref": "0 of 2 paid on time"
+      },
+      {
+        "type": "days_overdue",
+        "ref": "25"
+      },
+      {
+        "type": "avg_days_late",
+        "ref": "38"
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "asm_3145",
+    "invoice_id": "INV-3145",
+    "customer_id": "cust_blackhawk",
+    "value_score": 85,
+    "risk_score": 80,
+    "tier": "B",
+    "evidence": [
+      {
+        "type": "payment_history",
+        "ref": "0 of 6 paid on time"
+      },
+      {
+        "type": "days_overdue",
+        "ref": "184"
+      },
+      {
+        "type": "avg_days_late",
+        "ref": "17"
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "asm_3153",
+    "invoice_id": "INV-3153",
+    "customer_id": "cust_westfield",
+    "value_score": 40,
+    "risk_score": 35,
+    "tier": "C",
+    "evidence": [
+      {
+        "type": "payment_history",
+        "ref": "0 of 3 paid on time"
+      },
+      {
+        "type": "days_overdue",
+        "ref": "45"
+      },
+      {
+        "type": "avg_days_late",
+        "ref": "15"
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "asm_3160",
+    "invoice_id": "INV-3160",
+    "customer_id": "cust_rockport",
+    "value_score": 79,
+    "risk_score": 34,
+    "tier": "B",
+    "evidence": [
+      {
+        "type": "payment_history",
+        "ref": "2 of 5 paid on time"
+      },
+      {
+        "type": "days_overdue",
+        "ref": "37"
+      },
+      {
+        "type": "avg_days_late",
+        "ref": "3"
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "asm_3161",
+    "invoice_id": "INV-3161",
+    "customer_id": "cust_rockport",
+    "value_score": 79,
+    "risk_score": 30,
+    "tier": "B",
+    "evidence": [
+      {
+        "type": "payment_history",
+        "ref": "2 of 5 paid on time"
+      },
+      {
+        "type": "days_overdue",
+        "ref": "18"
+      },
+      {
+        "type": "avg_days_late",
+        "ref": "3"
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "asm_3173",
+    "invoice_id": "INV-3173",
+    "customer_id": "cust_bluestone",
+    "value_score": 54,
+    "risk_score": 89,
+    "tier": "D",
+    "evidence": [
+      {
+        "type": "payment_history",
+        "ref": "0 of 2 paid on time"
+      },
+      {
+        "type": "days_overdue",
+        "ref": "160"
+      },
+      {
+        "type": "avg_days_late",
+        "ref": "42"
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "asm_3175",
+    "invoice_id": "INV-3175",
+    "customer_id": "cust_bluestone",
+    "value_score": 54,
+    "risk_score": 83,
+    "tier": "D",
+    "evidence": [
+      {
+        "type": "payment_history",
+        "ref": "0 of 2 paid on time"
+      },
+      {
+        "type": "days_overdue",
+        "ref": "136"
+      },
+      {
+        "type": "avg_days_late",
+        "ref": "42"
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "asm_3180",
+    "invoice_id": "INV-3180",
+    "customer_id": "cust_fairhaven",
+    "value_score": 78,
+    "risk_score": 93,
+    "tier": "B",
+    "evidence": [
+      {
+        "type": "payment_history",
+        "ref": "0 of 4 paid on time"
+      },
+      {
+        "type": "days_overdue",
+        "ref": "161"
+      },
+      {
+        "type": "avg_days_late",
+        "ref": "52"
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "asm_3206",
+    "invoice_id": "INV-3206",
+    "customer_id": "cust_union_square",
+    "value_score": 67,
+    "risk_score": 30,
+    "tier": "B",
+    "evidence": [
+      {
+        "type": "payment_history",
+        "ref": "0 of 4 paid on time"
+      },
+      {
+        "type": "days_overdue",
+        "ref": "20"
+      },
+      {
+        "type": "avg_days_late",
+        "ref": "13"
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "asm_3211",
+    "invoice_id": "INV-3211",
+    "customer_id": "cust_oakmont",
+    "value_score": 54,
+    "risk_score": 80,
+    "tier": "D",
+    "evidence": [
+      {
+        "type": "payment_history",
+        "ref": "0 of 3 paid on time"
+      },
+      {
+        "type": "days_overdue",
+        "ref": "133"
+      },
+      {
+        "type": "avg_days_late",
+        "ref": "48"
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "asm_3214",
+    "invoice_id": "INV-3214",
+    "customer_id": "cust_cedar_point",
+    "value_score": 33,
+    "risk_score": 73,
+    "tier": "D",
+    "evidence": [
+      {
+        "type": "payment_history",
+        "ref": "0 of 2 paid on time"
+      },
+      {
+        "type": "days_overdue",
+        "ref": "107"
+      },
+      {
+        "type": "avg_days_late",
+        "ref": "38"
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "asm_3215",
+    "invoice_id": "INV-3215",
+    "customer_id": "cust_cedar_point",
+    "value_score": 33,
+    "risk_score": 53,
+    "tier": "D",
+    "evidence": [
+      {
+        "type": "payment_history",
+        "ref": "0 of 2 paid on time"
+      },
+      {
+        "type": "days_overdue",
+        "ref": "26"
+      },
+      {
+        "type": "avg_days_late",
+        "ref": "38"
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "asm_3222",
+    "invoice_id": "INV-3222",
+    "customer_id": "cust_meridian",
+    "value_score": 82,
+    "risk_score": 27,
+    "tier": "A",
+    "evidence": [
+      {
+        "type": "payment_history",
+        "ref": "4 of 5 paid on time"
+      },
+      {
+        "type": "days_overdue",
+        "ref": "34"
+      },
+      {
+        "type": "avg_days_late",
+        "ref": "2"
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "asm_3223",
+    "invoice_id": "INV-3223",
+    "customer_id": "cust_meridian",
+    "value_score": 82,
+    "risk_score": 27,
+    "tier": "A",
+    "evidence": [
+      {
+        "type": "payment_history",
+        "ref": "4 of 5 paid on time"
+      },
+      {
+        "type": "days_overdue",
+        "ref": "32"
+      },
+      {
+        "type": "avg_days_late",
+        "ref": "2"
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "asm_3224",
+    "invoice_id": "INV-3224",
+    "customer_id": "cust_valley_forge",
+    "value_score": 35,
+    "risk_score": 18,
+    "tier": "C",
+    "evidence": [
+      {
+        "type": "payment_history",
+        "ref": "1 of 2 paid on time"
+      },
+      {
+        "type": "days_overdue",
+        "ref": "28"
+      },
+      {
+        "type": "avg_days_late",
+        "ref": "6"
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "asm_3230",
+    "invoice_id": "INV-3230",
+    "customer_id": "cust_ironwood",
+    "value_score": 44,
+    "risk_score": 15,
+    "tier": "C",
+    "evidence": [
+      {
+        "type": "payment_history",
+        "ref": "2 of 3 paid on time"
+      },
+      {
+        "type": "days_overdue",
+        "ref": "24"
+      },
+      {
+        "type": "avg_days_late",
+        "ref": "2"
+      }
+    ],
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  }
+]

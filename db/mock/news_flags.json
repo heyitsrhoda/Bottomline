@@ -1,0 +1,54 @@
+[
+  {
+    "_id": "news_kestrel_1",
+    "customer_id": "cust_kestrel",
+    "flag": "positive",
+    "headline": "Kestrel Contracting wins $48M hospital parking expansion (fictional)",
+    "url": "https://example.com/kestrel-hospital-award",
+    "published_on": {
+      "$date": "2026-11-18T00:00:00Z"
+    },
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "news_troubled_1",
+    "customer_id": "cust_redline",
+    "flag": "negative",
+    "headline": "Redline General Contractors pauses two projects after lender delays draw (fictional)",
+    "url": "https://example.com/cust_redline-project-pause",
+    "published_on": {
+      "$date": "2026-11-25T00:00:00Z"
+    },
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "news_troubled_2",
+    "customer_id": "cust_birchwood",
+    "flag": "negative",
+    "headline": "Birchwood General Contractors pauses two projects after lender delays draw (fictional)",
+    "url": "https://example.com/cust_birchwood-project-pause",
+    "published_on": {
+      "$date": "2026-11-25T00:00:00Z"
+    },
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "news_troubled_3",
+    "customer_id": "cust_rockport",
+    "flag": "negative",
+    "headline": "Rockport Custom Homes pauses two projects after lender delays draw (fictional)",
+    "url": "https://example.com/cust_rockport-project-pause",
+    "published_on": {
+      "$date": "2026-11-25T00:00:00Z"
+    },
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  }
+]

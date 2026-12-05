@@ -1,0 +1,4190 @@
+[
+  {
+    "_id": "INV-1903",
+    "customer_id": "cust_oakhurst",
+    "amount_cents": 640000,
+    "issued_on": {
+      "$date": "2026-04-15T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-05-15T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-07-02T00:00:00Z"
+    },
+    "description": "PEX and fittings, Oakhurst service jobs",
+    "days_late": 48
+  },
+  {
+    "_id": "INV-1912",
+    "customer_id": "cust_quarry",
+    "amount_cents": 2880000,
+    "issued_on": {
+      "$date": "2026-05-20T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-06-19T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-07-06T00:00:00Z"
+    },
+    "description": "Ready-mix concrete, Lakeview Townhomes",
+    "days_late": 17
+  },
+  {
+    "_id": "INV-1925",
+    "customer_id": "cust_pinecrest",
+    "amount_cents": 1990000,
+    "issued_on": {
+      "$date": "2026-05-28T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-06-27T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-07-21T00:00:00Z"
+    },
+    "description": "Drywall and metal studs, Pinecrest Commons",
+    "days_late": 24
+  },
+  {
+    "_id": "INV-1931",
+    "customer_id": "cust_brightline",
+    "amount_cents": 2140000,
+    "issued_on": {
+      "$date": "2026-06-02T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-07-02T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-07-01T00:00:00Z"
+    },
+    "description": "Framing lumber, Riverside Medical Office",
+    "days_late": -1
+  },
+  {
+    "_id": "INV-1934",
+    "customer_id": "cust_oakhurst",
+    "amount_cents": 585000,
+    "issued_on": {
+      "$date": "2026-06-10T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-07-10T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-09-05T00:00:00Z"
+    },
+    "description": "Water heaters (3), Oakhurst service jobs",
+    "days_late": 57
+  },
+  {
+    "_id": "INV-1940",
+    "customer_id": "cust_mesa",
+    "amount_cents": 1230000,
+    "issued_on": {
+      "$date": "2026-07-01T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-07-31T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-08-08T00:00:00Z"
+    },
+    "description": "Roofing underlayment, Sage Ridge lots 1-12",
+    "days_late": 8
+  },
+  {
+    "_id": "INV-1949",
+    "customer_id": "cust_quarry",
+    "amount_cents": 3125000,
+    "issued_on": {
+      "$date": "2026-07-15T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-08-14T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-09-02T00:00:00Z"
+    },
+    "description": "Ready-mix concrete, Lakeview Townhomes",
+    "days_late": 19
+  },
+  {
+    "_id": "INV-1955",
+    "customer_id": "cust_lumen",
+    "amount_cents": 870000,
+    "issued_on": {
+      "$date": "2026-07-20T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-08-19T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-08-27T00:00:00Z"
+    },
+    "description": "Copper wire and conduit, Harbor Point Lofts",
+    "days_late": 8
+  },
+  {
+    "_id": "INV-1958",
+    "customer_id": "cust_pinecrest",
+    "amount_cents": 2340000,
+    "issued_on": {
+      "$date": "2026-07-25T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-08-24T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-09-22T00:00:00Z"
+    },
+    "description": "Drywall, Pinecrest Commons",
+    "days_late": 29
+  },
+  {
+    "_id": "INV-1960",
+    "customer_id": "cust_kestrel",
+    "amount_cents": 1560000,
+    "issued_on": {
+      "$date": "2026-08-01T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-08-31T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-08-29T00:00:00Z"
+    },
+    "description": "Rebar, Eastside Parking Structure",
+    "days_late": -2
+  },
+  {
+    "_id": "INV-1968",
+    "customer_id": "cust_brightline",
+    "amount_cents": 3475000,
+    "issued_on": {
+      "$date": "2026-08-10T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-09-09T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-09-10T00:00:00Z"
+    },
+    "description": "Engineered joists, Northgate Warehouse",
+    "days_late": 1
+  },
+  {
+    "_id": "INV-1987",
+    "customer_id": "cust_oakhurst",
+    "amount_cents": 792000,
+    "issued_on": {
+      "$date": "2026-08-25T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-09-24T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Fixtures and valves, Oakhurst service jobs",
+    "days_late": 72
+  },
+  {
+    "_id": "INV-2011",
+    "customer_id": "cust_kestrel",
+    "amount_cents": 2200000,
+    "issued_on": {
+      "$date": "2026-09-20T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-10-20T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-10-18T00:00:00Z"
+    },
+    "description": "Structural steel, Eastside Parking Structure",
+    "days_late": -2
+  },
+  {
+    "_id": "INV-2019",
+    "customer_id": "cust_pinecrest",
+    "amount_cents": 2675000,
+    "issued_on": {
+      "$date": "2026-09-25T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-10-25T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Drywall and joint compound, Pinecrest Commons",
+    "days_late": 41
+  },
+  {
+    "_id": "INV-2024",
+    "customer_id": "cust_mesa",
+    "amount_cents": 1845000,
+    "issued_on": {
+      "$date": "2026-10-02T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-11-01T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Architectural shingles, Sage Ridge lots 13-24",
+    "days_late": 34
+  },
+  {
+    "_id": "INV-2030",
+    "customer_id": "cust_lumen",
+    "amount_cents": 630000,
+    "issued_on": {
+      "$date": "2026-10-11T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-11-10T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-11-09T00:00:00Z"
+    },
+    "description": "Panels and breakers, Harbor Point Lofts",
+    "days_late": -1
+  },
+  {
+    "_id": "INV-2038",
+    "customer_id": "cust_quarry",
+    "amount_cents": 4000000,
+    "issued_on": {
+      "$date": "2026-10-15T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-11-14T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Ready-mix concrete and pump time, Lakeview Townhomes",
+    "days_late": 21
+  },
+  {
+    "_id": "INV-2041",
+    "customer_id": "cust_kestrel",
+    "amount_cents": 4000000,
+    "issued_on": {
+      "$date": "2026-10-15T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-11-14T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Structural steel beams, Eastside Parking Structure",
+    "days_late": 21
+  },
+  {
+    "_id": "INV-2047",
+    "customer_id": "cust_lumen",
+    "amount_cents": 1120000,
+    "issued_on": {
+      "$date": "2026-10-22T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-11-21T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Conduit and fittings, Harbor Point Lofts",
+    "days_late": 14
+  },
+  {
+    "_id": "INV-2052",
+    "customer_id": "cust_brightline",
+    "amount_cents": 6230000,
+    "issued_on": {
+      "$date": "2026-10-27T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-11-26T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Framing lumber and sheathing, Northgate Warehouse",
+    "days_late": 9
+  },
+  {
+    "_id": "INV-2055",
+    "customer_id": "cust_mesa",
+    "amount_cents": 960000,
+    "issued_on": {
+      "$date": "2026-11-12T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-12-12T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Ridge vents and flashing, Sage Ridge",
+    "days_late": 0
+  },
+  {
+    "_id": "INV-2056",
+    "customer_id": "cust_kestrel",
+    "amount_cents": 1240000,
+    "issued_on": {
+      "$date": "2026-11-15T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-12-15T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Metal decking, Eastside Parking Structure",
+    "days_late": 0
+  },
+  {
+    "_id": "INV-2058",
+    "customer_id": "cust_brightline",
+    "amount_cents": 1890000,
+    "issued_on": {
+      "$date": "2026-11-20T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-12-20T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Trusses, Northgate Warehouse",
+    "days_late": 0
+  },
+  {
+    "_id": "INV-3001",
+    "customer_id": "cust_old_mill",
+    "amount_cents": 4644000,
+    "issued_on": {
+      "$date": "2026-03-18T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-04-17T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-04-17T00:00:00Z"
+    },
+    "description": "Anchor bolts and hardware, Lakeside Marina",
+    "days_late": 0
+  },
+  {
+    "_id": "INV-3002",
+    "customer_id": "cust_old_mill",
+    "amount_cents": 261000,
+    "issued_on": {
+      "$date": "2026-04-13T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-05-28T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-05-27T00:00:00Z"
+    },
+    "description": "Drywall, Lakeside Marina",
+    "days_late": -1
+  },
+  {
+    "_id": "INV-3003",
+    "customer_id": "cust_old_mill",
+    "amount_cents": 4612000,
+    "issued_on": {
+      "$date": "2026-04-15T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-05-15T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-05-12T00:00:00Z"
+    },
+    "description": "Windows and doors, Lakeside Marina",
+    "days_late": -3
+  },
+  {
+    "_id": "INV-3004",
+    "customer_id": "cust_old_mill",
+    "amount_cents": 785000,
+    "issued_on": {
+      "$date": "2026-06-26T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-07-26T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-07-27T00:00:00Z"
+    },
+    "description": "Structural steel, Lakeside Marina",
+    "days_late": 1
+  },
+  {
+    "_id": "INV-3005",
+    "customer_id": "cust_old_mill",
+    "amount_cents": 2836000,
+    "issued_on": {
+      "$date": "2026-07-25T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-09-08T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-09-11T00:00:00Z"
+    },
+    "description": "Copper wire and conduit, Lakeside Marina",
+    "days_late": 3
+  },
+  {
+    "_id": "INV-3006",
+    "customer_id": "cust_old_mill",
+    "amount_cents": 1898000,
+    "issued_on": {
+      "$date": "2026-11-17T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2027-01-01T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Insulation, Lakeside Marina",
+    "days_late": 0
+  },
+  {
+    "_id": "INV-3007",
+    "customer_id": "cust_harborview",
+    "amount_cents": 1205000,
+    "issued_on": {
+      "$date": "2026-06-30T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-08-14T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-08-12T00:00:00Z"
+    },
+    "description": "Metal roofing, Mill Creek Bridge Repair",
+    "days_late": -2
+  },
+  {
+    "_id": "INV-3008",
+    "customer_id": "cust_harborview",
+    "amount_cents": 2358000,
+    "issued_on": {
+      "$date": "2026-08-09T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-09-08T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-09-10T00:00:00Z"
+    },
+    "description": "Gravel and base rock, Mill Creek Bridge Repair",
+    "days_late": 2
+  },
+  {
+    "_id": "INV-3009",
+    "customer_id": "cust_harborview",
+    "amount_cents": 2768000,
+    "issued_on": {
+      "$date": "2026-08-25T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-10-09T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-10-06T00:00:00Z"
+    },
+    "description": "Windows and doors, Mill Creek Bridge Repair",
+    "days_late": -3
+  },
+  {
+    "_id": "INV-3010",
+    "customer_id": "cust_harborview",
+    "amount_cents": 952000,
+    "issued_on": {
+      "$date": "2026-08-31T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-09-30T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-10-03T00:00:00Z"
+    },
+    "description": "Anchor bolts and hardware, Mill Creek Bridge Repair",
+    "days_late": 3
+  },
+  {
+    "_id": "INV-3011",
+    "customer_id": "cust_harborview",
+    "amount_cents": 783000,
+    "issued_on": {
+      "$date": "2026-09-18T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-10-18T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-10-20T00:00:00Z"
+    },
+    "description": "Plywood sheathing, Mill Creek Bridge Repair",
+    "days_late": 2
+  },
+  {
+    "_id": "INV-3012",
+    "customer_id": "cust_harborview",
+    "amount_cents": 4867300,
+    "issued_on": {
+      "$date": "2026-09-27T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-10-27T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-10-24T00:00:00Z"
+    },
+    "description": "Pressure-treated lumber, Mill Creek Bridge Repair",
+    "days_late": -3
+  },
+  {
+    "_id": "INV-3013",
+    "customer_id": "cust_harborview",
+    "amount_cents": 3260000,
+    "issued_on": {
+      "$date": "2026-11-23T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2027-01-07T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Pressure-treated lumber, Mill Creek Bridge Repair",
+    "days_late": 0
+  },
+  {
+    "_id": "INV-3014",
+    "customer_id": "cust_summit_ridge",
+    "amount_cents": 4140000,
+    "issued_on": {
+      "$date": "2026-03-26T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-04-25T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-04-22T00:00:00Z"
+    },
+    "description": "Engineered trusses, Valley Medical Plaza",
+    "days_late": -3
+  },
+  {
+    "_id": "INV-3015",
+    "customer_id": "cust_summit_ridge",
+    "amount_cents": 1981000,
+    "issued_on": {
+      "$date": "2026-04-28T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-05-28T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-05-26T00:00:00Z"
+    },
+    "description": "Pressure-treated lumber, Valley Medical Plaza",
+    "days_late": -2
+  },
+  {
+    "_id": "INV-3016",
+    "customer_id": "cust_summit_ridge",
+    "amount_cents": 5075000,
+    "issued_on": {
+      "$date": "2026-06-14T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-07-14T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-07-13T00:00:00Z"
+    },
+    "description": "Ready-mix concrete, Valley Medical Plaza",
+    "days_late": -1
+  },
+  {
+    "_id": "INV-3017",
+    "customer_id": "cust_summit_ridge",
+    "amount_cents": 4741000,
+    "issued_on": {
+      "$date": "2026-09-10T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-10-10T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-10-13T00:00:00Z"
+    },
+    "description": "Metal roofing, Valley Medical Plaza",
+    "days_late": 3
+  },
+  {
+    "_id": "INV-3018",
+    "customer_id": "cust_summit_ridge",
+    "amount_cents": 5383000,
+    "issued_on": {
+      "$date": "2026-09-28T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-10-28T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-10-31T00:00:00Z"
+    },
+    "description": "Anchor bolts and hardware, Valley Medical Plaza",
+    "days_late": 3
+  },
+  {
+    "_id": "INV-3019",
+    "customer_id": "cust_summit_ridge",
+    "amount_cents": 1348000,
+    "issued_on": {
+      "$date": "2026-11-04T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-12-04T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Insulation, Valley Medical Plaza",
+    "days_late": 1
+  },
+  {
+    "_id": "INV-3020",
+    "customer_id": "cust_summit_ridge",
+    "amount_cents": 3629400,
+    "issued_on": {
+      "$date": "2026-11-08T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-12-08T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "HVAC ductwork, Valley Medical Plaza",
+    "days_late": 0
+  },
+  {
+    "_id": "INV-3021",
+    "customer_id": "cust_kingsbridge",
+    "amount_cents": 5205900,
+    "issued_on": {
+      "$date": "2026-06-04T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-07-19T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-08-03T00:00:00Z"
+    },
+    "description": "PEX and fittings, Pinehurst Senior Living",
+    "days_late": 15
+  },
+  {
+    "_id": "INV-3022",
+    "customer_id": "cust_kingsbridge",
+    "amount_cents": 3207500,
+    "issued_on": {
+      "$date": "2026-06-25T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-07-25T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Exterior siding, Pinehurst Senior Living",
+    "days_late": 133
+  },
+  {
+    "_id": "INV-3023",
+    "customer_id": "cust_kingsbridge",
+    "amount_cents": 3253000,
+    "issued_on": {
+      "$date": "2026-07-14T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-08-13T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-08-27T00:00:00Z"
+    },
+    "description": "Drywall, Pinehurst Senior Living",
+    "days_late": 14
+  },
+  {
+    "_id": "INV-3024",
+    "customer_id": "cust_kingsbridge",
+    "amount_cents": 2708000,
+    "issued_on": {
+      "$date": "2026-08-06T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-09-05T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-09-16T00:00:00Z"
+    },
+    "description": "Concrete block, Pinehurst Senior Living",
+    "days_late": 11
+  },
+  {
+    "_id": "INV-3025",
+    "customer_id": "cust_redline",
+    "amount_cents": 3714000,
+    "issued_on": {
+      "$date": "2026-07-07T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-08-06T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-08-11T00:00:00Z"
+    },
+    "description": "Plywood sheathing, Pinehurst Senior Living",
+    "days_late": 5
+  },
+  {
+    "_id": "INV-3026",
+    "customer_id": "cust_redline",
+    "amount_cents": 1690000,
+    "issued_on": {
+      "$date": "2026-07-12T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-08-11T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-08-11T00:00:00Z"
+    },
+    "description": "Gravel and base rock, Pinehurst Senior Living",
+    "days_late": 0
+  },
+  {
+    "_id": "INV-3027",
+    "customer_id": "cust_redline",
+    "amount_cents": 3976800,
+    "issued_on": {
+      "$date": "2026-07-16T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-08-30T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-09-04T00:00:00Z"
+    },
+    "description": "Concrete block, Pinehurst Senior Living",
+    "days_late": 5
+  },
+  {
+    "_id": "INV-3028",
+    "customer_id": "cust_redline",
+    "amount_cents": 3101000,
+    "issued_on": {
+      "$date": "2026-08-22T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-10-06T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-10-07T00:00:00Z"
+    },
+    "description": "Pressure-treated lumber, Pinehurst Senior Living",
+    "days_late": 1
+  },
+  {
+    "_id": "INV-3029",
+    "customer_id": "cust_redline",
+    "amount_cents": 5200000,
+    "issued_on": {
+      "$date": "2026-09-29T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-11-13T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "HVAC ductwork, Pinehurst Senior Living",
+    "days_late": 22
+  },
+  {
+    "_id": "INV-3030",
+    "customer_id": "cust_redline",
+    "amount_cents": 4677200,
+    "issued_on": {
+      "$date": "2026-11-26T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-12-26T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Structural steel, Pinehurst Senior Living",
+    "days_late": 0
+  },
+  {
+    "_id": "INV-3031",
+    "customer_id": "cust_canyon_crest",
+    "amount_cents": 3959800,
+    "issued_on": {
+      "$date": "2026-04-26T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-05-26T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Waterproofing membrane, Harmon Brewery",
+    "days_late": 193
+  },
+  {
+    "_id": "INV-3032",
+    "customer_id": "cust_canyon_crest",
+    "amount_cents": 601000,
+    "issued_on": {
+      "$date": "2026-06-05T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-07-05T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-07-05T00:00:00Z"
+    },
+    "description": "Gravel and base rock, Harmon Brewery",
+    "days_late": 0
+  },
+  {
+    "_id": "INV-3033",
+    "customer_id": "cust_canyon_crest",
+    "amount_cents": 3792000,
+    "issued_on": {
+      "$date": "2026-06-22T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-07-22T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-07-24T00:00:00Z"
+    },
+    "description": "Anchor bolts and hardware, Harmon Brewery",
+    "days_late": 2
+  },
+  {
+    "_id": "INV-3034",
+    "customer_id": "cust_canyon_crest",
+    "amount_cents": 552000,
+    "issued_on": {
+      "$date": "2026-07-13T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-08-12T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-08-12T00:00:00Z"
+    },
+    "description": "Waterproofing membrane, Harmon Brewery",
+    "days_late": 0
+  },
+  {
+    "_id": "INV-3035",
+    "customer_id": "cust_canyon_crest",
+    "amount_cents": 4734600,
+    "issued_on": {
+      "$date": "2026-08-29T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-09-28T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-10-01T00:00:00Z"
+    },
+    "description": "Architectural shingles, Harmon Brewery",
+    "days_late": 3
+  },
+  {
+    "_id": "INV-3036",
+    "customer_id": "cust_canyon_crest",
+    "amount_cents": 2916000,
+    "issued_on": {
+      "$date": "2026-10-14T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-11-28T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-11-29T00:00:00Z"
+    },
+    "description": "HVAC ductwork, Harmon Brewery",
+    "days_late": 1
+  },
+  {
+    "_id": "INV-3037",
+    "customer_id": "cust_canyon_crest",
+    "amount_cents": 5055000,
+    "issued_on": {
+      "$date": "2026-11-09T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-12-09T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Framing lumber, Harmon Brewery",
+    "days_late": 0
+  },
+  {
+    "_id": "INV-3038",
+    "customer_id": "cust_juniper",
+    "amount_cents": 661000,
+    "issued_on": {
+      "$date": "2026-05-31T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-06-30T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-07-03T00:00:00Z"
+    },
+    "description": "Architectural shingles, County Library Annex",
+    "days_late": 3
+  },
+  {
+    "_id": "INV-3039",
+    "customer_id": "cust_juniper",
+    "amount_cents": 4332300,
+    "issued_on": {
+      "$date": "2026-06-16T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-07-16T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-07-13T00:00:00Z"
+    },
+    "description": "Architectural shingles, County Library Annex",
+    "days_late": -3
+  },
+  {
+    "_id": "INV-3040",
+    "customer_id": "cust_juniper",
+    "amount_cents": 2783000,
+    "issued_on": {
+      "$date": "2026-07-09T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-08-08T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-08-11T00:00:00Z"
+    },
+    "description": "Waterproofing membrane, County Library Annex",
+    "days_late": 3
+  },
+  {
+    "_id": "INV-3041",
+    "customer_id": "cust_juniper",
+    "amount_cents": 710000,
+    "issued_on": {
+      "$date": "2026-10-08T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-11-07T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-11-06T00:00:00Z"
+    },
+    "description": "Structural steel, County Library Annex",
+    "days_late": -1
+  },
+  {
+    "_id": "INV-3042",
+    "customer_id": "cust_hawthorne",
+    "amount_cents": 3735600,
+    "issued_on": {
+      "$date": "2026-07-14T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-08-13T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-08-14T00:00:00Z"
+    },
+    "description": "Gravel and base rock, Union Depot Lofts",
+    "days_late": 1
+  },
+  {
+    "_id": "INV-3043",
+    "customer_id": "cust_hawthorne",
+    "amount_cents": 3067000,
+    "issued_on": {
+      "$date": "2026-08-18T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-10-02T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-10-05T00:00:00Z"
+    },
+    "description": "Copper wire and conduit, Union Depot Lofts",
+    "days_late": 3
+  },
+  {
+    "_id": "INV-3044",
+    "customer_id": "cust_hawthorne",
+    "amount_cents": 670000,
+    "issued_on": {
+      "$date": "2026-10-01T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-10-31T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-10-28T00:00:00Z"
+    },
+    "description": "Framing lumber, Union Depot Lofts",
+    "days_late": -3
+  },
+  {
+    "_id": "INV-3045",
+    "customer_id": "cust_hawthorne",
+    "amount_cents": 5341000,
+    "issued_on": {
+      "$date": "2026-10-31T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-12-15T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-11-22T00:00:00Z"
+    },
+    "description": "Architectural shingles, Union Depot Lofts",
+    "days_late": -23
+  },
+  {
+    "_id": "INV-3046",
+    "customer_id": "cust_hawthorne",
+    "amount_cents": 3269000,
+    "issued_on": {
+      "$date": "2026-11-16T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-12-16T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Framing lumber, Union Depot Lofts",
+    "days_late": 0
+  },
+  {
+    "_id": "INV-3047",
+    "customer_id": "cust_hawthorne",
+    "amount_cents": 3104000,
+    "issued_on": {
+      "$date": "2026-11-22T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-12-22T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Pressure-treated lumber, Union Depot Lofts",
+    "days_late": 0
+  },
+  {
+    "_id": "INV-3048",
+    "customer_id": "cust_riverbend",
+    "amount_cents": 1290000,
+    "issued_on": {
+      "$date": "2026-03-15T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-04-29T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-05-10T00:00:00Z"
+    },
+    "description": "Pressure-treated lumber, Grandview Church Addition",
+    "days_late": 11
+  },
+  {
+    "_id": "INV-3049",
+    "customer_id": "cust_riverbend",
+    "amount_cents": 4868900,
+    "issued_on": {
+      "$date": "2026-03-17T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-04-16T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-05-01T00:00:00Z"
+    },
+    "description": "Architectural shingles, Grandview Church Addition",
+    "days_late": 15
+  },
+  {
+    "_id": "INV-3050",
+    "customer_id": "cust_riverbend",
+    "amount_cents": 5015300,
+    "issued_on": {
+      "$date": "2026-03-18T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-05-02T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-05-24T00:00:00Z"
+    },
+    "description": "Engineered trusses, Grandview Church Addition",
+    "days_late": 22
+  },
+  {
+    "_id": "INV-3051",
+    "customer_id": "cust_riverbend",
+    "amount_cents": 3569000,
+    "issued_on": {
+      "$date": "2026-03-29T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-04-28T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-05-20T00:00:00Z"
+    },
+    "description": "Framing lumber, Grandview Church Addition",
+    "days_late": 22
+  },
+  {
+    "_id": "INV-3052",
+    "customer_id": "cust_riverbend",
+    "amount_cents": 1443000,
+    "issued_on": {
+      "$date": "2026-05-14T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-06-28T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-07-18T00:00:00Z"
+    },
+    "description": "Ready-mix concrete, Grandview Church Addition",
+    "days_late": 20
+  },
+  {
+    "_id": "INV-3053",
+    "customer_id": "cust_riverbend",
+    "amount_cents": 3867000,
+    "issued_on": {
+      "$date": "2026-10-03T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-11-02T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-11-12T00:00:00Z"
+    },
+    "description": "Engineered trusses, Grandview Church Addition",
+    "days_late": 10
+  },
+  {
+    "_id": "INV-3054",
+    "customer_id": "cust_maplewood",
+    "amount_cents": 925000,
+    "issued_on": {
+      "$date": "2026-03-20T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-05-04T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-05-03T00:00:00Z"
+    },
+    "description": "Rebar, Northside Charter School",
+    "days_late": -1
+  },
+  {
+    "_id": "INV-3055",
+    "customer_id": "cust_maplewood",
+    "amount_cents": 3643900,
+    "issued_on": {
+      "$date": "2026-04-13T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-05-13T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-05-12T00:00:00Z"
+    },
+    "description": "Drywall, Northside Charter School",
+    "days_late": -1
+  },
+  {
+    "_id": "INV-3056",
+    "customer_id": "cust_maplewood",
+    "amount_cents": 2694000,
+    "issued_on": {
+      "$date": "2026-06-12T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-07-12T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-07-11T00:00:00Z"
+    },
+    "description": "Exterior siding, Northside Charter School",
+    "days_late": -1
+  },
+  {
+    "_id": "INV-3057",
+    "customer_id": "cust_maplewood",
+    "amount_cents": 846000,
+    "issued_on": {
+      "$date": "2026-09-07T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-10-07T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-10-05T00:00:00Z"
+    },
+    "description": "Rebar, Northside Charter School",
+    "days_late": -2
+  },
+  {
+    "_id": "INV-3058",
+    "customer_id": "cust_fox_hollow",
+    "amount_cents": 1952000,
+    "issued_on": {
+      "$date": "2026-09-04T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-10-04T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Architectural shingles, Elm Street Apartments",
+    "days_late": 62
+  },
+  {
+    "_id": "INV-3059",
+    "customer_id": "cust_fox_hollow",
+    "amount_cents": 1358000,
+    "issued_on": {
+      "$date": "2026-09-05T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-10-05T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-10-05T00:00:00Z"
+    },
+    "description": "Concrete block, Elm Street Apartments",
+    "days_late": 0
+  },
+  {
+    "_id": "INV-3060",
+    "customer_id": "cust_fox_hollow",
+    "amount_cents": 1418000,
+    "issued_on": {
+      "$date": "2026-11-08T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-12-08T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Structural steel, Elm Street Apartments",
+    "days_late": 0
+  },
+  {
+    "_id": "INV-3061",
+    "customer_id": "cust_tall_pines",
+    "amount_cents": 1202000,
+    "issued_on": {
+      "$date": "2026-05-01T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-06-15T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-07-09T00:00:00Z"
+    },
+    "description": "Framing lumber, Cedar Grove Subdivision",
+    "days_late": 24
+  },
+  {
+    "_id": "INV-3062",
+    "customer_id": "cust_tall_pines",
+    "amount_cents": 383000,
+    "issued_on": {
+      "$date": "2026-05-25T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-07-09T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-07-24T00:00:00Z"
+    },
+    "description": "Structural steel, Cedar Grove Subdivision",
+    "days_late": 15
+  },
+  {
+    "_id": "INV-3063",
+    "customer_id": "cust_tall_pines",
+    "amount_cents": 356000,
+    "issued_on": {
+      "$date": "2026-07-20T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-09-03T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-09-13T00:00:00Z"
+    },
+    "description": "HVAC ductwork, Cedar Grove Subdivision",
+    "days_late": 10
+  },
+  {
+    "_id": "INV-3064",
+    "customer_id": "cust_tall_pines",
+    "amount_cents": 2368000,
+    "issued_on": {
+      "$date": "2026-07-31T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-08-30T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-09-07T00:00:00Z"
+    },
+    "description": "Metal roofing, Cedar Grove Subdivision",
+    "days_late": 8
+  },
+  {
+    "_id": "INV-3065",
+    "customer_id": "cust_tall_pines",
+    "amount_cents": 3394600,
+    "issued_on": {
+      "$date": "2026-09-09T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-10-09T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-10-17T00:00:00Z"
+    },
+    "description": "Anchor bolts and hardware, Cedar Grove Subdivision",
+    "days_late": 8
+  },
+  {
+    "_id": "INV-3066",
+    "customer_id": "cust_tall_pines",
+    "amount_cents": 1126000,
+    "issued_on": {
+      "$date": "2026-09-13T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-10-13T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-11-07T00:00:00Z"
+    },
+    "description": "Exterior siding, Cedar Grove Subdivision",
+    "days_late": 25
+  },
+  {
+    "_id": "INV-3067",
+    "customer_id": "cust_tall_pines",
+    "amount_cents": 1236000,
+    "issued_on": {
+      "$date": "2026-09-22T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-11-06T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-11-22T00:00:00Z"
+    },
+    "description": "Drywall, Cedar Grove Subdivision",
+    "days_late": 16
+  },
+  {
+    "_id": "INV-3068",
+    "customer_id": "cust_birchwood",
+    "amount_cents": 859000,
+    "issued_on": {
+      "$date": "2026-03-31T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-04-30T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-05-01T00:00:00Z"
+    },
+    "description": "Structural steel, Grandview Church Addition",
+    "days_late": 1
+  },
+  {
+    "_id": "INV-3069",
+    "customer_id": "cust_birchwood",
+    "amount_cents": 3767000,
+    "issued_on": {
+      "$date": "2026-04-04T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-05-04T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-05-05T00:00:00Z"
+    },
+    "description": "Insulation, Grandview Church Addition",
+    "days_late": 1
+  },
+  {
+    "_id": "INV-3070",
+    "customer_id": "cust_birchwood",
+    "amount_cents": 3640300,
+    "issued_on": {
+      "$date": "2026-04-26T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-05-26T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-05-28T00:00:00Z"
+    },
+    "description": "Gravel and base rock, Grandview Church Addition",
+    "days_late": 2
+  },
+  {
+    "_id": "INV-3071",
+    "customer_id": "cust_birchwood",
+    "amount_cents": 4329500,
+    "issued_on": {
+      "$date": "2026-07-18T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-08-17T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Insulation, Grandview Church Addition",
+    "days_late": 110
+  },
+  {
+    "_id": "INV-3072",
+    "customer_id": "cust_birchwood",
+    "amount_cents": 4668000,
+    "issued_on": {
+      "$date": "2026-10-21T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-11-20T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Architectural shingles, Grandview Church Addition",
+    "days_late": 15
+  },
+  {
+    "_id": "INV-3073",
+    "customer_id": "cust_driftwood",
+    "amount_cents": 3003000,
+    "issued_on": {
+      "$date": "2026-05-03T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-06-02T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-06-24T00:00:00Z"
+    },
+    "description": "Metal roofing, Elm Street Apartments",
+    "days_late": 22
+  },
+  {
+    "_id": "INV-3074",
+    "customer_id": "cust_driftwood",
+    "amount_cents": 335000,
+    "issued_on": {
+      "$date": "2026-05-22T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-07-06T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-07-23T00:00:00Z"
+    },
+    "description": "Copper wire and conduit, Elm Street Apartments",
+    "days_late": 17
+  },
+  {
+    "_id": "INV-3075",
+    "customer_id": "cust_driftwood",
+    "amount_cents": 415000,
+    "issued_on": {
+      "$date": "2026-06-06T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-07-06T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-07-20T00:00:00Z"
+    },
+    "description": "Architectural shingles, Elm Street Apartments",
+    "days_late": 14
+  },
+  {
+    "_id": "INV-3076",
+    "customer_id": "cust_driftwood",
+    "amount_cents": 992000,
+    "issued_on": {
+      "$date": "2026-07-31T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-08-30T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-09-21T00:00:00Z"
+    },
+    "description": "Insulation, Elm Street Apartments",
+    "days_late": 22
+  },
+  {
+    "_id": "INV-3077",
+    "customer_id": "cust_driftwood",
+    "amount_cents": 806000,
+    "issued_on": {
+      "$date": "2026-08-14T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-09-13T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-09-30T00:00:00Z"
+    },
+    "description": "Rebar, Elm Street Apartments",
+    "days_late": 17
+  },
+  {
+    "_id": "INV-3078",
+    "customer_id": "cust_driftwood",
+    "amount_cents": 4929400,
+    "issued_on": {
+      "$date": "2026-09-09T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-10-09T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-11-02T00:00:00Z"
+    },
+    "description": "Waterproofing membrane, Elm Street Apartments",
+    "days_late": 24
+  },
+  {
+    "_id": "INV-3079",
+    "customer_id": "cust_driftwood",
+    "amount_cents": 2254000,
+    "issued_on": {
+      "$date": "2026-11-12T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-12-12T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Exterior siding, Elm Street Apartments",
+    "days_late": 0
+  },
+  {
+    "_id": "INV-3080",
+    "customer_id": "cust_clearwater",
+    "amount_cents": 3451400,
+    "issued_on": {
+      "$date": "2026-05-02T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-06-01T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-07-18T00:00:00Z"
+    },
+    "description": "PEX and fittings, Cedar Grove Subdivision",
+    "days_late": 47
+  },
+  {
+    "_id": "INV-3081",
+    "customer_id": "cust_clearwater",
+    "amount_cents": 1242000,
+    "issued_on": {
+      "$date": "2026-07-09T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-08-23T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-10-02T00:00:00Z"
+    },
+    "description": "Metal roofing, Cedar Grove Subdivision",
+    "days_late": 40
+  },
+  {
+    "_id": "INV-3082",
+    "customer_id": "cust_clearwater",
+    "amount_cents": 3612500,
+    "issued_on": {
+      "$date": "2026-08-13T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-09-12T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Exterior siding, Cedar Grove Subdivision",
+    "days_late": 84
+  },
+  {
+    "_id": "INV-3083",
+    "customer_id": "cust_clearwater",
+    "amount_cents": 940000,
+    "issued_on": {
+      "$date": "2026-09-03T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-10-03T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-11-25T00:00:00Z"
+    },
+    "description": "PEX and fittings, Cedar Grove Subdivision",
+    "days_late": 53
+  },
+  {
+    "_id": "INV-3084",
+    "customer_id": "cust_lakeshore",
+    "amount_cents": 5325000,
+    "issued_on": {
+      "$date": "2026-05-03T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-06-17T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-06-19T00:00:00Z"
+    },
+    "description": "Copper wire and conduit, Cedar Grove Subdivision",
+    "days_late": 2
+  },
+  {
+    "_id": "INV-3085",
+    "customer_id": "cust_lakeshore",
+    "amount_cents": 1746000,
+    "issued_on": {
+      "$date": "2026-08-25T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-09-24T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-09-27T00:00:00Z"
+    },
+    "description": "Ready-mix concrete, Cedar Grove Subdivision",
+    "days_late": 3
+  },
+  {
+    "_id": "INV-3086",
+    "customer_id": "cust_lakeshore",
+    "amount_cents": 795000,
+    "issued_on": {
+      "$date": "2026-09-10T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-10-25T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-10-26T00:00:00Z"
+    },
+    "description": "Plywood sheathing, Cedar Grove Subdivision",
+    "days_late": 1
+  },
+  {
+    "_id": "INV-3087",
+    "customer_id": "cust_lakeshore",
+    "amount_cents": 4271500,
+    "issued_on": {
+      "$date": "2026-11-18T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-12-18T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Rebar, Cedar Grove Subdivision",
+    "days_late": 0
+  },
+  {
+    "_id": "INV-3088",
+    "customer_id": "cust_pioneer",
+    "amount_cents": 1005000,
+    "issued_on": {
+      "$date": "2026-03-28T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-05-12T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-05-27T00:00:00Z"
+    },
+    "description": "Rebar, Oak Terrace Condos",
+    "days_late": 15
+  },
+  {
+    "_id": "INV-3089",
+    "customer_id": "cust_pioneer",
+    "amount_cents": 617000,
+    "issued_on": {
+      "$date": "2026-07-13T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-08-12T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-08-28T00:00:00Z"
+    },
+    "description": "Engineered trusses, Oak Terrace Condos",
+    "days_late": 16
+  },
+  {
+    "_id": "INV-3090",
+    "customer_id": "cust_pioneer",
+    "amount_cents": 2753000,
+    "issued_on": {
+      "$date": "2026-07-21T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-08-20T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-09-14T00:00:00Z"
+    },
+    "description": "Pressure-treated lumber, Oak Terrace Condos",
+    "days_late": 25
+  },
+  {
+    "_id": "INV-3091",
+    "customer_id": "cust_pioneer",
+    "amount_cents": 1345000,
+    "issued_on": {
+      "$date": "2026-07-24T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-08-23T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-09-04T00:00:00Z"
+    },
+    "description": "Rebar, Oak Terrace Condos",
+    "days_late": 12
+  },
+  {
+    "_id": "INV-3092",
+    "customer_id": "cust_pioneer",
+    "amount_cents": 2007000,
+    "issued_on": {
+      "$date": "2026-08-12T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-09-11T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-09-21T00:00:00Z"
+    },
+    "description": "Architectural shingles, Oak Terrace Condos",
+    "days_late": 10
+  },
+  {
+    "_id": "INV-3093",
+    "customer_id": "cust_pioneer",
+    "amount_cents": 2051000,
+    "issued_on": {
+      "$date": "2026-10-19T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-11-18T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-11-26T00:00:00Z"
+    },
+    "description": "Waterproofing membrane, Oak Terrace Condos",
+    "days_late": 8
+  },
+  {
+    "_id": "INV-3094",
+    "customer_id": "cust_pioneer",
+    "amount_cents": 1431000,
+    "issued_on": {
+      "$date": "2026-11-14T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-12-14T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Insulation, Oak Terrace Condos",
+    "days_late": 0
+  },
+  {
+    "_id": "INV-3095",
+    "customer_id": "cust_copperfield",
+    "amount_cents": 919000,
+    "issued_on": {
+      "$date": "2026-03-31T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-04-30T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-04-29T00:00:00Z"
+    },
+    "description": "PEX and fittings, Valley Medical Plaza",
+    "days_late": -1
+  },
+  {
+    "_id": "INV-3096",
+    "customer_id": "cust_copperfield",
+    "amount_cents": 326000,
+    "issued_on": {
+      "$date": "2026-04-21T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-06-05T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-06-05T00:00:00Z"
+    },
+    "description": "Pressure-treated lumber, Valley Medical Plaza",
+    "days_late": 0
+  },
+  {
+    "_id": "INV-3097",
+    "customer_id": "cust_copperfield",
+    "amount_cents": 2962000,
+    "issued_on": {
+      "$date": "2026-05-06T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-06-05T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-06-07T00:00:00Z"
+    },
+    "description": "HVAC ductwork, Valley Medical Plaza",
+    "days_late": 2
+  },
+  {
+    "_id": "INV-3098",
+    "customer_id": "cust_copperfield",
+    "amount_cents": 4368300,
+    "issued_on": {
+      "$date": "2026-06-02T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-07-02T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-07-04T00:00:00Z"
+    },
+    "description": "Ready-mix concrete, Valley Medical Plaza",
+    "days_late": 2
+  },
+  {
+    "_id": "INV-3099",
+    "customer_id": "cust_copperfield",
+    "amount_cents": 3100100,
+    "issued_on": {
+      "$date": "2026-07-13T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-08-12T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-08-10T00:00:00Z"
+    },
+    "description": "Pressure-treated lumber, Valley Medical Plaza",
+    "days_late": -2
+  },
+  {
+    "_id": "INV-3100",
+    "customer_id": "cust_copperfield",
+    "amount_cents": 3195000,
+    "issued_on": {
+      "$date": "2026-10-13T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-11-12T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-11-09T00:00:00Z"
+    },
+    "description": "Copper wire and conduit, Valley Medical Plaza",
+    "days_late": -3
+  },
+  {
+    "_id": "INV-3101",
+    "customer_id": "cust_copperfield",
+    "amount_cents": 4544700,
+    "issued_on": {
+      "$date": "2026-11-17T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-12-17T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Windows and doors, Valley Medical Plaza",
+    "days_late": 0
+  },
+  {
+    "_id": "INV-3102",
+    "customer_id": "cust_glenmore",
+    "amount_cents": 4877800,
+    "issued_on": {
+      "$date": "2026-05-01T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-06-15T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-06-28T00:00:00Z"
+    },
+    "description": "Concrete block, Cedar Grove Subdivision",
+    "days_late": 13
+  },
+  {
+    "_id": "INV-3103",
+    "customer_id": "cust_glenmore",
+    "amount_cents": 3217000,
+    "issued_on": {
+      "$date": "2026-06-22T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-07-22T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-08-09T00:00:00Z"
+    },
+    "description": "Windows and doors, Cedar Grove Subdivision",
+    "days_late": 18
+  },
+  {
+    "_id": "INV-3104",
+    "customer_id": "cust_glenmore",
+    "amount_cents": 4438500,
+    "issued_on": {
+      "$date": "2026-06-25T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-08-09T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-08-21T00:00:00Z"
+    },
+    "description": "Concrete block, Cedar Grove Subdivision",
+    "days_late": 12
+  },
+  {
+    "_id": "INV-3105",
+    "customer_id": "cust_glenmore",
+    "amount_cents": 1125000,
+    "issued_on": {
+      "$date": "2026-09-26T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-10-26T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-11-04T00:00:00Z"
+    },
+    "description": "Copper wire and conduit, Cedar Grove Subdivision",
+    "days_late": 9
+  },
+  {
+    "_id": "INV-3106",
+    "customer_id": "cust_glenmore",
+    "amount_cents": 2450000,
+    "issued_on": {
+      "$date": "2026-09-27T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-10-27T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-11-04T00:00:00Z"
+    },
+    "description": "Insulation, Cedar Grove Subdivision",
+    "days_late": 8
+  },
+  {
+    "_id": "INV-3107",
+    "customer_id": "cust_glenmore",
+    "amount_cents": 2636000,
+    "issued_on": {
+      "$date": "2026-10-17T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-11-16T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-11-29T00:00:00Z"
+    },
+    "description": "Concrete block, Cedar Grove Subdivision",
+    "days_late": 13
+  },
+  {
+    "_id": "INV-3108",
+    "customer_id": "cust_laurel_bay",
+    "amount_cents": 1405000,
+    "issued_on": {
+      "$date": "2026-05-04T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-06-18T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-07-02T00:00:00Z"
+    },
+    "description": "Drywall, Grandview Church Addition",
+    "days_late": 14
+  },
+  {
+    "_id": "INV-3109",
+    "customer_id": "cust_laurel_bay",
+    "amount_cents": 941000,
+    "issued_on": {
+      "$date": "2026-05-23T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-06-22T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-07-16T00:00:00Z"
+    },
+    "description": "PEX and fittings, Grandview Church Addition",
+    "days_late": 24
+  },
+  {
+    "_id": "INV-3110",
+    "customer_id": "cust_laurel_bay",
+    "amount_cents": 940000,
+    "issued_on": {
+      "$date": "2026-10-21T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-11-20T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-11-28T00:00:00Z"
+    },
+    "description": "Architectural shingles, Grandview Church Addition",
+    "days_late": 8
+  },
+  {
+    "_id": "INV-3111",
+    "customer_id": "cust_laurel_bay",
+    "amount_cents": 668000,
+    "issued_on": {
+      "$date": "2026-10-30T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-11-29T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Concrete block, Grandview Church Addition",
+    "days_late": 6
+  },
+  {
+    "_id": "INV-3112",
+    "customer_id": "cust_granite_peak",
+    "amount_cents": 3605000,
+    "issued_on": {
+      "$date": "2026-03-13T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-04-12T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-06-08T00:00:00Z"
+    },
+    "description": "Ready-mix concrete, Oak Terrace Condos",
+    "days_late": 57
+  },
+  {
+    "_id": "INV-3113",
+    "customer_id": "cust_granite_peak",
+    "amount_cents": 2664000,
+    "issued_on": {
+      "$date": "2026-03-17T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-04-16T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-06-05T00:00:00Z"
+    },
+    "description": "Structural steel, Oak Terrace Condos",
+    "days_late": 50
+  },
+  {
+    "_id": "INV-3114",
+    "customer_id": "cust_granite_peak",
+    "amount_cents": 694000,
+    "issued_on": {
+      "$date": "2026-08-27T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-09-26T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Ready-mix concrete, Oak Terrace Condos",
+    "days_late": 70
+  },
+  {
+    "_id": "INV-3115",
+    "customer_id": "cust_granite_peak",
+    "amount_cents": 3852000,
+    "issued_on": {
+      "$date": "2026-08-28T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-09-27T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-11-13T00:00:00Z"
+    },
+    "description": "Gravel and base rock, Oak Terrace Condos",
+    "days_late": 47
+  },
+  {
+    "_id": "INV-3116",
+    "customer_id": "cust_sandstone",
+    "amount_cents": 3012000,
+    "issued_on": {
+      "$date": "2026-05-14T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-06-28T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-06-28T00:00:00Z"
+    },
+    "description": "PEX and fittings, County Library Annex",
+    "days_late": 0
+  },
+  {
+    "_id": "INV-3117",
+    "customer_id": "cust_sandstone",
+    "amount_cents": 4334800,
+    "issued_on": {
+      "$date": "2026-05-16T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-06-15T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-06-12T00:00:00Z"
+    },
+    "description": "Plywood sheathing, County Library Annex",
+    "days_late": -3
+  },
+  {
+    "_id": "INV-3118",
+    "customer_id": "cust_sandstone",
+    "amount_cents": 511000,
+    "issued_on": {
+      "$date": "2026-06-25T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-08-09T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-08-06T00:00:00Z"
+    },
+    "description": "Ready-mix concrete, County Library Annex",
+    "days_late": -3
+  },
+  {
+    "_id": "INV-3119",
+    "customer_id": "cust_sandstone",
+    "amount_cents": 3712800,
+    "issued_on": {
+      "$date": "2026-07-30T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-09-13T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-09-10T00:00:00Z"
+    },
+    "description": "Anchor bolts and hardware, County Library Annex",
+    "days_late": -3
+  },
+  {
+    "_id": "INV-3120",
+    "customer_id": "cust_sandstone",
+    "amount_cents": 2042000,
+    "issued_on": {
+      "$date": "2026-09-12T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-10-12T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-10-10T00:00:00Z"
+    },
+    "description": "Concrete block, County Library Annex",
+    "days_late": -2
+  },
+  {
+    "_id": "INV-3121",
+    "customer_id": "cust_sandstone",
+    "amount_cents": 332000,
+    "issued_on": {
+      "$date": "2026-09-17T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-10-17T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-10-14T00:00:00Z"
+    },
+    "description": "Exterior siding, County Library Annex",
+    "days_late": -3
+  },
+  {
+    "_id": "INV-3122",
+    "customer_id": "cust_sandstone",
+    "amount_cents": 2431000,
+    "issued_on": {
+      "$date": "2026-10-01T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-10-31T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-10-28T00:00:00Z"
+    },
+    "description": "Pressure-treated lumber, County Library Annex",
+    "days_late": -3
+  },
+  {
+    "_id": "INV-3123",
+    "customer_id": "cust_sandstone",
+    "amount_cents": 802000,
+    "issued_on": {
+      "$date": "2026-10-12T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-11-11T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-11-10T00:00:00Z"
+    },
+    "description": "Exterior siding, County Library Annex",
+    "days_late": -1
+  },
+  {
+    "_id": "INV-3124",
+    "customer_id": "cust_silver_creek",
+    "amount_cents": 3518000,
+    "issued_on": {
+      "$date": "2026-05-13T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-06-12T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-06-25T00:00:00Z"
+    },
+    "description": "Plywood sheathing, Northside Charter School",
+    "days_late": 13
+  },
+  {
+    "_id": "INV-3125",
+    "customer_id": "cust_silver_creek",
+    "amount_cents": 1090000,
+    "issued_on": {
+      "$date": "2026-06-09T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-07-09T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-07-26T00:00:00Z"
+    },
+    "description": "Architectural shingles, Northside Charter School",
+    "days_late": 17
+  },
+  {
+    "_id": "INV-3126",
+    "customer_id": "cust_silver_creek",
+    "amount_cents": 1027000,
+    "issued_on": {
+      "$date": "2026-08-16T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-09-30T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-10-17T00:00:00Z"
+    },
+    "description": "Structural steel, Northside Charter School",
+    "days_late": 17
+  },
+  {
+    "_id": "INV-3127",
+    "customer_id": "cust_silver_creek",
+    "amount_cents": 808000,
+    "issued_on": {
+      "$date": "2026-10-08T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-11-07T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-11-30T00:00:00Z"
+    },
+    "description": "Copper wire and conduit, Northside Charter School",
+    "days_late": 23
+  },
+  {
+    "_id": "INV-3128",
+    "customer_id": "cust_silver_creek",
+    "amount_cents": 4359300,
+    "issued_on": {
+      "$date": "2026-11-21T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-12-21T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Windows and doors, Northside Charter School",
+    "days_late": 0
+  },
+  {
+    "_id": "INV-3129",
+    "customer_id": "cust_timberline",
+    "amount_cents": 1463000,
+    "issued_on": {
+      "$date": "2026-09-27T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-10-27T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Windows and doors, Cedar Grove Subdivision",
+    "days_late": 39
+  },
+  {
+    "_id": "INV-3130",
+    "customer_id": "cust_timberline",
+    "amount_cents": 954000,
+    "issued_on": {
+      "$date": "2026-11-03T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-12-18T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Drywall, Cedar Grove Subdivision",
+    "days_late": 0
+  },
+  {
+    "_id": "INV-3131",
+    "customer_id": "cust_timberline",
+    "amount_cents": 1729000,
+    "issued_on": {
+      "$date": "2026-11-13T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-12-13T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Gravel and base rock, Cedar Grove Subdivision",
+    "days_late": 0
+  },
+  {
+    "_id": "INV-3132",
+    "customer_id": "cust_prairie_wind",
+    "amount_cents": 3813000,
+    "issued_on": {
+      "$date": "2026-05-04T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-06-03T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Gravel and base rock, Bayview Hotel",
+    "days_late": 185
+  },
+  {
+    "_id": "INV-3133",
+    "customer_id": "cust_prairie_wind",
+    "amount_cents": 323000,
+    "issued_on": {
+      "$date": "2026-05-28T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-06-27T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-08-04T00:00:00Z"
+    },
+    "description": "Engineered trusses, Bayview Hotel",
+    "days_late": 38
+  },
+  {
+    "_id": "INV-3134",
+    "customer_id": "cust_prairie_wind",
+    "amount_cents": 1725000,
+    "issued_on": {
+      "$date": "2026-06-17T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-07-17T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-09-03T00:00:00Z"
+    },
+    "description": "PEX and fittings, Bayview Hotel",
+    "days_late": 48
+  },
+  {
+    "_id": "INV-3135",
+    "customer_id": "cust_prairie_wind",
+    "amount_cents": 344000,
+    "issued_on": {
+      "$date": "2026-07-31T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-09-14T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-10-30T00:00:00Z"
+    },
+    "description": "Pressure-treated lumber, Bayview Hotel",
+    "days_late": 46
+  },
+  {
+    "_id": "INV-3136",
+    "customer_id": "cust_prairie_wind",
+    "amount_cents": 2911000,
+    "issued_on": {
+      "$date": "2026-08-15T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-09-14T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-10-22T00:00:00Z"
+    },
+    "description": "Metal roofing, Bayview Hotel",
+    "days_late": 38
+  },
+  {
+    "_id": "INV-3137",
+    "customer_id": "cust_prairie_wind",
+    "amount_cents": 2916000,
+    "issued_on": {
+      "$date": "2026-09-05T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-10-05T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-11-20T00:00:00Z"
+    },
+    "description": "HVAC ductwork, Bayview Hotel",
+    "days_late": 46
+  },
+  {
+    "_id": "INV-3138",
+    "customer_id": "cust_whitecap",
+    "amount_cents": 3080000,
+    "issued_on": {
+      "$date": "2026-05-05T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-06-04T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Ready-mix concrete, Northside Charter School",
+    "days_late": 184
+  },
+  {
+    "_id": "INV-3139",
+    "customer_id": "cust_whitecap",
+    "amount_cents": 5009500,
+    "issued_on": {
+      "$date": "2026-05-17T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-06-16T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-08-06T00:00:00Z"
+    },
+    "description": "Structural steel, Northside Charter School",
+    "days_late": 51
+  },
+  {
+    "_id": "INV-3140",
+    "customer_id": "cust_whitecap",
+    "amount_cents": 1669000,
+    "issued_on": {
+      "$date": "2026-09-21T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-11-05T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Anchor bolts and hardware, Northside Charter School",
+    "days_late": 30
+  },
+  {
+    "_id": "INV-3141",
+    "customer_id": "cust_whitecap",
+    "amount_cents": 928000,
+    "issued_on": {
+      "$date": "2026-10-05T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-11-04T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-11-30T00:00:00Z"
+    },
+    "description": "Waterproofing membrane, Northside Charter School",
+    "days_late": 26
+  },
+  {
+    "_id": "INV-3142",
+    "customer_id": "cust_whitecap",
+    "amount_cents": 1402000,
+    "issued_on": {
+      "$date": "2026-10-11T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-11-10T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "PEX and fittings, Northside Charter School",
+    "days_late": 25
+  },
+  {
+    "_id": "INV-3143",
+    "customer_id": "cust_blackhawk",
+    "amount_cents": 872000,
+    "issued_on": {
+      "$date": "2026-03-31T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-04-30T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-05-25T00:00:00Z"
+    },
+    "description": "Rebar, Cedar Grove Subdivision",
+    "days_late": 25
+  },
+  {
+    "_id": "INV-3144",
+    "customer_id": "cust_blackhawk",
+    "amount_cents": 1104000,
+    "issued_on": {
+      "$date": "2026-05-02T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-06-01T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-06-10T00:00:00Z"
+    },
+    "description": "Copper wire and conduit, Cedar Grove Subdivision",
+    "days_late": 9
+  },
+  {
+    "_id": "INV-3145",
+    "customer_id": "cust_blackhawk",
+    "amount_cents": 1318000,
+    "issued_on": {
+      "$date": "2026-05-05T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-06-04T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Anchor bolts and hardware, Cedar Grove Subdivision",
+    "days_late": 184
+  },
+  {
+    "_id": "INV-3146",
+    "customer_id": "cust_blackhawk",
+    "amount_cents": 1631000,
+    "issued_on": {
+      "$date": "2026-06-14T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-07-14T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-07-31T00:00:00Z"
+    },
+    "description": "Engineered trusses, Cedar Grove Subdivision",
+    "days_late": 17
+  },
+  {
+    "_id": "INV-3147",
+    "customer_id": "cust_blackhawk",
+    "amount_cents": 3877000,
+    "issued_on": {
+      "$date": "2026-06-22T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-07-22T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-08-07T00:00:00Z"
+    },
+    "description": "Plywood sheathing, Cedar Grove Subdivision",
+    "days_late": 16
+  },
+  {
+    "_id": "INV-3148",
+    "customer_id": "cust_blackhawk",
+    "amount_cents": 1255000,
+    "issued_on": {
+      "$date": "2026-07-17T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-08-16T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-09-02T00:00:00Z"
+    },
+    "description": "Anchor bolts and hardware, Cedar Grove Subdivision",
+    "days_late": 17
+  },
+  {
+    "_id": "INV-3149",
+    "customer_id": "cust_blackhawk",
+    "amount_cents": 5025000,
+    "issued_on": {
+      "$date": "2026-08-31T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-09-30T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-10-19T00:00:00Z"
+    },
+    "description": "Pressure-treated lumber, Cedar Grove Subdivision",
+    "days_late": 19
+  },
+  {
+    "_id": "INV-3150",
+    "customer_id": "cust_westfield",
+    "amount_cents": 1266000,
+    "issued_on": {
+      "$date": "2026-05-11T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-06-10T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-06-23T00:00:00Z"
+    },
+    "description": "Architectural shingles, County Library Annex",
+    "days_late": 13
+  },
+  {
+    "_id": "INV-3151",
+    "customer_id": "cust_westfield",
+    "amount_cents": 558000,
+    "issued_on": {
+      "$date": "2026-08-09T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-09-08T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-09-17T00:00:00Z"
+    },
+    "description": "Drywall, County Library Annex",
+    "days_late": 9
+  },
+  {
+    "_id": "INV-3152",
+    "customer_id": "cust_westfield",
+    "amount_cents": 695000,
+    "issued_on": {
+      "$date": "2026-08-26T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-10-10T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-11-02T00:00:00Z"
+    },
+    "description": "Rebar, County Library Annex",
+    "days_late": 23
+  },
+  {
+    "_id": "INV-3153",
+    "customer_id": "cust_westfield",
+    "amount_cents": 5033000,
+    "issued_on": {
+      "$date": "2026-09-21T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-10-21T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Structural steel, County Library Annex",
+    "days_late": 45
+  },
+  {
+    "_id": "INV-3154",
+    "customer_id": "cust_westfield",
+    "amount_cents": 384000,
+    "issued_on": {
+      "$date": "2026-10-25T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-12-09T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Ready-mix concrete, County Library Annex",
+    "days_late": 0
+  },
+  {
+    "_id": "INV-3155",
+    "customer_id": "cust_rockport",
+    "amount_cents": 1090000,
+    "issued_on": {
+      "$date": "2026-06-24T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-07-24T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-07-28T00:00:00Z"
+    },
+    "description": "Insulation, Westgate Office Park",
+    "days_late": 4
+  },
+  {
+    "_id": "INV-3156",
+    "customer_id": "cust_rockport",
+    "amount_cents": 1537000,
+    "issued_on": {
+      "$date": "2026-07-14T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-08-13T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-08-17T00:00:00Z"
+    },
+    "description": "Anchor bolts and hardware, Westgate Office Park",
+    "days_late": 4
+  },
+  {
+    "_id": "INV-3157",
+    "customer_id": "cust_rockport",
+    "amount_cents": 4650800,
+    "issued_on": {
+      "$date": "2026-07-19T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-08-18T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-08-23T00:00:00Z"
+    },
+    "description": "Framing lumber, Westgate Office Park",
+    "days_late": 5
+  },
+  {
+    "_id": "INV-3158",
+    "customer_id": "cust_rockport",
+    "amount_cents": 3035000,
+    "issued_on": {
+      "$date": "2026-08-02T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-09-01T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-09-02T00:00:00Z"
+    },
+    "description": "Drywall, Westgate Office Park",
+    "days_late": 1
+  },
+  {
+    "_id": "INV-3159",
+    "customer_id": "cust_rockport",
+    "amount_cents": 2571000,
+    "issued_on": {
+      "$date": "2026-09-18T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-10-18T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-10-19T00:00:00Z"
+    },
+    "description": "Engineered trusses, Westgate Office Park",
+    "days_late": 1
+  },
+  {
+    "_id": "INV-3160",
+    "customer_id": "cust_rockport",
+    "amount_cents": 2030000,
+    "issued_on": {
+      "$date": "2026-09-29T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-10-29T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Engineered trusses, Westgate Office Park",
+    "days_late": 37
+  },
+  {
+    "_id": "INV-3161",
+    "customer_id": "cust_rockport",
+    "amount_cents": 3787200,
+    "issued_on": {
+      "$date": "2026-10-18T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-11-17T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Concrete block, Westgate Office Park",
+    "days_late": 18
+  },
+  {
+    "_id": "INV-3162",
+    "customer_id": "cust_keystone",
+    "amount_cents": 1738000,
+    "issued_on": {
+      "$date": "2026-10-12T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-11-26T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-11-27T00:00:00Z"
+    },
+    "description": "Metal roofing, Fire Station 12",
+    "days_late": 1
+  },
+  {
+    "_id": "INV-3163",
+    "customer_id": "cust_keystone",
+    "amount_cents": 1536000,
+    "issued_on": {
+      "$date": "2026-11-07T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-12-07T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Engineered trusses, Fire Station 12",
+    "days_late": 0
+  },
+  {
+    "_id": "INV-3164",
+    "customer_id": "cust_keystone",
+    "amount_cents": 854000,
+    "issued_on": {
+      "$date": "2026-11-11T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-12-11T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Copper wire and conduit, Fire Station 12",
+    "days_late": 0
+  },
+  {
+    "_id": "INV-3165",
+    "customer_id": "cust_eagle_rock",
+    "amount_cents": 729000,
+    "issued_on": {
+      "$date": "2026-04-06T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-05-06T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-05-09T00:00:00Z"
+    },
+    "description": "Windows and doors, Fire Station 12",
+    "days_late": 3
+  },
+  {
+    "_id": "INV-3166",
+    "customer_id": "cust_eagle_rock",
+    "amount_cents": 3366000,
+    "issued_on": {
+      "$date": "2026-06-25T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-07-25T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-07-23T00:00:00Z"
+    },
+    "description": "Waterproofing membrane, Fire Station 12",
+    "days_late": -2
+  },
+  {
+    "_id": "INV-3167",
+    "customer_id": "cust_eagle_rock",
+    "amount_cents": 1243000,
+    "issued_on": {
+      "$date": "2026-08-20T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-10-04T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-10-02T00:00:00Z"
+    },
+    "description": "Windows and doors, Fire Station 12",
+    "days_late": -2
+  },
+  {
+    "_id": "INV-3168",
+    "customer_id": "cust_eagle_rock",
+    "amount_cents": 751000,
+    "issued_on": {
+      "$date": "2026-09-29T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-11-13T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-11-11T00:00:00Z"
+    },
+    "description": "Ready-mix concrete, Fire Station 12",
+    "days_late": -2
+  },
+  {
+    "_id": "INV-3169",
+    "customer_id": "cust_eagle_rock",
+    "amount_cents": 3548000,
+    "issued_on": {
+      "$date": "2026-11-21T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2027-01-05T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Exterior siding, Fire Station 12",
+    "days_late": 0
+  },
+  {
+    "_id": "INV-3170",
+    "customer_id": "cust_highgate",
+    "amount_cents": 580000,
+    "issued_on": {
+      "$date": "2026-09-17T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-10-17T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-10-27T00:00:00Z"
+    },
+    "description": "Waterproofing membrane, Riverside Clinic",
+    "days_late": 10
+  },
+  {
+    "_id": "INV-3171",
+    "customer_id": "cust_highgate",
+    "amount_cents": 423000,
+    "issued_on": {
+      "$date": "2026-09-26T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-11-10T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-11-12T00:00:00Z"
+    },
+    "description": "Waterproofing membrane, Riverside Clinic",
+    "days_late": 2
+  },
+  {
+    "_id": "INV-3172",
+    "customer_id": "cust_highgate",
+    "amount_cents": 1608000,
+    "issued_on": {
+      "$date": "2026-11-12T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-12-12T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Framing lumber, Riverside Clinic",
+    "days_late": 0
+  },
+  {
+    "_id": "INV-3173",
+    "customer_id": "cust_bluestone",
+    "amount_cents": 3155000,
+    "issued_on": {
+      "$date": "2026-05-29T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-06-28T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Copper wire and conduit, Union Depot Lofts",
+    "days_late": 160
+  },
+  {
+    "_id": "INV-3174",
+    "customer_id": "cust_bluestone",
+    "amount_cents": 3838000,
+    "issued_on": {
+      "$date": "2026-06-12T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-07-27T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-09-17T00:00:00Z"
+    },
+    "description": "Structural steel, Union Depot Lofts",
+    "days_late": 52
+  },
+  {
+    "_id": "INV-3175",
+    "customer_id": "cust_bluestone",
+    "amount_cents": 805000,
+    "issued_on": {
+      "$date": "2026-06-22T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-07-22T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Framing lumber, Union Depot Lofts",
+    "days_late": 136
+  },
+  {
+    "_id": "INV-3176",
+    "customer_id": "cust_bluestone",
+    "amount_cents": 4857800,
+    "issued_on": {
+      "$date": "2026-08-16T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-09-30T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-11-01T00:00:00Z"
+    },
+    "description": "Architectural shingles, Union Depot Lofts",
+    "days_late": 32
+  },
+  {
+    "_id": "INV-3177",
+    "customer_id": "cust_bluestone",
+    "amount_cents": 3596700,
+    "issued_on": {
+      "$date": "2026-11-10T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-12-10T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Exterior siding, Union Depot Lofts",
+    "days_late": 0
+  },
+  {
+    "_id": "INV-3178",
+    "customer_id": "cust_bluestone",
+    "amount_cents": 2948000,
+    "issued_on": {
+      "$date": "2026-11-13T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-12-13T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Rebar, Union Depot Lofts",
+    "days_late": 0
+  },
+  {
+    "_id": "INV-3179",
+    "customer_id": "cust_fairhaven",
+    "amount_cents": 4703700,
+    "issued_on": {
+      "$date": "2026-03-07T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-04-21T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-06-10T00:00:00Z"
+    },
+    "description": "Ready-mix concrete, Bayview Hotel",
+    "days_late": 50
+  },
+  {
+    "_id": "INV-3180",
+    "customer_id": "cust_fairhaven",
+    "amount_cents": 3256000,
+    "issued_on": {
+      "$date": "2026-05-28T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-06-27T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Engineered trusses, Bayview Hotel",
+    "days_late": 161
+  },
+  {
+    "_id": "INV-3181",
+    "customer_id": "cust_fairhaven",
+    "amount_cents": 3734000,
+    "issued_on": {
+      "$date": "2026-07-02T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-08-16T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-10-12T00:00:00Z"
+    },
+    "description": "Pressure-treated lumber, Bayview Hotel",
+    "days_late": 57
+  },
+  {
+    "_id": "INV-3182",
+    "customer_id": "cust_fairhaven",
+    "amount_cents": 600000,
+    "issued_on": {
+      "$date": "2026-07-26T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-08-25T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-10-09T00:00:00Z"
+    },
+    "description": "Copper wire and conduit, Bayview Hotel",
+    "days_late": 45
+  },
+  {
+    "_id": "INV-3183",
+    "customer_id": "cust_fairhaven",
+    "amount_cents": 5044000,
+    "issued_on": {
+      "$date": "2026-08-30T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-09-29T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-11-26T00:00:00Z"
+    },
+    "description": "Metal roofing, Bayview Hotel",
+    "days_late": 58
+  },
+  {
+    "_id": "INV-3184",
+    "customer_id": "cust_northstar",
+    "amount_cents": 3070000,
+    "issued_on": {
+      "$date": "2026-05-02T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-06-16T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-07-08T00:00:00Z"
+    },
+    "description": "Exterior siding, Cedar Grove Subdivision",
+    "days_late": 22
+  },
+  {
+    "_id": "INV-3185",
+    "customer_id": "cust_northstar",
+    "amount_cents": 3344000,
+    "issued_on": {
+      "$date": "2026-07-18T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-08-17T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-08-31T00:00:00Z"
+    },
+    "description": "Gravel and base rock, Cedar Grove Subdivision",
+    "days_late": 14
+  },
+  {
+    "_id": "INV-3186",
+    "customer_id": "cust_northstar",
+    "amount_cents": 1208000,
+    "issued_on": {
+      "$date": "2026-08-27T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-09-26T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-10-08T00:00:00Z"
+    },
+    "description": "Gravel and base rock, Cedar Grove Subdivision",
+    "days_late": 12
+  },
+  {
+    "_id": "INV-3187",
+    "customer_id": "cust_northstar",
+    "amount_cents": 1039000,
+    "issued_on": {
+      "$date": "2026-09-08T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-10-08T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-10-19T00:00:00Z"
+    },
+    "description": "Metal roofing, Cedar Grove Subdivision",
+    "days_late": 11
+  },
+  {
+    "_id": "INV-3188",
+    "customer_id": "cust_stonebridge",
+    "amount_cents": 4585300,
+    "issued_on": {
+      "$date": "2026-03-16T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-04-15T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-04-12T00:00:00Z"
+    },
+    "description": "Engineered trusses, Hillcrest Elementary",
+    "days_late": -3
+  },
+  {
+    "_id": "INV-3189",
+    "customer_id": "cust_stonebridge",
+    "amount_cents": 1398000,
+    "issued_on": {
+      "$date": "2026-03-29T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-04-28T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-04-27T00:00:00Z"
+    },
+    "description": "PEX and fittings, Hillcrest Elementary",
+    "days_late": -1
+  },
+  {
+    "_id": "INV-3190",
+    "customer_id": "cust_stonebridge",
+    "amount_cents": 2051000,
+    "issued_on": {
+      "$date": "2026-04-05T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-05-05T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-05-07T00:00:00Z"
+    },
+    "description": "Ready-mix concrete, Hillcrest Elementary",
+    "days_late": 2
+  },
+  {
+    "_id": "INV-3191",
+    "customer_id": "cust_stonebridge",
+    "amount_cents": 996000,
+    "issued_on": {
+      "$date": "2026-06-07T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-07-07T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-07-10T00:00:00Z"
+    },
+    "description": "Drywall, Hillcrest Elementary",
+    "days_late": 3
+  },
+  {
+    "_id": "INV-3192",
+    "customer_id": "cust_stonebridge",
+    "amount_cents": 4188500,
+    "issued_on": {
+      "$date": "2026-08-14T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-09-13T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-09-10T00:00:00Z"
+    },
+    "description": "Exterior siding, Hillcrest Elementary",
+    "days_late": -3
+  },
+  {
+    "_id": "INV-3193",
+    "customer_id": "cust_stonebridge",
+    "amount_cents": 867000,
+    "issued_on": {
+      "$date": "2026-10-18T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-11-17T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-11-16T00:00:00Z"
+    },
+    "description": "PEX and fittings, Hillcrest Elementary",
+    "days_late": -1
+  },
+  {
+    "_id": "INV-3194",
+    "customer_id": "cust_stonebridge",
+    "amount_cents": 1166000,
+    "issued_on": {
+      "$date": "2026-10-28T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-11-27T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-11-25T00:00:00Z"
+    },
+    "description": "Anchor bolts and hardware, Hillcrest Elementary",
+    "days_late": -2
+  },
+  {
+    "_id": "INV-3195",
+    "customer_id": "cust_stonebridge",
+    "amount_cents": 4248800,
+    "issued_on": {
+      "$date": "2026-11-05T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-12-05T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-11-20T00:00:00Z"
+    },
+    "description": "Structural steel, Hillcrest Elementary",
+    "days_late": -15
+  },
+  {
+    "_id": "INV-3196",
+    "customer_id": "cust_arrowhead",
+    "amount_cents": 615000,
+    "issued_on": {
+      "$date": "2026-03-08T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-04-07T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-04-09T00:00:00Z"
+    },
+    "description": "Structural steel, Valley Medical Plaza",
+    "days_late": 2
+  },
+  {
+    "_id": "INV-3197",
+    "customer_id": "cust_arrowhead",
+    "amount_cents": 398000,
+    "issued_on": {
+      "$date": "2026-03-25T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-05-09T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-05-07T00:00:00Z"
+    },
+    "description": "Rebar, Valley Medical Plaza",
+    "days_late": -2
+  },
+  {
+    "_id": "INV-3198",
+    "customer_id": "cust_arrowhead",
+    "amount_cents": 1241000,
+    "issued_on": {
+      "$date": "2026-03-30T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-04-29T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-04-30T00:00:00Z"
+    },
+    "description": "Metal roofing, Valley Medical Plaza",
+    "days_late": 1
+  },
+  {
+    "_id": "INV-3199",
+    "customer_id": "cust_arrowhead",
+    "amount_cents": 961000,
+    "issued_on": {
+      "$date": "2026-04-01T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-05-01T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-05-04T00:00:00Z"
+    },
+    "description": "Architectural shingles, Valley Medical Plaza",
+    "days_late": 3
+  },
+  {
+    "_id": "INV-3200",
+    "customer_id": "cust_arrowhead",
+    "amount_cents": 3445000,
+    "issued_on": {
+      "$date": "2026-04-28T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-05-28T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-05-28T00:00:00Z"
+    },
+    "description": "Structural steel, Valley Medical Plaza",
+    "days_late": 0
+  },
+  {
+    "_id": "INV-3201",
+    "customer_id": "cust_arrowhead",
+    "amount_cents": 4571300,
+    "issued_on": {
+      "$date": "2026-09-14T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-10-29T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-11-01T00:00:00Z"
+    },
+    "description": "Gravel and base rock, Valley Medical Plaza",
+    "days_late": 3
+  },
+  {
+    "_id": "INV-3202",
+    "customer_id": "cust_union_square",
+    "amount_cents": 2762000,
+    "issued_on": {
+      "$date": "2026-05-11T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-06-10T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-06-22T00:00:00Z"
+    },
+    "description": "Drywall, Cedar Grove Subdivision",
+    "days_late": 12
+  },
+  {
+    "_id": "INV-3203",
+    "customer_id": "cust_union_square",
+    "amount_cents": 3120100,
+    "issued_on": {
+      "$date": "2026-06-28T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-08-12T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-08-26T00:00:00Z"
+    },
+    "description": "Exterior siding, Cedar Grove Subdivision",
+    "days_late": 14
+  },
+  {
+    "_id": "INV-3204",
+    "customer_id": "cust_union_square",
+    "amount_cents": 1481000,
+    "issued_on": {
+      "$date": "2026-08-07T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-09-06T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-09-23T00:00:00Z"
+    },
+    "description": "Insulation, Cedar Grove Subdivision",
+    "days_late": 17
+  },
+  {
+    "_id": "INV-3205",
+    "customer_id": "cust_union_square",
+    "amount_cents": 3054700,
+    "issued_on": {
+      "$date": "2026-09-23T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-11-07T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-11-16T00:00:00Z"
+    },
+    "description": "Waterproofing membrane, Cedar Grove Subdivision",
+    "days_late": 9
+  },
+  {
+    "_id": "INV-3206",
+    "customer_id": "cust_union_square",
+    "amount_cents": 1611000,
+    "issued_on": {
+      "$date": "2026-10-16T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-11-15T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Ready-mix concrete, Cedar Grove Subdivision",
+    "days_late": 20
+  },
+  {
+    "_id": "INV-3207",
+    "customer_id": "cust_union_square",
+    "amount_cents": 3085000,
+    "issued_on": {
+      "$date": "2026-11-14T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-12-14T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Architectural shingles, Cedar Grove Subdivision",
+    "days_late": 0
+  },
+  {
+    "_id": "INV-3208",
+    "customer_id": "cust_oakmont",
+    "amount_cents": 874000,
+    "issued_on": {
+      "$date": "2026-04-09T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-05-24T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-07-17T00:00:00Z"
+    },
+    "description": "Gravel and base rock, Union Depot Lofts",
+    "days_late": 54
+  },
+  {
+    "_id": "INV-3209",
+    "customer_id": "cust_oakmont",
+    "amount_cents": 5291100,
+    "issued_on": {
+      "$date": "2026-04-28T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-05-28T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-07-17T00:00:00Z"
+    },
+    "description": "Drywall, Union Depot Lofts",
+    "days_late": 50
+  },
+  {
+    "_id": "INV-3210",
+    "customer_id": "cust_oakmont",
+    "amount_cents": 1126000,
+    "issued_on": {
+      "$date": "2026-05-20T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-06-19T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-07-30T00:00:00Z"
+    },
+    "description": "Concrete block, Union Depot Lofts",
+    "days_late": 41
+  },
+  {
+    "_id": "INV-3211",
+    "customer_id": "cust_oakmont",
+    "amount_cents": 661000,
+    "issued_on": {
+      "$date": "2026-06-25T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-07-25T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "PEX and fittings, Union Depot Lofts",
+    "days_late": 133
+  },
+  {
+    "_id": "INV-3212",
+    "customer_id": "cust_cedar_point",
+    "amount_cents": 494000,
+    "issued_on": {
+      "$date": "2026-03-12T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-04-11T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-05-22T00:00:00Z"
+    },
+    "description": "Concrete block, Oak Terrace Condos",
+    "days_late": 41
+  },
+  {
+    "_id": "INV-3213",
+    "customer_id": "cust_cedar_point",
+    "amount_cents": 1243000,
+    "issued_on": {
+      "$date": "2026-04-21T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-05-21T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-06-24T00:00:00Z"
+    },
+    "description": "Ready-mix concrete, Oak Terrace Condos",
+    "days_late": 34
+  },
+  {
+    "_id": "INV-3214",
+    "customer_id": "cust_cedar_point",
+    "amount_cents": 3173000,
+    "issued_on": {
+      "$date": "2026-07-21T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-08-20T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Gravel and base rock, Oak Terrace Condos",
+    "days_late": 107
+  },
+  {
+    "_id": "INV-3215",
+    "customer_id": "cust_cedar_point",
+    "amount_cents": 3016000,
+    "issued_on": {
+      "$date": "2026-10-10T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-11-09T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "HVAC ductwork, Oak Terrace Condos",
+    "days_late": 26
+  },
+  {
+    "_id": "INV-3216",
+    "customer_id": "cust_cedar_point",
+    "amount_cents": 3989000,
+    "issued_on": {
+      "$date": "2026-10-31T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-12-15T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Gravel and base rock, Oak Terrace Condos",
+    "days_late": 0
+  },
+  {
+    "_id": "INV-3217",
+    "customer_id": "cust_meridian",
+    "amount_cents": 2764000,
+    "issued_on": {
+      "$date": "2026-04-01T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-05-01T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-05-01T00:00:00Z"
+    },
+    "description": "PEX and fittings, Lakeside Marina",
+    "days_late": 0
+  },
+  {
+    "_id": "INV-3218",
+    "customer_id": "cust_meridian",
+    "amount_cents": 4393700,
+    "issued_on": {
+      "$date": "2026-05-02T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-06-16T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-06-16T00:00:00Z"
+    },
+    "description": "Engineered trusses, Lakeside Marina",
+    "days_late": 0
+  },
+  {
+    "_id": "INV-3219",
+    "customer_id": "cust_meridian",
+    "amount_cents": 1074000,
+    "issued_on": {
+      "$date": "2026-07-07T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-08-06T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-08-09T00:00:00Z"
+    },
+    "description": "Pressure-treated lumber, Lakeside Marina",
+    "days_late": 3
+  },
+  {
+    "_id": "INV-3220",
+    "customer_id": "cust_meridian",
+    "amount_cents": 2555000,
+    "issued_on": {
+      "$date": "2026-07-23T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-08-22T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-08-27T00:00:00Z"
+    },
+    "description": "Insulation, Lakeside Marina",
+    "days_late": 5
+  },
+  {
+    "_id": "INV-3221",
+    "customer_id": "cust_meridian",
+    "amount_cents": 3236400,
+    "issued_on": {
+      "$date": "2026-09-21T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-10-21T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-10-24T00:00:00Z"
+    },
+    "description": "Plywood sheathing, Lakeside Marina",
+    "days_late": 3
+  },
+  {
+    "_id": "INV-3222",
+    "customer_id": "cust_meridian",
+    "amount_cents": 3827000,
+    "issued_on": {
+      "$date": "2026-10-02T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-11-01T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Pressure-treated lumber, Lakeside Marina",
+    "days_late": 34
+  },
+  {
+    "_id": "INV-3223",
+    "customer_id": "cust_meridian",
+    "amount_cents": 1970000,
+    "issued_on": {
+      "$date": "2026-10-04T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-11-03T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Metal roofing, Lakeside Marina",
+    "days_late": 32
+  },
+  {
+    "_id": "INV-3224",
+    "customer_id": "cust_valley_forge",
+    "amount_cents": 854000,
+    "issued_on": {
+      "$date": "2026-09-23T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-11-07T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Waterproofing membrane, Fire Station 12",
+    "days_late": 28
+  },
+  {
+    "_id": "INV-3225",
+    "customer_id": "cust_valley_forge",
+    "amount_cents": 1679000,
+    "issued_on": {
+      "$date": "2026-10-15T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-11-14T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-11-23T00:00:00Z"
+    },
+    "description": "Anchor bolts and hardware, Fire Station 12",
+    "days_late": 9
+  },
+  {
+    "_id": "INV-3226",
+    "customer_id": "cust_valley_forge",
+    "amount_cents": 561000,
+    "issued_on": {
+      "$date": "2026-10-24T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-11-23T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-11-25T00:00:00Z"
+    },
+    "description": "Plywood sheathing, Fire Station 12",
+    "days_late": 2
+  },
+  {
+    "_id": "INV-3227",
+    "customer_id": "cust_ironwood",
+    "amount_cents": 523000,
+    "issued_on": {
+      "$date": "2026-03-15T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-04-14T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-04-14T00:00:00Z"
+    },
+    "description": "Waterproofing membrane, Bayview Hotel",
+    "days_late": 0
+  },
+  {
+    "_id": "INV-3228",
+    "customer_id": "cust_ironwood",
+    "amount_cents": 2493000,
+    "issued_on": {
+      "$date": "2026-05-06T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-06-20T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-06-23T00:00:00Z"
+    },
+    "description": "Metal roofing, Bayview Hotel",
+    "days_late": 3
+  },
+  {
+    "_id": "INV-3229",
+    "customer_id": "cust_ironwood",
+    "amount_cents": 826000,
+    "issued_on": {
+      "$date": "2026-08-12T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-09-26T00:00:00Z"
+    },
+    "status": "paid",
+    "paid_on": {
+      "$date": "2026-09-30T00:00:00Z"
+    },
+    "description": "Anchor bolts and hardware, Bayview Hotel",
+    "days_late": 4
+  },
+  {
+    "_id": "INV-3230",
+    "customer_id": "cust_ironwood",
+    "amount_cents": 1115000,
+    "issued_on": {
+      "$date": "2026-10-12T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-11-11T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Insulation, Bayview Hotel",
+    "days_late": 24
+  },
+  {
+    "_id": "INV-3231",
+    "customer_id": "cust_ironwood",
+    "amount_cents": 1390000,
+    "issued_on": {
+      "$date": "2026-11-17T00:00:00Z"
+    },
+    "due_on": {
+      "$date": "2026-12-17T00:00:00Z"
+    },
+    "status": "open",
+    "paid_on": null,
+    "description": "Copper wire and conduit, Bayview Hotel",
+    "days_late": 0
+  }
+]

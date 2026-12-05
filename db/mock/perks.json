@@ -1,0 +1,30 @@
+[
+  {
+    "_id": "order_credit",
+    "name": "$2,500 credit on the next materials order",
+    "cost_cents": 250000,
+    "worth_cents": 250000,
+    "active": true
+  },
+  {
+    "_id": "priority_dispatch",
+    "name": "Priority delivery dispatch for one quarter",
+    "cost_cents": 150000,
+    "worth_cents": 600000,
+    "active": true
+  },
+  {
+    "_id": "net_60",
+    "name": "Net-60 terms on the next three orders",
+    "cost_cents": 40000,
+    "worth_cents": 300000,
+    "active": true
+  },
+  {
+    "_id": "free_delivery",
+    "name": "Free delivery on the next five orders",
+    "cost_cents": 60000,
+    "worth_cents": 175000,
+    "active": true
+  }
+]
