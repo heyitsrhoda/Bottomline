@@ -1,0 +1,1173 @@
+[
+  {
+    "_id": "mdt_2052",
+    "invoice_id": "INV-2052",
+    "assessment_id": "asm_2052",
+    "tier": "A",
+    "rate_bps": 1500,
+    "budget_cents": 934500,
+    "body": {
+      "tier": "A",
+      "perk_budget_cents": 934500,
+      "allowed_perks": [
+        "order_credit",
+        "priority_dispatch",
+        "net_60",
+        "free_delivery"
+      ],
+      "offer_condition": [
+        "pay_by_date",
+        "autopay"
+      ],
+      "payment_plan": {
+        "max_installments": 2,
+        "max_days": 30
+      },
+      "banned": [
+        "cash_discount",
+        "write_off"
+      ]
+    },
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "mdt_2041",
+    "invoice_id": "INV-2041",
+    "assessment_id": "asm_2041",
+    "tier": "A",
+    "rate_bps": 1500,
+    "budget_cents": 600000,
+    "body": {
+      "tier": "A",
+      "perk_budget_cents": 600000,
+      "allowed_perks": [
+        "order_credit",
+        "priority_dispatch",
+        "net_60",
+        "free_delivery"
+      ],
+      "offer_condition": [
+        "pay_by_date",
+        "autopay"
+      ],
+      "payment_plan": {
+        "max_installments": 2,
+        "max_days": 30
+      },
+      "banned": [
+        "cash_discount",
+        "write_off"
+      ]
+    },
+    "created_at": {
+      "$date": "2026-12-05T10:01:00Z"
+    }
+  },
+  {
+    "_id": "mdt_2038",
+    "invoice_id": "INV-2038",
+    "assessment_id": "asm_2038",
+    "tier": "C",
+    "rate_bps": 300,
+    "budget_cents": 120000,
+    "body": {
+      "tier": "C",
+      "perk_budget_cents": 120000,
+      "allowed_perks": [
+        "order_credit",
+        "priority_dispatch",
+        "net_60",
+        "free_delivery"
+      ],
+      "offer_condition": [
+        "pay_by_date",
+        "autopay"
+      ],
+      "payment_plan": {
+        "max_installments": 2,
+        "max_days": 30
+      },
+      "banned": [
+        "cash_discount",
+        "write_off"
+      ]
+    },
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "mdt_2019",
+    "invoice_id": "INV-2019",
+    "assessment_id": "asm_2019",
+    "tier": "C",
+    "rate_bps": 300,
+    "budget_cents": 80250,
+    "body": {
+      "tier": "C",
+      "perk_budget_cents": 80250,
+      "allowed_perks": [
+        "order_credit",
+        "priority_dispatch",
+        "net_60",
+        "free_delivery"
+      ],
+      "offer_condition": [
+        "pay_by_date",
+        "autopay"
+      ],
+      "payment_plan": {
+        "max_installments": 2,
+        "max_days": 30
+      },
+      "banned": [
+        "cash_discount",
+        "write_off"
+      ]
+    },
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "mdt_2024",
+    "invoice_id": "INV-2024",
+    "assessment_id": "asm_2024",
+    "tier": "B",
+    "rate_bps": 800,
+    "budget_cents": 147600,
+    "body": {
+      "tier": "B",
+      "perk_budget_cents": 147600,
+      "allowed_perks": [
+        "order_credit",
+        "priority_dispatch",
+        "net_60",
+        "free_delivery"
+      ],
+      "offer_condition": [
+        "pay_by_date",
+        "autopay"
+      ],
+      "payment_plan": {
+        "max_installments": 2,
+        "max_days": 30
+      },
+      "banned": [
+        "cash_discount",
+        "write_off"
+      ]
+    },
+    "created_at": {
+      "$date": "2026-12-03T08:00:00Z"
+    }
+  },
+  {
+    "_id": "mdt_2047",
+    "invoice_id": "INV-2047",
+    "assessment_id": "asm_2047",
+    "tier": "B",
+    "rate_bps": 800,
+    "budget_cents": 89600,
+    "body": {
+      "tier": "B",
+      "perk_budget_cents": 89600,
+      "allowed_perks": [
+        "order_credit",
+        "priority_dispatch",
+        "net_60",
+        "free_delivery"
+      ],
+      "offer_condition": [
+        "pay_by_date",
+        "autopay"
+      ],
+      "payment_plan": {
+        "max_installments": 2,
+        "max_days": 30
+      },
+      "banned": [
+        "cash_discount",
+        "write_off"
+      ]
+    },
+    "created_at": {
+      "$date": "2026-12-04T08:00:00Z"
+    }
+  },
+  {
+    "_id": "mdt_1987",
+    "invoice_id": "INV-1987",
+    "assessment_id": "asm_1987",
+    "tier": "D",
+    "rate_bps": 0,
+    "budget_cents": 0,
+    "body": {
+      "tier": "D",
+      "perk_budget_cents": 0,
+      "allowed_perks": [],
+      "offer_condition": [
+        "pay_by_date",
+        "autopay"
+      ],
+      "payment_plan": {
+        "max_installments": 2,
+        "max_days": 30
+      },
+      "banned": [
+        "cash_discount",
+        "write_off"
+      ]
+    },
+    "created_at": {
+      "$date": "2026-12-04T08:00:00Z"
+    }
+  },
+  {
+    "_id": "mdt_3019",
+    "invoice_id": "INV-3019",
+    "assessment_id": "asm_3019",
+    "tier": "A",
+    "rate_bps": 1500,
+    "budget_cents": 202200,
+    "body": {
+      "tier": "A",
+      "perk_budget_cents": 202200,
+      "allowed_perks": [
+        "order_credit",
+        "priority_dispatch",
+        "net_60",
+        "free_delivery"
+      ],
+      "offer_condition": [
+        "pay_by_date",
+        "autopay"
+      ],
+      "payment_plan": {
+        "max_installments": 2,
+        "max_days": 30
+      },
+      "banned": [
+        "cash_discount",
+        "write_off"
+      ]
+    },
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "mdt_3022",
+    "invoice_id": "INV-3022",
+    "assessment_id": "asm_3022",
+    "tier": "B",
+    "rate_bps": 800,
+    "budget_cents": 256600,
+    "body": {
+      "tier": "B",
+      "perk_budget_cents": 256600,
+      "allowed_perks": [
+        "order_credit",
+        "priority_dispatch",
+        "net_60",
+        "free_delivery"
+      ],
+      "offer_condition": [
+        "pay_by_date",
+        "autopay"
+      ],
+      "payment_plan": {
+        "max_installments": 2,
+        "max_days": 30
+      },
+      "banned": [
+        "cash_discount",
+        "write_off"
+      ]
+    },
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "mdt_3029",
+    "invoice_id": "INV-3029",
+    "assessment_id": "asm_3029",
+    "tier": "A",
+    "rate_bps": 1500,
+    "budget_cents": 780000,
+    "body": {
+      "tier": "A",
+      "perk_budget_cents": 780000,
+      "allowed_perks": [
+        "order_credit",
+        "priority_dispatch",
+        "net_60",
+        "free_delivery"
+      ],
+      "offer_condition": [
+        "pay_by_date",
+        "autopay"
+      ],
+      "payment_plan": {
+        "max_installments": 2,
+        "max_days": 30
+      },
+      "banned": [
+        "cash_discount",
+        "write_off"
+      ]
+    },
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "mdt_3031",
+    "invoice_id": "INV-3031",
+    "assessment_id": "asm_3031",
+    "tier": "B",
+    "rate_bps": 800,
+    "budget_cents": 316784,
+    "body": {
+      "tier": "B",
+      "perk_budget_cents": 316784,
+      "allowed_perks": [
+        "order_credit",
+        "priority_dispatch",
+        "net_60",
+        "free_delivery"
+      ],
+      "offer_condition": [
+        "pay_by_date",
+        "autopay"
+      ],
+      "payment_plan": {
+        "max_installments": 2,
+        "max_days": 30
+      },
+      "banned": [
+        "cash_discount",
+        "write_off"
+      ]
+    },
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "mdt_3058",
+    "invoice_id": "INV-3058",
+    "assessment_id": "asm_3058",
+    "tier": "C",
+    "rate_bps": 300,
+    "budget_cents": 58560,
+    "body": {
+      "tier": "C",
+      "perk_budget_cents": 58560,
+      "allowed_perks": [
+        "order_credit",
+        "priority_dispatch",
+        "net_60",
+        "free_delivery"
+      ],
+      "offer_condition": [
+        "pay_by_date",
+        "autopay"
+      ],
+      "payment_plan": {
+        "max_installments": 2,
+        "max_days": 30
+      },
+      "banned": [
+        "cash_discount",
+        "write_off"
+      ]
+    },
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "mdt_3071",
+    "invoice_id": "INV-3071",
+    "assessment_id": "asm_3071",
+    "tier": "B",
+    "rate_bps": 800,
+    "budget_cents": 346360,
+    "body": {
+      "tier": "B",
+      "perk_budget_cents": 346360,
+      "allowed_perks": [
+        "order_credit",
+        "priority_dispatch",
+        "net_60",
+        "free_delivery"
+      ],
+      "offer_condition": [
+        "pay_by_date",
+        "autopay"
+      ],
+      "payment_plan": {
+        "max_installments": 2,
+        "max_days": 30
+      },
+      "banned": [
+        "cash_discount",
+        "write_off"
+      ]
+    },
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "mdt_3072",
+    "invoice_id": "INV-3072",
+    "assessment_id": "asm_3072",
+    "tier": "A",
+    "rate_bps": 1500,
+    "budget_cents": 700200,
+    "body": {
+      "tier": "A",
+      "perk_budget_cents": 700200,
+      "allowed_perks": [
+        "order_credit",
+        "priority_dispatch",
+        "net_60",
+        "free_delivery"
+      ],
+      "offer_condition": [
+        "pay_by_date",
+        "autopay"
+      ],
+      "payment_plan": {
+        "max_installments": 2,
+        "max_days": 30
+      },
+      "banned": [
+        "cash_discount",
+        "write_off"
+      ]
+    },
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "mdt_3082",
+    "invoice_id": "INV-3082",
+    "assessment_id": "asm_3082",
+    "tier": "D",
+    "rate_bps": 0,
+    "budget_cents": 0,
+    "body": {
+      "tier": "D",
+      "perk_budget_cents": 0,
+      "allowed_perks": [],
+      "offer_condition": [
+        "pay_by_date",
+        "autopay"
+      ],
+      "payment_plan": {
+        "max_installments": 2,
+        "max_days": 30
+      },
+      "banned": [
+        "cash_discount",
+        "write_off"
+      ]
+    },
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "mdt_3111",
+    "invoice_id": "INV-3111",
+    "assessment_id": "asm_3111",
+    "tier": "C",
+    "rate_bps": 300,
+    "budget_cents": 20040,
+    "body": {
+      "tier": "C",
+      "perk_budget_cents": 20040,
+      "allowed_perks": [
+        "order_credit",
+        "priority_dispatch",
+        "net_60",
+        "free_delivery"
+      ],
+      "offer_condition": [
+        "pay_by_date",
+        "autopay"
+      ],
+      "payment_plan": {
+        "max_installments": 2,
+        "max_days": 30
+      },
+      "banned": [
+        "cash_discount",
+        "write_off"
+      ]
+    },
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "mdt_3114",
+    "invoice_id": "INV-3114",
+    "assessment_id": "asm_3114",
+    "tier": "B",
+    "rate_bps": 800,
+    "budget_cents": 55520,
+    "body": {
+      "tier": "B",
+      "perk_budget_cents": 55520,
+      "allowed_perks": [
+        "order_credit",
+        "priority_dispatch",
+        "net_60",
+        "free_delivery"
+      ],
+      "offer_condition": [
+        "pay_by_date",
+        "autopay"
+      ],
+      "payment_plan": {
+        "max_installments": 2,
+        "max_days": 30
+      },
+      "banned": [
+        "cash_discount",
+        "write_off"
+      ]
+    },
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "mdt_3129",
+    "invoice_id": "INV-3129",
+    "assessment_id": "asm_3129",
+    "tier": "C",
+    "rate_bps": 300,
+    "budget_cents": 43890,
+    "body": {
+      "tier": "C",
+      "perk_budget_cents": 43890,
+      "allowed_perks": [
+        "order_credit",
+        "priority_dispatch",
+        "net_60",
+        "free_delivery"
+      ],
+      "offer_condition": [
+        "pay_by_date",
+        "autopay"
+      ],
+      "payment_plan": {
+        "max_installments": 2,
+        "max_days": 30
+      },
+      "banned": [
+        "cash_discount",
+        "write_off"
+      ]
+    },
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "mdt_3132",
+    "invoice_id": "INV-3132",
+    "assessment_id": "asm_3132",
+    "tier": "B",
+    "rate_bps": 800,
+    "budget_cents": 305040,
+    "body": {
+      "tier": "B",
+      "perk_budget_cents": 305040,
+      "allowed_perks": [
+        "order_credit",
+        "priority_dispatch",
+        "net_60",
+        "free_delivery"
+      ],
+      "offer_condition": [
+        "pay_by_date",
+        "autopay"
+      ],
+      "payment_plan": {
+        "max_installments": 2,
+        "max_days": 30
+      },
+      "banned": [
+        "cash_discount",
+        "write_off"
+      ]
+    },
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "mdt_3138",
+    "invoice_id": "INV-3138",
+    "assessment_id": "asm_3138",
+    "tier": "D",
+    "rate_bps": 0,
+    "budget_cents": 0,
+    "body": {
+      "tier": "D",
+      "perk_budget_cents": 0,
+      "allowed_perks": [],
+      "offer_condition": [
+        "pay_by_date",
+        "autopay"
+      ],
+      "payment_plan": {
+        "max_installments": 2,
+        "max_days": 30
+      },
+      "banned": [
+        "cash_discount",
+        "write_off"
+      ]
+    },
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "mdt_3140",
+    "invoice_id": "INV-3140",
+    "assessment_id": "asm_3140",
+    "tier": "D",
+    "rate_bps": 0,
+    "budget_cents": 0,
+    "body": {
+      "tier": "D",
+      "perk_budget_cents": 0,
+      "allowed_perks": [],
+      "offer_condition": [
+        "pay_by_date",
+        "autopay"
+      ],
+      "payment_plan": {
+        "max_installments": 2,
+        "max_days": 30
+      },
+      "banned": [
+        "cash_discount",
+        "write_off"
+      ]
+    },
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "mdt_3142",
+    "invoice_id": "INV-3142",
+    "assessment_id": "asm_3142",
+    "tier": "D",
+    "rate_bps": 0,
+    "budget_cents": 0,
+    "body": {
+      "tier": "D",
+      "perk_budget_cents": 0,
+      "allowed_perks": [],
+      "offer_condition": [
+        "pay_by_date",
+        "autopay"
+      ],
+      "payment_plan": {
+        "max_installments": 2,
+        "max_days": 30
+      },
+      "banned": [
+        "cash_discount",
+        "write_off"
+      ]
+    },
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "mdt_3145",
+    "invoice_id": "INV-3145",
+    "assessment_id": "asm_3145",
+    "tier": "B",
+    "rate_bps": 800,
+    "budget_cents": 105440,
+    "body": {
+      "tier": "B",
+      "perk_budget_cents": 105440,
+      "allowed_perks": [
+        "order_credit",
+        "priority_dispatch",
+        "net_60",
+        "free_delivery"
+      ],
+      "offer_condition": [
+        "pay_by_date",
+        "autopay"
+      ],
+      "payment_plan": {
+        "max_installments": 2,
+        "max_days": 30
+      },
+      "banned": [
+        "cash_discount",
+        "write_off"
+      ]
+    },
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "mdt_3153",
+    "invoice_id": "INV-3153",
+    "assessment_id": "asm_3153",
+    "tier": "C",
+    "rate_bps": 300,
+    "budget_cents": 150990,
+    "body": {
+      "tier": "C",
+      "perk_budget_cents": 150990,
+      "allowed_perks": [
+        "order_credit",
+        "priority_dispatch",
+        "net_60",
+        "free_delivery"
+      ],
+      "offer_condition": [
+        "pay_by_date",
+        "autopay"
+      ],
+      "payment_plan": {
+        "max_installments": 2,
+        "max_days": 30
+      },
+      "banned": [
+        "cash_discount",
+        "write_off"
+      ]
+    },
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "mdt_3160",
+    "invoice_id": "INV-3160",
+    "assessment_id": "asm_3160",
+    "tier": "B",
+    "rate_bps": 800,
+    "budget_cents": 162400,
+    "body": {
+      "tier": "B",
+      "perk_budget_cents": 162400,
+      "allowed_perks": [
+        "order_credit",
+        "priority_dispatch",
+        "net_60",
+        "free_delivery"
+      ],
+      "offer_condition": [
+        "pay_by_date",
+        "autopay"
+      ],
+      "payment_plan": {
+        "max_installments": 2,
+        "max_days": 30
+      },
+      "banned": [
+        "cash_discount",
+        "write_off"
+      ]
+    },
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "mdt_3161",
+    "invoice_id": "INV-3161",
+    "assessment_id": "asm_3161",
+    "tier": "B",
+    "rate_bps": 800,
+    "budget_cents": 302976,
+    "body": {
+      "tier": "B",
+      "perk_budget_cents": 302976,
+      "allowed_perks": [
+        "order_credit",
+        "priority_dispatch",
+        "net_60",
+        "free_delivery"
+      ],
+      "offer_condition": [
+        "pay_by_date",
+        "autopay"
+      ],
+      "payment_plan": {
+        "max_installments": 2,
+        "max_days": 30
+      },
+      "banned": [
+        "cash_discount",
+        "write_off"
+      ]
+    },
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "mdt_3173",
+    "invoice_id": "INV-3173",
+    "assessment_id": "asm_3173",
+    "tier": "D",
+    "rate_bps": 0,
+    "budget_cents": 0,
+    "body": {
+      "tier": "D",
+      "perk_budget_cents": 0,
+      "allowed_perks": [],
+      "offer_condition": [
+        "pay_by_date",
+        "autopay"
+      ],
+      "payment_plan": {
+        "max_installments": 2,
+        "max_days": 30
+      },
+      "banned": [
+        "cash_discount",
+        "write_off"
+      ]
+    },
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "mdt_3175",
+    "invoice_id": "INV-3175",
+    "assessment_id": "asm_3175",
+    "tier": "D",
+    "rate_bps": 0,
+    "budget_cents": 0,
+    "body": {
+      "tier": "D",
+      "perk_budget_cents": 0,
+      "allowed_perks": [],
+      "offer_condition": [
+        "pay_by_date",
+        "autopay"
+      ],
+      "payment_plan": {
+        "max_installments": 2,
+        "max_days": 30
+      },
+      "banned": [
+        "cash_discount",
+        "write_off"
+      ]
+    },
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "mdt_3180",
+    "invoice_id": "INV-3180",
+    "assessment_id": "asm_3180",
+    "tier": "B",
+    "rate_bps": 800,
+    "budget_cents": 260480,
+    "body": {
+      "tier": "B",
+      "perk_budget_cents": 260480,
+      "allowed_perks": [
+        "order_credit",
+        "priority_dispatch",
+        "net_60",
+        "free_delivery"
+      ],
+      "offer_condition": [
+        "pay_by_date",
+        "autopay"
+      ],
+      "payment_plan": {
+        "max_installments": 2,
+        "max_days": 30
+      },
+      "banned": [
+        "cash_discount",
+        "write_off"
+      ]
+    },
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "mdt_3206",
+    "invoice_id": "INV-3206",
+    "assessment_id": "asm_3206",
+    "tier": "B",
+    "rate_bps": 800,
+    "budget_cents": 128880,
+    "body": {
+      "tier": "B",
+      "perk_budget_cents": 128880,
+      "allowed_perks": [
+        "order_credit",
+        "priority_dispatch",
+        "net_60",
+        "free_delivery"
+      ],
+      "offer_condition": [
+        "pay_by_date",
+        "autopay"
+      ],
+      "payment_plan": {
+        "max_installments": 2,
+        "max_days": 30
+      },
+      "banned": [
+        "cash_discount",
+        "write_off"
+      ]
+    },
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "mdt_3211",
+    "invoice_id": "INV-3211",
+    "assessment_id": "asm_3211",
+    "tier": "D",
+    "rate_bps": 0,
+    "budget_cents": 0,
+    "body": {
+      "tier": "D",
+      "perk_budget_cents": 0,
+      "allowed_perks": [],
+      "offer_condition": [
+        "pay_by_date",
+        "autopay"
+      ],
+      "payment_plan": {
+        "max_installments": 2,
+        "max_days": 30
+      },
+      "banned": [
+        "cash_discount",
+        "write_off"
+      ]
+    },
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "mdt_3214",
+    "invoice_id": "INV-3214",
+    "assessment_id": "asm_3214",
+    "tier": "D",
+    "rate_bps": 0,
+    "budget_cents": 0,
+    "body": {
+      "tier": "D",
+      "perk_budget_cents": 0,
+      "allowed_perks": [],
+      "offer_condition": [
+        "pay_by_date",
+        "autopay"
+      ],
+      "payment_plan": {
+        "max_installments": 2,
+        "max_days": 30
+      },
+      "banned": [
+        "cash_discount",
+        "write_off"
+      ]
+    },
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "mdt_3215",
+    "invoice_id": "INV-3215",
+    "assessment_id": "asm_3215",
+    "tier": "D",
+    "rate_bps": 0,
+    "budget_cents": 0,
+    "body": {
+      "tier": "D",
+      "perk_budget_cents": 0,
+      "allowed_perks": [],
+      "offer_condition": [
+        "pay_by_date",
+        "autopay"
+      ],
+      "payment_plan": {
+        "max_installments": 2,
+        "max_days": 30
+      },
+      "banned": [
+        "cash_discount",
+        "write_off"
+      ]
+    },
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "mdt_3222",
+    "invoice_id": "INV-3222",
+    "assessment_id": "asm_3222",
+    "tier": "A",
+    "rate_bps": 1500,
+    "budget_cents": 574050,
+    "body": {
+      "tier": "A",
+      "perk_budget_cents": 574050,
+      "allowed_perks": [
+        "order_credit",
+        "priority_dispatch",
+        "net_60",
+        "free_delivery"
+      ],
+      "offer_condition": [
+        "pay_by_date",
+        "autopay"
+      ],
+      "payment_plan": {
+        "max_installments": 2,
+        "max_days": 30
+      },
+      "banned": [
+        "cash_discount",
+        "write_off"
+      ]
+    },
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "mdt_3223",
+    "invoice_id": "INV-3223",
+    "assessment_id": "asm_3223",
+    "tier": "A",
+    "rate_bps": 1500,
+    "budget_cents": 295500,
+    "body": {
+      "tier": "A",
+      "perk_budget_cents": 295500,
+      "allowed_perks": [
+        "order_credit",
+        "priority_dispatch",
+        "net_60",
+        "free_delivery"
+      ],
+      "offer_condition": [
+        "pay_by_date",
+        "autopay"
+      ],
+      "payment_plan": {
+        "max_installments": 2,
+        "max_days": 30
+      },
+      "banned": [
+        "cash_discount",
+        "write_off"
+      ]
+    },
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "mdt_3224",
+    "invoice_id": "INV-3224",
+    "assessment_id": "asm_3224",
+    "tier": "C",
+    "rate_bps": 300,
+    "budget_cents": 25620,
+    "body": {
+      "tier": "C",
+      "perk_budget_cents": 25620,
+      "allowed_perks": [
+        "order_credit",
+        "priority_dispatch",
+        "net_60",
+        "free_delivery"
+      ],
+      "offer_condition": [
+        "pay_by_date",
+        "autopay"
+      ],
+      "payment_plan": {
+        "max_installments": 2,
+        "max_days": 30
+      },
+      "banned": [
+        "cash_discount",
+        "write_off"
+      ]
+    },
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "_id": "mdt_3230",
+    "invoice_id": "INV-3230",
+    "assessment_id": "asm_3230",
+    "tier": "C",
+    "rate_bps": 300,
+    "budget_cents": 33450,
+    "body": {
+      "tier": "C",
+      "perk_budget_cents": 33450,
+      "allowed_perks": [
+        "order_credit",
+        "priority_dispatch",
+        "net_60",
+        "free_delivery"
+      ],
+      "offer_condition": [
+        "pay_by_date",
+        "autopay"
+      ],
+      "payment_plan": {
+        "max_installments": 2,
+        "max_days": 30
+      },
+      "banned": [
+        "cash_discount",
+        "write_off"
+      ]
+    },
+    "created_at": {
+      "$date": "2026-12-05T08:00:00Z"
+    }
+  }
+]

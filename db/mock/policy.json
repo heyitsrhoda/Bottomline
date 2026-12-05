@@ -1,0 +1,15 @@
+[
+  {
+    "_id": 1,
+    "required_conditions": [
+      "pay_by_date",
+      "autopay"
+    ],
+    "banned_actions": [
+      "cash_discount",
+      "write_off"
+    ],
+    "max_plan_installments": 2,
+    "max_plan_days": 30
+  }
+]
