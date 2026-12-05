@@ -70,12 +70,9 @@ MongoDB Atlas works the same way: put its connection string in `MONGODB_URI`. A 
 | `DEMO_CLIENT_PHONE` | The only number a call may go to (it must also be on the voice service's allowlist) | No call can be placed |
 | `VOICE_SERVICE_URL`, `VOICE_SERVICE_TOKEN` | Where `voice-service/` listens, and its bearer token | `POST /api/calls` only works with `dry_run` |
 | `AGENT_API_SECRET` | The conversation API requires the `x-agent-secret` header | The API is open (fine on localhost) |
-| `APP_PASSWORD` | The screens and every API call ask for this password (HTTP Basic, any user name). Set it before the server is reachable from outside | Everything is open (fine on localhost) |
 | `BUSINESS_NAME` | The name in the sidebar | Halden Supply Co. |
 
 No real customer is ever contacted: email goes only to `DEMO_CLIENT_EMAIL`, calls only to `DEMO_CLIENT_PHONE`.
-
-With `APP_PASSWORD` set, a service that has the agent secret can still use the conversation API (`/api/conversations...`, `/api/calls`) without the password; everything else, including `POST /api/reset`, needs it.
 
 A write to MongoDB that fails is not dropped: the server keeps the change in memory and tries again (after 1 s, 2 s, 4 s, up to 30 s). `GET /api/state` shows `writes.ok`.
 
