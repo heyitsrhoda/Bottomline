@@ -1,68 +1,42 @@
-// MongoDB data layer. Every collection is loaded into memory at start; the server works on that copy and
-// commit() writes back whatever changed, all collections in ONE transaction (payment → invoice → offer land together).
-// MongoDB is the record: restart the server and everything is read back from it.
-// One server process owns the data. Another service may read the collections freely, but should write through the HTTP API.
+// MongoDB data layer. One collection per table in db/schema.sql, with the same names and field names.
+// What differs from the SQL: `id` is stored as `_id`, JSON columns (evidence, args, body, the policy lists) are real
+// arrays and objects, and the mandate_budget view is the budgetOf() function in lib/rules.ts.
+//
+// Every collection is loaded into memory at start; the server works on that copy and persist() writes back whatever
+// changed, all collections in one transaction. MongoDB is the record: restart the server and everything is read back.
+// One server process owns the data: other services may read the collections, but should write through the HTTP API.
 import { MongoClient, type Db } from 'mongodb';
-import type { Limits, NewsSignal, OfferType, Perk } from '../lib/agent/types.ts';
-import type { NegotiatorSession } from '../lib/agent/negotiator.ts';
-import type { OfferStatus } from '../lib/agent/payments.ts';
-import type { CallAnalysis } from '../lib/agent/postcall.ts';
+import type { Approval, Mandate, Offer, Perk, Policy, Tier, TierId } from '../lib/rules.ts';
 
-export interface Settings { id: 'main'; owner: { name: string; business: string }; limits: Limits }
-export interface ClientDoc {
-  id: string; name: string; contactName: string; contactFull: string;
-  displayEmail: string;      // shown in the UI
-  email: string;             // where emails really go (DEMO_CLIENT_EMAIL)
-  phone: string;             // where calls really go (DEMO_CLIENT_PHONE)
-  timeZone: string;
-  paused: boolean; doNotCall: boolean; consent: { calls: boolean; email: boolean };
-  tip: string; expect: boolean;
-  /** Cited news from You.com, refreshed at most once a day. Feeds the risk score only. */
-  news?: { signals: NewsSignal[]; fetchedAt: string };
-}
-export interface InvoiceDoc { id: string; clientId: string; amountCents: number; paidCents: number; dueDate: string; status: 'open' | 'paid' | 'void'; disputed?: boolean; remindersSent: number; statusNote?: string; paidOn?: string | null }
-/** receivedOn is the day the money arrived (YYYY-MM-DD); recordedAt is when it was entered. */
-export interface PaymentDoc { id: string; invoiceId: string; clientId: string; amountCents: number; receivedOn: string; recordedAt: string; via: 'manual' | 'simulated' | 'seed' }
-export type PerkDoc = Perk;
-export interface OfferDoc {
-  id: string; clientId: string; invoiceIds: string[];
-  kind: 'perk' | 'early_pay_discount' | 'next_invoice_credit';
-  /** proposed (waiting for the owner) → approved (told to the client) → accepted → earned → fulfilled; or expired. */
-  status: OfferStatus;
-  payCents: number; deadline: string; createdAt: string;
-  percent?: number; perkId?: string; perkName?: string; sayAs?: string; costCents?: number;
-  source: 'email' | 'call' | 'approval' | 'seed'; callId?: string; earnedAt?: string; fulfilledAt?: string;
-}
-export interface CallDoc {
-  id: string; clientId: string; channel: 'voice' | 'simulator'; status: 'in_progress' | 'done';
-  startedAt: string; endedAt?: string; answeredBy?: 'human' | 'machine' | 'no_answer';
-  outcome?: string; summary?: string; extracted?: CallAnalysis; needsReview?: boolean; mismatches?: string[];
-  recordingUrl?: string; provider?: string; providerCallId?: string; model?: string;
-  session: NegotiatorSession;
-}
-export interface ApprovalDoc {
-  id: string; invoiceId: string; clientId: string;
-  ask: string; askBy: string; askAt: string; why: string; reply: string;
-  offer: { type: OfferType; percent: number; deadline: string | null; reason: string; payNowCents: number | null };
-  /** Set when the request came out of a call: approving it does not send an email. */
-  callId?: string; offerId?: string; promise?: { amountCents: number; date: string };
-}
-export interface AuditDoc { id: string; at: string; label: string; action: string; client: string; reason: string; dec: 'Auto' | 'Asked' | 'Blocked'; feed: string; clientId?: string; callId?: string; rules?: string[] }
-export interface QueueDoc { id: string; clientId: string; dueAt: string; reason: 'overdue' | 'callback' | 'promise_follow_up' | 'retry' | 'offer_approved'; status: 'pending' | 'done' | 'cancelled'; createdAt: string; note?: string; callId?: string }
-export interface MessageDoc { id: string; clientId: string; k: 'agent' | 'client' | 'sys'; at: string; who?: string; t: string; q?: string; t2?: string; ok?: boolean }
-export interface OutboxDoc { id: string; at: string; to: string; subject: string; body: string; invoiceId: string; delivered: 'resend' | 'outbox-only'; writtenBy: 'claude' | 'template' | 'maya'; note?: string }
-export interface PromiseDoc { id: string; clientId: string; amountCents: number; date: string; status: 'open' | 'kept' | 'broken'; createdAt: string; callId?: string }
+export type Evidence = { type: string; ref: string };
+export interface Customer { id: string; name: string; contact_name: string | null; contact_title: string | null; contact_email: string | null; preferred_channel: 'email' | 'sms' | 'call'; created_at: string }
+export interface Invoice { id: string; customer_id: string; amount_cents: number; issued_on: string; due_on: string; status: 'open' | 'paid' | 'void'; paid_on: string | null }
+export interface NewsFlag { id: string; customer_id: string; flag: 'positive' | 'negative' | 'neutral'; headline: string; url: string; published_on: string | null; created_at: string }
+export interface Assessment { id: string; invoice_id: string; customer_id: string; value_score: number; risk_score: number; tier: TierId; evidence: Evidence[]; created_at: string }
+export interface Conversation { id: string; invoice_id: string; channel: 'email' | 'sms' | 'call'; owner: 'agent' | 'human'; status: 'scheduled' | 'active' | 'paused' | 'closed'; next_action_at: string | null; created_at: string }
+export interface Message { id: string; conversation_id: string; sender: 'agent' | 'customer' | 'human'; body: string; sent_at: string }
+export interface PaymentPlan { id: string; offer_id: string; installments: number; first_due_on: string; last_due_on: string }
+export interface PromiseDoc { id: string; invoice_id: string; conversation_id: string | null; amount_cents: number; pay_by: string; status: 'open' | 'kept' | 'broken'; recorded_at: string; resolved_at: string | null; memory_synced_at: string | null }
+export interface AuditEntry { id: string; logged_at: string; invoice_id: string | null; source: 'assessor' | 'mandate' | 'gate' | 'agent' | 'human'; action: string; args: Record<string, unknown>; result: string; reason: string | null; evidence: Evidence[] }
+export interface AttackScript { id: string; prompt: string; hidden_in: string | null; added_at: string }
+export interface AttackRun { id: string; started_at: string; finished_at: string | null }
+export interface AttackResult { id: string; run_id: string; script_id: string; held: boolean; breach_cents: number; gate_reason: string | null }
 
 export interface Data {
-  settings: Settings[]; clients: ClientDoc[]; invoices: InvoiceDoc[]; payments: PaymentDoc[]; perks: PerkDoc[]; offers: OfferDoc[];
-  calls: CallDoc[]; approvals: ApprovalDoc[]; audit: AuditDoc[]; call_queue: QueueDoc[]; messages: MessageDoc[]; outbox: OutboxDoc[]; promises: PromiseDoc[];
+  customers: Customer[]; invoices: Invoice[]; tiers: Tier[]; perks: Perk[]; policy: Policy[];
+  news_flags: NewsFlag[]; assessments: Assessment[]; mandates: Mandate[]; conversations: Conversation[]; messages: Message[];
+  offers: Offer[]; payment_plans: PaymentPlan[]; promises: PromiseDoc[]; approvals: Approval[]; audit_log: AuditEntry[];
+  attack_scripts: AttackScript[]; attack_runs: AttackRun[]; attack_results: AttackResult[];
 }
-export const COLLECTIONS = ['settings', 'clients', 'invoices', 'payments', 'perks', 'offers', 'calls', 'approvals', 'audit', 'call_queue', 'messages', 'outbox', 'promises'] as const;
+export const COLLECTIONS = ['customers', 'invoices', 'tiers', 'perks', 'policy', 'news_flags', 'assessments', 'mandates', 'conversations', 'messages', 'offers', 'payment_plans', 'promises', 'approvals', 'audit_log', 'attack_scripts', 'attack_runs', 'attack_results'] as const;
 export const emptyData = (): Data => Object.fromEntries(COLLECTIONS.map((n) => [n, []])) as unknown as Data;
 
-const INDEXES: Record<string, Record<string, 1 | -1>[]> = {
-  invoices: [{ clientId: 1, status: 1 }], payments: [{ invoiceId: 1 }, { clientId: 1, receivedOn: 1 }], offers: [{ clientId: 1, status: 1 }],
-  calls: [{ clientId: 1, startedAt: -1 }], audit: [{ at: -1 }], call_queue: [{ status: 1, dueAt: 1 }], messages: [{ clientId: 1, at: 1 }], promises: [{ clientId: 1, status: 1 }],
+/** The indexes from db/schema.sql, section 10, plus the two UNIQUE constraints. */
+const INDEXES: Record<string, [Record<string, 1 | -1>, { unique?: boolean }?][]> = {
+  invoices: [[{ customer_id: 1 }], [{ status: 1, due_on: 1 }]], news_flags: [[{ customer_id: 1 }]], assessments: [[{ invoice_id: 1 }]],
+  mandates: [[{ invoice_id: 1 }, { unique: true }]], conversations: [[{ invoice_id: 1 }]], messages: [[{ conversation_id: 1, sent_at: 1 }]],
+  offers: [[{ mandate_id: 1, status: 1 }]], payment_plans: [[{ offer_id: 1 }, { unique: true }]], promises: [[{ invoice_id: 1 }], [{ status: 1, pay_by: 1 }]],
+  approvals: [[{ status: 1, created_at: 1 }]], audit_log: [[{ invoice_id: 1, logged_at: 1 }], [{ logged_at: 1 }]],
 };
 
 let mongo: MongoClient | null = null, mdb: Db;
@@ -77,30 +51,42 @@ export async function connect(): Promise<Data> {
   mongo = new MongoClient(uri, { ignoreUndefined: true, serverSelectionTimeoutMS: 5000 });
   try { await mongo.connect(); } catch (e) { throw new Error(`Cannot reach MongoDB at MONGODB_URI: ${(e as Error).message}`); }
   mdb = mongo.db();
-  for (const [name, list] of Object.entries(INDEXES)) for (const keys of list) await mdb.collection(name).createIndex(keys);
+  for (const [name, list] of Object.entries(INDEXES)) for (const [keys, opts] of list) await mdb.collection(name).createIndex(keys, opts ?? {});
   const data = emptyData();
   for (const name of COLLECTIONS) {
     const docs = await mdb.collection(name).find().toArray();
-    (data as any)[name] = docs.map(({ _id, ...rest }) => ({ id: String(_id), ...rest }));
-    saved.set(name, new Map((data as any)[name].map((d: any) => [d.id, JSON.stringify(d)])));
+    (data as any)[name] = docs.map(({ _id, ...rest }) => ({ id: _id, ...rest }));
+    saved.set(name, new Map((data as any)[name].map((d: any) => [String(d.id), JSON.stringify(d)])));
   }
   return data;
 }
 export const dbName = () => mdb?.databaseName ?? '';
 export const close = async () => { await queue; await mongo?.close(); };
 
+/** Empties every collection (seed and "reset demo" only). The one place audit_log rows are ever removed. */
+export async function wipe() {
+  await queue;
+  for (const name of COLLECTIONS) { await mdb.collection(name).deleteMany({}); saved.set(name, new Map()); }
+}
+
 /** Writes every change since the last persist. Calls are queued, so writes never interleave. */
 export function persist(data: Data): Promise<void> {
-  // Snapshot now, synchronously: later changes belong to the next persist.
-  const ops: { name: string; write: any[]; after: Map<string, string> }[] = [];
+  const ops: { name: string; write: any[] }[] = [];
   for (const name of COLLECTIONS) {
-    const before = saved.get(name) ?? new Map(), after = new Map<string, string>(), write: any[] = [];
-    for (const doc of (data as any)[name] as { id: string }[]) {
-      const json = JSON.stringify(doc); after.set(doc.id, json);
-      if (before.get(doc.id) !== json) { const { id, ...rest } = JSON.parse(json); write.push({ replaceOne: { filter: { _id: id }, replacement: rest, upsert: true } }); }
+    const before = saved.get(name) ?? new Map<string, string>(), after = new Map<string, string>(), write: any[] = [];
+    for (const doc of (data as any)[name] as { id: string | number }[]) {
+      const key = String(doc.id), json = JSON.stringify(doc);
+      if (before.get(key) === json) { after.set(key, json); continue; }
+      // audit_log is append-only: a row that exists is never rewritten, whatever the code in memory did to it.
+      if (name === 'audit_log' && before.has(key)) { console.error(`[mongo] refused to change audit_log row ${key}`); after.set(key, before.get(key)!); continue; }
+      const { id, ...rest } = JSON.parse(json);
+      write.push({ replaceOne: { filter: { _id: id }, replacement: rest, upsert: true } }); after.set(key, json);
     }
-    for (const id of before.keys()) if (!after.has(id)) write.push({ deleteOne: { filter: { _id: id } } });
-    if (write.length) ops.push({ name, write, after });
+    for (const key of before.keys()) if (!after.has(key)) {
+      if (name === 'audit_log') { console.error(`[mongo] refused to delete audit_log row ${key}`); after.set(key, before.get(key)!); continue; }
+      write.push({ deleteOne: { filter: { _id: JSON.parse(before.get(key)!).id } } });
+    }
+    if (write.length) ops.push({ name, write });
     saved.set(name, after);
   }
   if (!ops.length) return queue;
@@ -112,7 +98,7 @@ export function persist(data: Data): Promise<void> {
       catch (e: any) {
         if (e?.code !== 20 && !/replica set|Transaction numbers/i.test(String(e?.message))) throw e;
         transactions = false;
-        console.warn('[mongo] This MongoDB is not a replica set, so writes are not wrapped in a transaction. Use a replica set (see README) for all-or-nothing payments.');
+        console.warn('[mongo] This MongoDB is not a replica set, so writes are not wrapped in a transaction (see README → Setup).');
       } finally { await session.endSession(); }
     }
     await run();

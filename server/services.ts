@@ -1,133 +1,95 @@
-// External services. Each one falls back to a safe local mode when its key is missing,
-// so the demo runs end to end even before every account is set up.
-import Anthropic from '@anthropic-ai/sdk';
+// External services. Each one falls back to a safe local mode when its key is missing. MongoDB is the only one required.
 import { Resend } from 'resend';
 import { voiceProvider } from './voice.ts';
-import { classifyNews, type SearchResult } from '../lib/agent/news.ts';
-import { ANALYSIS_SCHEMA } from '../lib/agent/postcall.ts';
-import type { Model } from '../lib/agent/negotiator.ts';
-import type { NewsSignal } from '../lib/agent/types.ts';
 
 export const env = {
   port: Number(process.env.PORT ?? 3000),
   publicUrl: (process.env.PUBLIC_URL ?? `http://localhost:${process.env.PORT ?? 3000}`).replace(/\/$/, ''),
+  business: process.env.BUSINESS_NAME ?? 'Halden Supply Co.',
+  /** The only inbox and phone the system may ever reach. No real customer is ever contacted. */
   demoEmail: process.env.DEMO_CLIENT_EMAIL ?? '',
-  emailFrom: process.env.EMAIL_FROM ?? 'Fieldnote Studio <onboarding@resend.dev>',
-  timeZone: process.env.TIME_ZONE ?? 'America/New_York',
-  /** The only phone number the system may ever dial. */
   demoPhone: process.env.DEMO_CLIENT_PHONE ?? '',
-  /** Shared secret the voice service and the external AI agent send as the x-agent-secret header. */
+  emailFrom: process.env.EMAIL_FROM ?? 'Bottomline <onboarding@resend.dev>',
+  /** Shared secret the AI agent and voice services send as the x-agent-secret header. */
   agentSecret: process.env.AGENT_API_SECRET ?? '',
-  callModel: process.env.CALL_MODEL ?? 'claude-haiku-5-5',
   cogneeUrl: (process.env.COGNEE_API_URL ?? '').replace(/\/$/, ''),
   cogneeKey: process.env.COGNEE_API_KEY ?? '',
   youKey: process.env.YOU_API_KEY ?? '',
 };
 
-const hasAnthropic = Boolean(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN);
-export const anthropic = hasAnthropic ? new Anthropic() : null;
-
-export const resend = process.env.RESEND_API_KEY && env.demoEmail ? new Resend(process.env.RESEND_API_KEY) : null;
+const resend = process.env.RESEND_API_KEY && env.demoEmail ? new Resend(process.env.RESEND_API_KEY) : null;
 
 export const modes = () => ({
-  claude: anthropic ? 'live' : 'template',
-  email: resend ? 'Resend' : 'outbox only',
   db: 'MongoDB',
+  email: resend ? 'Resend' : 'stored only',
   memory: env.cogneeUrl ? 'Cognee' : 'MongoDB only',
   news: env.youKey ? 'You.com' : 'off',
   voice: voiceProvider()?.name ?? 'not connected',
 });
 
-/** Ask Claude for an email draft. Returns null if unavailable, refused or failed, so callers fall back to the template. */
-export async function writeWithClaude(prompt: { system: string; user: string }): Promise<string | null> {
-  if (!anthropic) return null;
-  try {
-    const msg = await anthropic.beta.messages.create({
-      model: 'claude-opus-5-5',
-      max_tokens: 4000,
-      betas: ['server-side-fallback-2026-07-01'],
-      fallbacks: 'default',
-      output_config: { effort: 'low' },
-      system: prompt.system,
-      messages: [{ role: 'user', content: prompt.user }],
-    } as any);
-    if (msg.stop_reason === 'refusal') return null;
-    const text = msg.content.filter((b: any) => b.type === 'text').map((b: any) => b.text).join('\n').trim();
-    return text || null;
-  } catch (err) {
-    if (err instanceof Anthropic.RateLimitError) console.warn('[claude] rate limited, using template');
-    else if (err instanceof Anthropic.APIError) console.warn(`[claude] API error ${err.status}: ${err.message}`);
-    else console.warn('[claude] failed:', (err as Error).message);
-    return null;
-  }
-}
-
-export async function sendEmail(to: string, subject: string, text: string): Promise<{ ok: boolean; note?: string }> {
-  if (!resend) return { ok: false, note: 'No RESEND_API_KEY / DEMO_CLIENT_EMAIL: saved to the outbox only.' };
-  const html = `<div style="font:15px/1.6 -apple-system,Segoe UI,Arial,sans-serif;color:#1A1A1A;max-width:560px">${text
-    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-    .replace(/(https?:\/\/[^\s]+)/g, '<a href="$1" style="display:inline-block;background:#2EAD6B;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:600;margin:6px 0">View invoice</a>')
-    .replace(/\n/g, '<br>')}</div>`;
-  const { error } = await resend.emails.send({ from: env.emailFrom, to, subject, text, html });
-  return error ? { ok: false, note: `Resend error: ${error.message}` } : { ok: true };
-}
-
-// ---------- the built-in reference agent's model (the real agent is a separate service, see README → AI agent) ----------
-export const liveModel: Model | null = anthropic
-  ? async (req) => (await anthropic.messages.create({ model: env.callModel, max_tokens: 1024, system: req.system, tools: req.tools as any, messages: req.messages })) as any
-  : null;
-
-/** Post-call analysis as schema-shaped JSON, or null (the caller then uses the summary written by code). */
-export async function analyseCall(prompt: { system: string; user: string }): Promise<unknown | null> {
-  if (!anthropic || !prompt.user.trim()) return null;
-  try {
-    const msg = await anthropic.messages.create({ model: 'claude-opus-5-5', max_tokens: 2000, system: prompt.system, messages: [{ role: 'user', content: prompt.user }], output_config: { effort: 'low', format: { type: 'json_schema', schema: ANALYSIS_SCHEMA } } } as any);
-    if (msg.stop_reason === 'refusal') return null;
-    return JSON.parse(msg.content.filter((b: any) => b.type === 'text').map((b: any) => b.text).join(''));
-  } catch (err) { console.warn('[claude] call analysis failed:', (err as Error).message); return null; }
+/** Sends an agent or human message of an email conversation. Always to DEMO_CLIENT_EMAIL, never to the customer's address. */
+export async function sendEmail(subject: string, text: string): Promise<boolean> {
+  if (!resend) return false;
+  try { const { error } = await resend.emails.send({ from: env.emailFrom, to: env.demoEmail, subject, text }); if (error) console.warn('[resend]', error.message); return !error; }
+  catch (e) { console.warn('[resend]', (e as Error).message); return false; }
 }
 
 const timed = (ms: number) => AbortSignal.timeout(ms);
 
-// ---------- You.com: cited news about a client, for the Assessor ----------
-/** Returns null when You.com is off or failed (keep what is cached), else the classified signals (possibly none). */
-export async function searchNews(clientName: string, now: Date): Promise<NewsSignal[] | null> {
+// ---------- You.com: cited news about a customer, stored as news_flags ----------
+const NEGATIVE = /\b(bankrupt\w*|insolven\w*|chapter (7|11)|receivership|liquidat\w*|lay-?offs?|laid off|job cuts|downsiz\w*|shut(s|ting)? down|going out of business|ceas\w+ operations|lawsuit|sued|fraud|indict\w*|default(s|ed)? on|evict\w*)\b/i;
+const POSITIVE = /\b(series [a-e]|funding round|raises? \$|raised \$|secures? \$|acquires?|expand(s|ing|ed)|opens? (a |its )?(new|second|third)|record (revenue|sales|quarter))\b/i;
+const nameKey = (name: string) => name.toLowerCase().replace(/[.,]/g, '').replace(/\b(co|inc|llc|ltd|corp|company|group|the)\b/g, '').replace(/\s+/g, ' ').trim();
+
+export interface NewsItem { flag: 'positive' | 'negative'; headline: string; url: string; published_on: string | null }
+/** Sorts headlines by keyword rules; a headline counts only if it names the customer. Pure, so it is tested. */
+export function classifyNews(results: { title: string; url: string; description?: string; published?: string }[], customerName: string): NewsItem[] {
+  const key = nameKey(customerName), out: NewsItem[] = [];
+  for (const r of results) {
+    if (!/^https?:\/\//.test(r.url ?? '')) continue;
+    const text = `${r.title} ${r.description ?? ''}`;
+    if (!key || !text.toLowerCase().replace(/[.,]/g, '').includes(key)) continue;
+    const flag = NEGATIVE.test(text) ? 'negative' : POSITIVE.test(text) ? 'positive' : null;
+    if (flag) out.push({ flag, headline: r.title.slice(0, 200), url: r.url, published_on: r.published && !Number.isNaN(Date.parse(r.published)) ? new Date(r.published).toISOString().slice(0, 10) : null });
+  }
+  return out.slice(0, 5);
+}
+/** null = You.com is off or failed (keep what is stored). */
+export async function searchNews(customerName: string): Promise<NewsItem[] | null> {
   if (!env.youKey) return null;
   try {
-    const res = await fetch('https://ydc-index.io/v1/search', { method: 'POST', signal: timed(6000), headers: { 'X-API-Key': env.youKey, 'content-type': 'application/json' }, body: JSON.stringify({ query: `"${clientName}" news`, count: 10, freshness: 'year' }) });
+    const res = await fetch('https://ydc-index.io/v1/search', { method: 'POST', signal: timed(6000), headers: { 'X-API-Key': env.youKey, 'content-type': 'application/json' }, body: JSON.stringify({ query: `"${customerName}" news`, count: 10, freshness: 'year' }) });
     if (!res.ok) { console.warn(`[you.com] ${res.status}`); return null; }
     const data: any = await res.json();
     const web: any[] = [...(data?.results?.web ?? []), ...(data?.results?.news ?? [])];
-    const results: SearchResult[] = web.map((r) => ({ title: String(r.title ?? ''), url: String(r.url ?? ''), description: [r.description, ...(r.snippets ?? [])].filter(Boolean).join(' '), publishedAt: r.page_age || undefined }));
-    return classifyNews(results, clientName, now);
+    return classifyNews(web.map((r) => ({ title: String(r.title ?? ''), url: String(r.url ?? ''), description: [r.description, ...(r.snippets ?? [])].filter(Boolean).join(' '), published: r.page_age })), customerName);
   } catch (err) { console.warn('[you.com] failed:', (err as Error).message); return null; }
 }
 
-// ---------- Cognee: long-term memory of conversations, one dataset per client ----------
+// ---------- Cognee: long-term memory, one dataset per customer ----------
 const cogneeHeaders = (): Record<string, string> => (env.cogneeKey ? { 'X-Api-Key': env.cogneeKey, authorization: `Bearer ${env.cogneeKey}` } : {});
-const dataset = (clientId: string) => `bottomline_client_${clientId.replace(/[^a-z0-9_]/gi, '_')}`;
+const dataset = (customerId: string) => `bottomline_${customerId.replace(/[^a-z0-9_]/gi, '_')}`;
 
-/** Stores one paragraph about a client and rebuilds their graph. Never throws: MongoDB already has the record. */
-export async function cogneeRemember(clientId: string, text: string): Promise<boolean> {
+/** Stores one paragraph about a customer and rebuilds their graph. Never throws: MongoDB already has the record. */
+export async function cogneeRemember(customerId: string, text: string): Promise<boolean> {
   if (!env.cogneeUrl) return false;
   try {
     const form = new FormData();
-    form.append('datasetName', dataset(clientId));
-    form.append('data', new Blob([text], { type: 'text/plain' }), `call-${Date.now()}.txt`);
+    form.append('datasetName', dataset(customerId));
+    form.append('data', new Blob([text], { type: 'text/plain' }), `note-${Date.now()}.txt`);
     const add = await fetch(`${env.cogneeUrl}/api/v1/add`, { method: 'POST', signal: timed(30_000), headers: cogneeHeaders(), body: form });
     if (!add.ok) throw new Error(`add ${add.status} ${(await add.text()).slice(0, 200)}`);
-    const cog = await fetch(`${env.cogneeUrl}/api/v1/cognify`, { method: 'POST', signal: timed(120_000), headers: { ...cogneeHeaders(), 'content-type': 'application/json' }, body: JSON.stringify({ datasets: [dataset(clientId)] }) });
+    const cog = await fetch(`${env.cogneeUrl}/api/v1/cognify`, { method: 'POST', signal: timed(120_000), headers: { ...cogneeHeaders(), 'content-type': 'application/json' }, body: JSON.stringify({ datasets: [dataset(customerId)] }) });
     if (!cog.ok) throw new Error(`cognify ${cog.status}`);
     return true;
   } catch (err) { console.warn('[cognee] remember failed:', (err as Error).message); return false; }
 }
-
-/** Free-text recall about a client. Context for the agent only: never a source of numbers. */
-export async function cogneeRecall(clientId: string, query: string): Promise<string[]> {
+/** Free-text recall about a customer. Context for the agent only: never a source of numbers. */
+export async function cogneeRecall(customerId: string, query: string): Promise<string[]> {
   if (!env.cogneeUrl) return [];
   try {
-    const res = await fetch(`${env.cogneeUrl}/api/v1/search`, { method: 'POST', signal: timed(8000), headers: { ...cogneeHeaders(), 'content-type': 'application/json' }, body: JSON.stringify({ query, search_type: 'GRAPH_COMPLETION', datasets: [dataset(clientId)] }) });
-    if (!res.ok) return []; // 404 = nothing stored for this client yet
+    const res = await fetch(`${env.cogneeUrl}/api/v1/search`, { method: 'POST', signal: timed(8000), headers: { ...cogneeHeaders(), 'content-type': 'application/json' }, body: JSON.stringify({ query, search_type: 'GRAPH_COMPLETION', datasets: [dataset(customerId)] }) });
+    if (!res.ok) return []; // 404 = nothing stored for this customer yet
     const out: string[] = [];
     const walk = (v: unknown) => { if (typeof v === 'string') out.push(v); else if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === 'object') { const o = v as any; walk(o.search_result ?? o.result ?? o.text ?? o.answer ?? []); } };
     walk(await res.json());

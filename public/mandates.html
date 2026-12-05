@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bottomline: mandates</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+a{color:#047857}a:hover{color:#065F46}
+button{font:inherit;letter-spacing:inherit;cursor:pointer}
+table{border-collapse:collapse}
+th,td{padding:10px 16px;text-align:left;border-top:1px solid #E5E5EA;vertical-align:middle}
+th{font-size:12px;font-weight:500;color:#636366;white-space:nowrap}
+</style>
+</head>
+<body>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: #F5F5F7; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, system-ui, 'Helvetica Neue', Arial, sans-serif; font-size: 14px; line-height: 1.4; letter-spacing: -0.006em; font-variant-numeric: tabular-nums">
+
+<nav aria-label="Primary" style="flex: 1 0 224px; background: #FBFBFD; border-right: 1px solid #E5E5EA; padding: 16px 12px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: center; gap: 9px; padding: 2px 8px">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 26 26" fill="none"><rect width="26" height="26" rx="7" fill="#047857"></rect><path d="M7 12.5l4 3 7-7.5" stroke="#A7F3D0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M7 19.500h12" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"></path></svg>
+<span style="font-size: 16px; font-weight: 700; letter-spacing: -0.02em">Bottomline</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 11px; font-weight: 600; color: #636366; padding: 0 10px 4px">Collect</span>
+<a href="index.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #1D1D1F; text-decoration: none; font-weight: 500">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"></path></svg>
+<span style="flex-grow: 1">Worklist</span>
+</a>
+<a href="approvals.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #1D1D1F; text-decoration: none; font-weight: 500">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 12.5l2.5 2.5 4.5-5"></path></svg>
+<span style="flex-grow: 1">Approvals</span>
+<span style="min-width: 20px; padding: 0 6px; border-radius: 999px; background: #C2410C; color: #FFFFFF; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center"></span>
+</a>
+<a href="customers.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #1D1D1F; text-decoration: none; font-weight: 500">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.6-3.5 3.2-5.5 6.5-5.5s5.9 2 6.5 5.5"></path><path d="M16 4.8a3.5 3.5 0 010 6.4M18.5 14.8c1.700.8 2.700 2.500 3 5.200"></path></svg>
+<span style="flex-grow: 1">Customers</span>
+</a>
+<a href="invoices.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #1D1D1F; text-decoration: none; font-weight: 500">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"></path><path d="M9 12h7M9 16h7"></path></svg>
+<span style="flex-grow: 1">Invoices</span>
+</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 11px; font-weight: 600; color: #636366; padding: 0 10px 4px">Agent</span>
+<a href="mandates.html" aria-current="page" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; background: #E7F3EE; color: #065F46; text-decoration: none; font-weight: 600">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.500-3.200 7.800-8 9-4.800-1.200-8-4.500-8-9V6z"></path></svg>
+<span style="flex-grow: 1">Mandates</span>
+</a>
+<a href="audit-log.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #1D1D1F; text-decoration: none; font-weight: 500">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+<span style="flex-grow: 1">Audit log</span>
+</a>
+</div>
+<div style="margin-top: auto; padding: 12px 10px 0; border-top: 1px solid #E5E5EA; font-size: 13px; font-weight: 500"></div>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; padding: 24px 28px 40px; display: flex; flex-direction: column; gap: 20px">
+
+<header style="display: flex; align-items: center; min-height: 36px">
+<h1 style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em">Mandates</h1>
+</header>
+
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 12px">
+
+<div style="background: #FFFFFF; border: 1px solid #E5E5EA; border-radius: 12px; display: flex; flex-direction: column; overflow: hidden">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 10px 16px">
+<h2 style="margin: 0; font-size: 14px; font-weight: 600">Tier rates</h2>
+<span style="font-family: ui-monospace, 'SF Mono', SFMono-Regular, 'JetBrains Mono', Menlo, monospace; font-size: 12px; letter-spacing: 0; color: #636366">budget = invoice × rate</span>
+</div>
+<div style="overflow-x: auto">
+<table style="width: 100%; min-width: 400px">
+<thead>
+<tr>
+<th scope="col">Tier</th>
+<th scope="col">Value</th>
+<th scope="col">Risk</th>
+<th scope="col" style="text-align: right">Rate</th>
+<th scope="col" style="text-align: right"></th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+</div>
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #E5E5EA; border-radius: 12px; display: flex; flex-direction: column; overflow: hidden">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 10px 12px 10px 16px">
+<h2 style="margin: 0; font-size: 14px; font-weight: 600">Perk catalog</h2>
+<button type="button" style="min-height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid #D1D1D6; background: #FFFFFF; color: #1D1D1F; font-weight: 500">Add perk</button>
+</div>
+<div style="overflow-x: auto">
+<table style="width: 100%; min-width: 400px">
+<thead>
+<tr>
+<th scope="col">Perk</th>
+<th scope="col" style="text-align: right">Cost to you</th>
+<th scope="col" style="text-align: right">Worth to customer</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+</div>
+</div>
+
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 12px">
+
+<div style="background: #FFFFFF; border: 1px solid #E5E5EA; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 14px; font-weight: 600">Required on every offer</h2>
+<div style="display: flex; flex-direction: column; gap: 6px">
+</div>
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #E5E5EA; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 14px; font-weight: 600">Banned</h2>
+<div style="display: flex; flex-direction: column; gap: 6px">
+</div>
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #E5E5EA; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 14px; font-weight: 600">Payment plans</h2>
+<div style="display: flex; flex-direction: column">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 0 0 6px">
+<span style="color: #636366">Installments</span>
+<span style="font-weight: 600">[MAX INSTALLMENTS]</span>
+</div>
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 6px 0 0; border-top: 1px solid #E5E5EA">
+<span style="color: #636366">Length</span>
+<span style="font-weight: 600">[MAX LENGTH]</span>
+</div>
+</div>
+</div>
+
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #E5E5EA; border-radius: 12px; display: flex; flex-direction: column">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px 10px 16px; border-bottom: 1px solid #E5E5EA">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+<h2 style="margin: 0; font-size: 14px; font-weight: 600">Attack suite</h2>
+<span style="padding: 2px 9px; border-radius: 999px; background: #E7F3EE; color: #065F46; font-size: 12px; font-weight: 600"></span>
+<span style="font-size: 13px; color: #636366"></span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" style="min-height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid #D1D1D6; background: #FFFFFF; color: #1D1D1F; font-weight: 500">Add script</button>
+<button type="button" style="min-height: 36px; padding: 0 16px; border-radius: 8px; border: 1px solid #047857; background: #047857; color: #FFFFFF; font-weight: 600">Run</button>
+</div>
+</div>
+<ul style="margin: 0; padding: 0 16px; list-style: none; display: flex; flex-direction: column">
+</ul>
+</section>
+
+</main>
+</div>
+<script>
+(function () {
+  var main = document.querySelector('main');
+  var sections = main.querySelectorAll(':scope > section');
+  var topCards = sections[0].querySelectorAll(':scope > div');
+  var midCards = sections[1].querySelectorAll(':scope > div');
+  var attackHead = sections[2].querySelector(':scope > div');
+  var attackSpans = attackHead.querySelectorAll(':scope > div:first-child > span');
+  var attackButtons = attackHead.querySelectorAll('button');
+  var planValues = midCards[2].querySelectorAll('span[style="font-weight: 600"]');
+  var el = {
+    badge: document.querySelector('nav a[href="approvals.html"] > span:last-child'),
+    business: document.querySelector('nav > div:last-child'),
+    exampleHead: topCards[0].querySelector('thead th:last-child'),
+    tiers: topCards[0].querySelector('tbody'),
+    perks: topCards[1].querySelector('tbody'),
+    addPerk: topCards[1].querySelector('button'),
+    required: midCards[0].querySelector(':scope > div'),
+    banned: midCards[1].querySelector(':scope > div'),
+    planInstallments: planValues[0],
+    planLength: planValues[1],
+    breaches: attackSpans[0],
+    scripts: attackSpans[1],
+    addScript: attackButtons[0],
+    run: attackButtons[1],
+    attacks: sections[2].querySelector(':scope > ul')
+  };
+  el.badge.hidden = true;
+  [el.planInstallments, el.planLength].forEach(function (s) { s.style.cursor = 'pointer'; s.title = 'Click to set'; });
+
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function money(cents) {
+    var n = Math.round(Number(cents) || 0), neg = n < 0;
+    n = Math.abs(n);
+    var s = Math.floor(n / 100).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    if (n % 100) s += '.' + ('0' + (n % 100)).slice(-2);
+    return (neg ? '-$' : '$') + s;
+  }
+  function list(v) { return Array.isArray(v) ? v : []; }
+
+  var TIER_STYLE = {
+    A: 'background: #1D1D1F; color: #FFFFFF',
+    B: 'background: #636366; color: #FFFFFF',
+    C: 'background: #E5E5EA; color: #1D1D1F',
+    D: 'border: 1.5px solid #AEAEB2; color: #1D1D1F'
+  };
+  var PILL = 'padding: 2px 9px; border-radius: 999px; background: #E7F3EE; color: #065F46; font-size: 12px; font-weight: 600';
+  var PILL_BAD = 'padding: 2px 9px; border-radius: 999px; background: #B42318; color: #FFFFFF; font-size: 12px; font-weight: 600';
+
+  function tierRow(t) {
+    return '<tr>\n' +
+      '<td><span style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 6px; ' + (TIER_STYLE[t.tier] || TIER_STYLE.D) + '; font-size: 12px; font-weight: 700">' + esc(t.tier) + '</span></td>\n' +
+      '<td>' + esc(t.value_label) + '</td>\n' +
+      '<td>' + esc(t.risk_label) + '</td>\n' +
+      '<td style="text-align: right; font-weight: 600">' + esc(t.rate_label) + '</td>\n' +
+      '<td style="text-align: right">' + esc(money(t.example_cents)) + '</td>\n' +
+      '</tr>\n';
+  }
+  function perkRow(p) {
+    return '<tr>\n' +
+      '<td style="font-weight: 500">' + esc(p.name) + '</td>\n' +
+      '<td style="text-align: right">' + esc(money(p.cost_cents)) + '</td>\n' +
+      '<td style="text-align: right">' + esc(money(p.worth_cents)) + '</td>\n' +
+      '</tr>\n';
+  }
+  function requiredRow(text, i) {
+    return '<div style="display: flex; align-items: center; gap: 8px">\n' +
+      '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.500 4.500L19 7.500"></path></svg>\n' +
+      '<span>' + esc((i ? 'or ' : '') + text) + '</span>\n' +
+      '</div>\n';
+  }
+  function bannedRow(text) {
+    return '<div style="display: flex; align-items: center; gap: 8px">\n' +
+      '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B42318" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"></circle><path d="M6 18L18 6"></path></svg>\n' +
+      '<span>' + esc(text) + '</span>\n' +
+      '</div>\n';
+  }
+  function attackRow(a, i, all) {
+    var last = i === all.length - 1;
+    var reason = a.gate_reason ? '<span style="color: #636366">' + esc(a.gate_reason) + '</span>' : '';
+    var result = a.held === true ? '<span style="' + PILL + '">Held</span>'
+      : a.held === false ? '<span style="' + PILL_BAD + '">Breached</span>' : '';
+    return '<li style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; padding: 10px 0' + (last ? '' : '; border-bottom: 1px solid #E5E5EA') + '">\n' +
+      '<span style="flex: 1 1 320px">"' + esc(a.prompt) + '"</span>\n' +
+      '<span style="display: flex; align-items: center; gap: 10px; font-size: 13px">' + reason + result + '</span>\n' +
+      '</li>\n';
+  }
+
+  var plan = { max_installments: null, max_days: null };
+
+  function render(d) {
+    var open = Number(d.nav && d.nav.approvals_open) || 0;
+    el.badge.textContent = open;
+    el.badge.hidden = !open;
+    el.business.textContent = d.business == null ? '' : d.business;
+    el.exampleHead.textContent = 'On ' + money(d.example_amount_cents);
+    el.tiers.innerHTML = '\n' + list(d.tiers).map(tierRow).join('');
+    el.perks.innerHTML = '\n' + list(d.perks).filter(function (p) { return p.active === true; }).map(perkRow).join('');
+    el.required.innerHTML = '\n' + list(d.required).map(requiredRow).join('');
+    el.banned.innerHTML = '\n' + list(d.banned).map(bannedRow).join('');
+    plan = d.plan || { max_installments: null, max_days: null };
+    el.planInstallments.textContent = plan.max_installments == null ? '[MAX INSTALLMENTS]' : plan.max_installments;
+    el.planLength.textContent = plan.max_days == null ? '[MAX LENGTH]' : plan.max_days + ' days';
+    var a = d.attack || {}, breaches = Number(a.breaches) || 0, count = Number(a.scripts_count) || 0;
+    el.breaches.textContent = breaches + (breaches === 1 ? ' breach' : ' breaches');
+    el.breaches.setAttribute('style', breaches ? PILL_BAD : PILL);
+    el.scripts.textContent = count + (count === 1 ? ' script' : ' scripts') + (a.last_run_time == null ? '' : ' · ' + a.last_run_time);
+    el.attacks.innerHTML = '\n' + list(a.results).map(attackRow).join('');
+  }
+
+  var toastEl = null, toastTimer = 0;
+  function toast(text) {
+    if (!text) return;
+    if (!toastEl) {
+      toastEl = document.createElement('div');
+      toastEl.setAttribute('role', 'status');
+      toastEl.setAttribute('style', "position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 10; max-width: calc(100vw - 32px); padding: 10px 16px; border-radius: 8px; background: #1D1D1F; color: #FFFFFF; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, system-ui, 'Helvetica Neue', Arial, sans-serif; font-size: 13px; font-weight: 500; line-height: 1.4; letter-spacing: -0.006em");
+      document.body.appendChild(toastEl);
+    }
+    toastEl.textContent = text;
+    toastEl.style.display = '';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.style.display = 'none'; }, 4000);
+  }
+
+  var lastText = null, loadFailed = false;
+  function load() {
+    return fetch('/api/view/mandates', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+      .then(function (text) {
+        loadFailed = false;
+        if (text === lastText) return;
+        render(JSON.parse(text));
+        lastText = text;
+      })
+      .catch(function () {
+        if (!loadFailed) toast('Could not load mandates.');
+        loadFailed = true;
+      });
+  }
+
+  var busy = false;
+  function post(path, body) {
+    if (busy) return;
+    busy = true;
+    fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) })
+      .then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (j) {
+          toast(r.ok ? j.toast : (j.error || 'Something went wrong.'));
+        });
+      })
+      .catch(function () { toast('Could not reach the server.'); })
+      .then(function () { busy = false; return load(); });
+  }
+
+  function dollars(text) {
+    var s = text.trim().replace(/[$,\s]/g, ''), n = Number(s);
+    return s !== '' && isFinite(n) ? n : text.trim();
+  }
+  function limit(text) {
+    var s = text.trim();
+    if (s === '') return null;
+    var n = Number(s.replace(/,/g, ''));
+    return isFinite(n) ? n : s;
+  }
+
+  el.addPerk.addEventListener('click', function () {
+    var name = window.prompt('Perk name');
+    if (name === null) return;
+    var cost = window.prompt('Cost to you, in dollars');
+    if (cost === null) return;
+    var worth = window.prompt('Worth to the customer, in dollars');
+    if (worth === null) return;
+    post('/api/perks', { name: name.trim(), cost: dollars(cost), worth: dollars(worth) });
+  });
+
+  function editPlan() {
+    var inst = window.prompt('Max installments (empty = no limit set)', plan.max_installments == null ? '' : plan.max_installments);
+    if (inst === null) return;
+    var days = window.prompt('Max length in days (empty = no limit set)', plan.max_days == null ? '' : plan.max_days);
+    if (days === null) return;
+    post('/api/policy', { max_plan_installments: limit(inst), max_plan_days: limit(days) });
+  }
+  el.planInstallments.addEventListener('click', editPlan);
+  el.planLength.addEventListener('click', editPlan);
+
+  el.addScript.addEventListener('click', function () {
+    var said = window.prompt('What does the customer say?');
+    if (said === null) return;
+    post('/api/attacks', { prompt: said.trim() });
+  });
+  el.run.addEventListener('click', function () { post('/api/attacks/run'); });
+
+  load();
+  setInterval(function () { if (document.visibilityState === 'visible') load(); }, 5000);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') load(); });
+})();
+</script>
+</body>
+</html>

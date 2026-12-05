@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bottomline: invoices</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+a{color:#047857}a:hover{color:#065F46}
+button{font:inherit;letter-spacing:inherit;cursor:pointer}
+table{border-collapse:collapse}
+th,td{padding:10px 16px;text-align:left;border-bottom:1px solid #E5E5EA;vertical-align:middle;white-space:nowrap}
+th{font-size:12px;font-weight:500;color:#636366}
+</style>
+</head>
+<body>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: #F5F5F7; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, system-ui, 'Helvetica Neue', Arial, sans-serif; font-size: 14px; line-height: 1.4; letter-spacing: -0.006em; font-variant-numeric: tabular-nums">
+
+<nav aria-label="Primary" style="flex: 1 0 224px; background: #FBFBFD; border-right: 1px solid #E5E5EA; padding: 16px 12px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: center; gap: 9px; padding: 2px 8px">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 26 26" fill="none"><rect width="26" height="26" rx="7" fill="#047857"></rect><path d="M7 12.5l4 3 7-7.5" stroke="#A7F3D0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M7 19.500h12" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"></path></svg>
+<span style="font-size: 16px; font-weight: 700; letter-spacing: -0.02em">Bottomline</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 11px; font-weight: 600; color: #636366; padding: 0 10px 4px">Collect</span>
+<a href="index.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #1D1D1F; text-decoration: none; font-weight: 500">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"></path></svg>
+<span style="flex-grow: 1">Worklist</span>
+</a>
+<a href="approvals.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #1D1D1F; text-decoration: none; font-weight: 500">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 12.5l2.5 2.5 4.5-5"></path></svg>
+<span style="flex-grow: 1">Approvals</span>
+<span style="min-width: 20px; padding: 0 6px; border-radius: 999px; background: #C2410C; color: #FFFFFF; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center"></span>
+</a>
+<a href="customers.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #1D1D1F; text-decoration: none; font-weight: 500">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.6-3.5 3.2-5.5 6.5-5.5s5.9 2 6.5 5.5"></path><path d="M16 4.8a3.5 3.5 0 010 6.4M18.5 14.8c1.700.8 2.700 2.500 3 5.200"></path></svg>
+<span style="flex-grow: 1">Customers</span>
+</a>
+<a href="invoices.html" aria-current="page" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; background: #E7F3EE; color: #065F46; text-decoration: none; font-weight: 600">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"></path><path d="M9 12h7M9 16h7"></path></svg>
+<span style="flex-grow: 1">Invoices</span>
+</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 11px; font-weight: 600; color: #636366; padding: 0 10px 4px">Agent</span>
+<a href="mandates.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #1D1D1F; text-decoration: none; font-weight: 500">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.500-3.200 7.800-8 9-4.800-1.200-8-4.500-8-9V6z"></path></svg>
+<span style="flex-grow: 1">Mandates</span>
+</a>
+<a href="audit-log.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #1D1D1F; text-decoration: none; font-weight: 500">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+<span style="flex-grow: 1">Audit log</span>
+</a>
+</div>
+<div style="margin-top: auto; padding: 12px 10px 0; border-top: 1px solid #E5E5EA; font-size: 13px; font-weight: 500"></div>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; padding: 24px 28px 40px; display: flex; flex-direction: column; gap: 20px">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px">
+<h1 style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em">Invoices</h1>
+<span style="font-size: 13px; color: #636366"></span>
+</div>
+<label style="display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 10px; border-radius: 8px; background: #FFFFFF; border: 1px solid #D1D1D6; flex: 0 1 260px; color: #636366">
+<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.500-3.500"></path></svg>
+<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)">Search invoices</span>
+<input type="search" placeholder="Search" style="border: 0; background: transparent; font: inherit; color: #1D1D1F; flex-grow: 1; min-width: 0; min-height: 32px">
+</label>
+</header>
+
+<section aria-label="Totals" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 12px">
+<div style="background: #FFFFFF; border: 1px solid #E5E5EA; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 12px; font-weight: 500; color: #636366">Overdue</span>
+<span style="font-size: 26px; font-weight: 700; letter-spacing: -0.02em"></span>
+<span style="font-size: 12px; color: #636366"></span>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E5E5EA; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 12px; font-weight: 500; color: #636366">Open, not due</span>
+<span style="font-size: 26px; font-weight: 700; letter-spacing: -0.02em"></span>
+<span style="font-size: 12px; color: #636366"></span>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E5E5EA; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 12px; font-weight: 500; color: #636366">Paid, last 60 days</span>
+<span style="font-size: 26px; font-weight: 700; letter-spacing: -0.02em"></span>
+<span style="font-size: 12px; color: #636366"></span>
+</div>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #E5E5EA; border-radius: 12px; display: flex; flex-direction: column; overflow: hidden">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border-bottom: 1px solid #E5E5EA">
+<div style="display: flex; flex-wrap: wrap; gap: 2px; padding: 2px; border-radius: 9px; background: #EEEEF0">
+<button type="button" aria-pressed="true" style="min-height: 32px; padding: 0 12px; border-radius: 7px; border: 0; background: #FFFFFF; color: #1D1D1F; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.12)">All</button>
+<button type="button" aria-pressed="false" style="min-height: 32px; padding: 0 12px; border-radius: 7px; border: 0; background: transparent; color: #1D1D1F; font-weight: 500">Overdue</button>
+<button type="button" aria-pressed="false" style="min-height: 32px; padding: 0 12px; border-radius: 7px; border: 0; background: transparent; color: #1D1D1F; font-weight: 500">Open</button>
+<button type="button" aria-pressed="false" style="min-height: 32px; padding: 0 12px; border-radius: 7px; border: 0; background: transparent; color: #1D1D1F; font-weight: 500">Paid</button>
+</div>
+<button type="button" style="min-height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid #D1D1D6; background: #FFFFFF; color: #1D1D1F; display: flex; align-items: center; gap: 8px">
+<span style="color: #636366">Sort</span>
+<span style="font-weight: 500">Due date</span>
+<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+</button>
+</div>
+<div style="overflow-x: auto">
+<table style="width: 100%; min-width: 760px">
+<thead>
+<tr>
+<th scope="col">Invoice</th>
+<th scope="col">Customer</th>
+<th scope="col" style="text-align: right">Amount</th>
+<th scope="col">Due</th>
+<th scope="col">Status</th>
+<th scope="col">Promise</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+</div>
+</section>
+
+</main>
+</div>
+<script>
+(function () {
+  var API = '/api/view/invoices';
+  var nav = document.querySelector('nav');
+  var badge = nav.querySelector('a[href="approvals.html"]').children[2];
+  var business = nav.lastElementChild;
+  var titleCount = document.querySelector('header h1').nextElementSibling;
+  var search = document.querySelector('input[type="search"]');
+  var cards = document.querySelector('section[aria-label="Totals"]').children;
+  var filterButtons = document.querySelectorAll('button[aria-pressed]');
+  var sortButton = filterButtons[0].parentElement.nextElementSibling;
+  var sortLabel = sortButton.children[1];
+  var tbody = document.querySelector('tbody');
+
+  var FILTERS = [
+    { key: 'all', label: 'All' },
+    { key: 'overdue', label: 'Overdue' },
+    { key: 'open', label: 'Open' },
+    { key: 'paid', label: 'Paid' }
+  ];
+  var SORTS = [
+    { key: 'due', label: 'Due date' },
+    { key: 'amount', label: 'Amount' },
+    { key: 'customer', label: 'Customer' }
+  ];
+  var ACTIVE_STYLE = 'min-height: 32px; padding: 0 12px; border-radius: 7px; border: 0; background: #FFFFFF; color: #1D1D1F; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.12)';
+  var INACTIVE_STYLE = 'min-height: 32px; padding: 0 12px; border-radius: 7px; border: 0; background: transparent; color: #1D1D1F; font-weight: 500';
+  var PILL_COLORS = {
+    open: 'background: #F2F2F7; color: #48484A',
+    overdue: 'background: #FFE9D6; color: #7C2D12',
+    paid: 'background: #E7F3EE; color: #065F46'
+  };
+
+  var data = null;
+  var filter = 'all';
+  var sort = 0;
+  var busy = false;
+  var loadFailed = false;
+  var lastRowsHtml = null;
+
+  function esc(v) {
+    return String(v == null ? '' : v)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function money(cents) {
+    var n = Math.round(Number(cents) || 0);
+    var sign = n < 0 ? '-' : '';
+    n = Math.abs(n);
+    var dollars = String(Math.floor(n / 100)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    var rest = String(n % 100);
+    if (rest.length < 2) rest = '0' + rest;
+    return sign + '$' + dollars + '.' + rest;
+  }
+
+  function invoices(n) {
+    n = Number(n) || 0;
+    return n + (n === 1 ? ' invoice' : ' invoices');
+  }
+
+  function pill(row) {
+    var colors = PILL_COLORS[row.status] || PILL_COLORS.open;
+    var clickable = row.status === 'open' || row.status === 'overdue';
+    return '<span' +
+      (clickable ? ' data-paid-id="' + esc(row.id) + '" title="Click to mark as paid"' : '') +
+      ' style="display: inline-block; padding: 2px 9px; border-radius: 999px; ' + colors +
+      '; font-size: 12px; font-weight: 600' + (clickable ? '; cursor: pointer' : '') + '">' +
+      esc(row.status_label) + '</span>';
+  }
+
+  function rowHtml(row, last) {
+    var b = last ? 'border-bottom: 0; ' : '';
+    var plain = last ? ' style="border-bottom: 0"' : '';
+    var id = row.href
+      ? '<a href="' + esc(row.href) + '" style="color: #1D1D1F; text-decoration: none">' + esc(row.id) + '</a>'
+      : esc(row.id);
+    var promise = row.promise_label
+      ? '<span style="display: inline-block; padding: 2px 9px; border-radius: 999px; background: #FFF4D1; color: #6B3F00; font-size: 12px; font-weight: 600">' + esc(row.promise_label) + '</span>'
+      : '';
+    return '<tr>\n' +
+      '<td style="' + b + 'font-weight: 600">' + id + '</td>\n' +
+      '<td' + plain + '>' + esc(row.customer) + '</td>\n' +
+      '<td style="' + b + 'text-align: right; font-weight: 600">' + esc(money(row.amount_cents)) + '</td>\n' +
+      '<td' + plain + '>' + esc(row.due_label) + '</td>\n' +
+      '<td' + plain + '>' + pill(row) + '</td>\n' +
+      '<td' + plain + '>' + promise + '</td>\n' +
+      '</tr>\n';
+  }
+
+  function visibleRows() {
+    var rows = (data.rows || []).slice();
+    if (filter !== 'all') {
+      rows = rows.filter(function (r) { return r.status === filter; });
+    }
+    var q = search.value.trim().toLowerCase();
+    if (q) {
+      rows = rows.filter(function (r) {
+        return String(r.id || '').toLowerCase().indexOf(q) !== -1 ||
+          String(r.customer || '').toLowerCase().indexOf(q) !== -1;
+      });
+    }
+    var key = SORTS[sort].key;
+    if (key === 'amount') {
+      rows.sort(function (a, b) { return (b.amount_cents || 0) - (a.amount_cents || 0); });
+    } else if (key === 'customer') {
+      rows.sort(function (a, b) { return String(a.customer || '').localeCompare(String(b.customer || '')); });
+    }
+    return rows;
+  }
+
+  function render() {
+    sortLabel.textContent = SORTS[sort].label;
+    var counts = (data && data.counts) || {};
+    for (var i = 0; i < FILTERS.length; i++) {
+      var f = FILTERS[i];
+      var on = f.key === filter;
+      var btn = filterButtons[i];
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.setAttribute('style', on ? ACTIVE_STYLE : INACTIVE_STYLE);
+      btn.textContent = data ? f.label + ' ' + (counts[f.key] == null ? 0 : counts[f.key]) : f.label;
+    }
+    if (!data) return;
+
+    var open = Number(data.nav && data.nav.approvals_open) || 0;
+    badge.textContent = open;
+    badge.hidden = !(open > 0);
+    business.textContent = data.business == null ? '' : data.business;
+    titleCount.textContent = counts.all == null ? '' : counts.all;
+
+    var stats = data.stats || {};
+    var order = ['overdue', 'open', 'paid'];
+    for (var s = 0; s < order.length; s++) {
+      var st = stats[order[s]] || {};
+      cards[s].children[1].textContent = money(st.cents);
+      cards[s].children[2].textContent = invoices(st.count);
+    }
+
+    var rows = visibleRows();
+    var html = '';
+    for (var r = 0; r < rows.length; r++) {
+      html += rowHtml(rows[r], r === rows.length - 1);
+    }
+    if (html !== lastRowsHtml) {
+      tbody.innerHTML = html;
+      lastRowsHtml = html;
+    }
+  }
+
+  var toastEl = null;
+  var toastTimer = null;
+  function toast(message, isError) {
+    if (!message) return;
+    if (!toastEl) {
+      toastEl = document.createElement('div');
+      toastEl.setAttribute('role', 'status');
+      toastEl.setAttribute('aria-live', 'polite');
+      document.body.firstElementChild.appendChild(toastEl);
+    }
+    toastEl.setAttribute('style',
+      'position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 10; max-width: calc(100vw - 32px); ' +
+      'padding: 10px 16px; border-radius: 8px; font-size: 13px; font-weight: 500; box-shadow: 0 4px 16px rgba(0,0,0,0.16); ' +
+      (isError ? 'background: #FFE9D6; color: #7C2D12' : 'background: #1D1D1F; color: #FFFFFF'));
+    toastEl.textContent = message;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.style.display = 'none'; }, 4000);
+  }
+
+  function load() {
+    return fetch(API, { headers: { Accept: 'application/json' }, cache: 'no-store' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (json) {
+        data = json;
+        loadFailed = false;
+        render();
+      })
+      .catch(function () {
+        if (!loadFailed) toast('Could not load invoices.', true);
+        loadFailed = true;
+      });
+  }
+
+  function markPaid(id) {
+    if (busy) return;
+    if (!confirm('Mark ' + id + ' as paid today?')) return;
+    busy = true;
+    fetch('/api/invoices/' + encodeURIComponent(id) + '/paid', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: '{}'
+    })
+      .then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (body) {
+          if (!res.ok) throw new Error(body.error || 'Request failed (' + res.status + ')');
+          return body;
+        });
+      })
+      .then(function (body) { toast(body.toast, false); })
+      .catch(function (err) { toast(err && err.message ? err.message : 'Request failed', true); })
+      .then(function () { busy = false; return load(); });
+  }
+
+  for (var i = 0; i < filterButtons.length; i++) {
+    (function (idx) {
+      filterButtons[idx].addEventListener('click', function () {
+        filter = FILTERS[idx].key;
+        render();
+      });
+    })(i);
+  }
+  sortButton.addEventListener('click', function () {
+    sort = (sort + 1) % SORTS.length;
+    render();
+  });
+  search.addEventListener('input', function () { if (data) render(); });
+  tbody.addEventListener('click', function (e) {
+    var el = e.target && e.target.closest ? e.target.closest('[data-paid-id]') : null;
+    if (el) markPaid(el.getAttribute('data-paid-id'));
+  });
+
+  setInterval(function () {
+    if (document.visibilityState === 'visible' && !busy) load();
+  }, 5000);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible' && !busy) load();
+  });
+
+  render();
+  load();
+})();
+</script>
+</body>
+</html>

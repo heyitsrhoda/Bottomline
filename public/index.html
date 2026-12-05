@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bottomline: worklist</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+a{color:#047857}a:hover{color:#065F46}
+button{font:inherit;letter-spacing:inherit;cursor:pointer}
+table{border-collapse:collapse}
+th,td{padding:10px 16px;text-align:left;border-bottom:1px solid #E5E5EA;vertical-align:middle}
+th{font-size:12px;font-weight:500;color:#636366;white-space:nowrap}
+</style>
+</head>
+<body>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: #F5F5F7; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, system-ui, 'Helvetica Neue', Arial, sans-serif; font-size: 14px; line-height: 1.4; letter-spacing: -0.006em; font-variant-numeric: tabular-nums">
+
+<nav aria-label="Primary" style="flex: 1 0 224px; background: #FBFBFD; border-right: 1px solid #E5E5EA; padding: 16px 12px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: center; gap: 9px; padding: 2px 8px">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 26 26" fill="none"><rect width="26" height="26" rx="7" fill="#047857"></rect><path d="M7 12.5l4 3 7-7.5" stroke="#A7F3D0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M7 19.500h12" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"></path></svg>
+<span style="font-size: 16px; font-weight: 700; letter-spacing: -0.02em">Bottomline</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 11px; font-weight: 600; color: #636366; padding: 0 10px 4px">Collect</span>
+<a href="index.html" aria-current="page" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; background: #E7F3EE; color: #065F46; text-decoration: none; font-weight: 600">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"></path></svg>
+<span style="flex-grow: 1">Worklist</span>
+</a>
+<a href="approvals.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #1D1D1F; text-decoration: none; font-weight: 500">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 12.5l2.5 2.5 4.5-5"></path></svg>
+<span style="flex-grow: 1">Approvals</span>
+</a>
+<a href="customers.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #1D1D1F; text-decoration: none; font-weight: 500">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.6-3.5 3.2-5.5 6.5-5.5s5.9 2 6.5 5.5"></path><path d="M16 4.8a3.5 3.5 0 010 6.4M18.5 14.8c1.700.8 2.700 2.500 3 5.200"></path></svg>
+<span style="flex-grow: 1">Customers</span>
+</a>
+<a href="invoices.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #1D1D1F; text-decoration: none; font-weight: 500">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"></path><path d="M9 12h7M9 16h7"></path></svg>
+<span style="flex-grow: 1">Invoices</span>
+</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 11px; font-weight: 600; color: #636366; padding: 0 10px 4px">Agent</span>
+<a href="mandates.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #1D1D1F; text-decoration: none; font-weight: 500">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.500-3.200 7.800-8 9-4.800-1.200-8-4.500-8-9V6z"></path></svg>
+<span style="flex-grow: 1">Mandates</span>
+</a>
+<a href="audit-log.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #1D1D1F; text-decoration: none; font-weight: 500">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+<span style="flex-grow: 1">Audit log</span>
+</a>
+</div>
+<div style="margin-top: auto; padding: 12px 10px 0; border-top: 1px solid #E5E5EA; font-size: 13px; font-weight: 500"></div>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; padding: 24px 28px 40px; display: flex; flex-direction: column; gap: 20px">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px">
+<h1 style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em">Worklist</h1>
+<span style="font-size: 13px; color: #636366"></span>
+</div>
+<label style="display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 10px; border-radius: 8px; background: #FFFFFF; border: 1px solid #D1D1D6; flex: 0 1 260px; color: #636366">
+<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.500-3.500"></path></svg>
+<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)">Search customers and invoices</span>
+<input type="search" placeholder="Search" style="border: 0; background: transparent; font: inherit; color: #1D1D1F; flex-grow: 1; min-width: 0; min-height: 32px">
+</label>
+</header>
+
+<section aria-label="Summary" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 12px">
+<div style="background: #FFFFFF; border: 1px solid #E5E5EA; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 12px; font-weight: 500; color: #636366">Overdue</span>
+<span style="font-size: 26px; font-weight: 700; letter-spacing: -0.02em"></span>
+<span style="font-size: 12px; color: #636366"></span>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E5E5EA; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 12px; font-weight: 500; color: #636366">Promised</span>
+<span style="font-size: 26px; font-weight: 700; letter-spacing: -0.02em"></span>
+<span style="font-size: 12px; color: #636366"></span>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E5E5EA; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 12px; font-weight: 500; color: #636366">Perks committed</span>
+<span style="font-size: 26px; font-weight: 700; letter-spacing: -0.02em"></span>
+<span style="font-size: 12px; color: #636366"></span>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E5E5EA; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 12px; font-weight: 500; color: #636366">Waiting on you</span>
+<span style="font-size: 26px; font-weight: 700; letter-spacing: -0.02em; color: #C2410C"></span>
+<a href="approvals.html" style="font-size: 12px; font-weight: 600">Review</a>
+</div>
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 12px">
+<div style="background: #FFFFFF; border: 1px solid #E5E5EA; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 14px; font-weight: 600">Overdue by age</h2>
+<div role="img" aria-label="Overdue balance split by age" style="display: flex; gap: 2px; height: 10px; border-radius: 3px; overflow: hidden">
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(110px, 100%), 1fr)); gap: 12px">
+</div>
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #E5E5EA; border-radius: 12px; padding: 16px 16px 8px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px">
+<h2 style="margin: 0; font-size: 14px; font-weight: 600">Waiting on you</h2>
+<a href="approvals.html" style="font-size: 13px; font-weight: 600">Approvals</a>
+</div>
+<div style="display: flex; flex-direction: column">
+</div>
+</div>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #E5E5EA; border-radius: 12px; display: flex; flex-direction: column; overflow: hidden">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border-bottom: 1px solid #E5E5EA">
+<div style="display: flex; flex-wrap: wrap; gap: 2px; padding: 2px; border-radius: 9px; background: #EEEEF0">
+<button type="button" aria-pressed="true" style="min-height: 32px; padding: 0 12px; border-radius: 7px; border: 0; background: #FFFFFF; color: #1D1D1F; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.12)">All</button>
+<button type="button" aria-pressed="false" style="min-height: 32px; padding: 0 12px; border-radius: 7px; border: 0; background: transparent; color: #1D1D1F; font-weight: 500">Needs human</button>
+<button type="button" aria-pressed="false" style="min-height: 32px; padding: 0 12px; border-radius: 7px; border: 0; background: transparent; color: #1D1D1F; font-weight: 500">Promised</button>
+<button type="button" aria-pressed="false" style="min-height: 32px; padding: 0 12px; border-radius: 7px; border: 0; background: transparent; color: #1D1D1F; font-weight: 500">Negotiating</button>
+<button type="button" aria-pressed="false" style="min-height: 32px; padding: 0 12px; border-radius: 7px; border: 0; background: transparent; color: #1D1D1F; font-weight: 500">Scheduled</button>
+</div>
+<button type="button" style="min-height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid #D1D1D6; background: #FFFFFF; color: #1D1D1F; display: flex; align-items: center; gap: 8px">
+<span style="color: #636366">Sort</span>
+<span style="font-weight: 500">Amount</span>
+<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+</button>
+</div>
+<div style="overflow-x: auto">
+<table style="width: 100%; min-width: 880px">
+<thead>
+<tr>
+<th scope="col">Customer</th>
+<th scope="col">Tier</th>
+<th scope="col" style="text-align: right">Overdue</th>
+<th scope="col">Age</th>
+<th scope="col">Perk budget</th>
+<th scope="col">Status</th>
+<th scope="col">Next</th>
+<th scope="col">Owner</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+</div>
+</section>
+
+</main>
+</div>
+<script>
+(function () {
+  'use strict';
+
+  var VIEW_URL = '/api/view/worklist';
+  var POLL_MS = 5000;
+
+  var FILTERS = [
+    { key: 'all', label: 'All', status: null },
+    { key: 'needs_human', label: 'Needs human', status: 'Needs human' },
+    { key: 'promised', label: 'Promised', status: 'Promised' },
+    { key: 'negotiating', label: 'Negotiating', status: 'Negotiating' },
+    { key: 'scheduled', label: 'Scheduled', status: 'Scheduled' }
+  ];
+  var SORTS = ['Amount', 'Age', 'Customer'];
+
+  var BTN_ACTIVE = 'min-height: 32px; padding: 0 12px; border-radius: 7px; border: 0; background: #FFFFFF; color: #1D1D1F; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.12)';
+  var BTN_INACTIVE = 'min-height: 32px; padding: 0 12px; border-radius: 7px; border: 0; background: transparent; color: #1D1D1F; font-weight: 500';
+
+  var TIER_BASE = 'display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 6px; ';
+  var TIER_STYLE = {
+    A: 'background: #1D1D1F; color: #FFFFFF; ',
+    B: 'background: #636366; color: #FFFFFF; ',
+    C: 'background: #E5E5EA; color: #1D1D1F; ',
+    D: 'border: 1.5px solid #AEAEB2; color: #1D1D1F; '
+  };
+  var PILL_STYLE = {
+    'Scheduled': 'background: #F2F2F7; color: #48484A; ',
+    'Promised': 'background: #FFF4D1; color: #6B3F00; ',
+    'Needs human': 'background: #FFE9D6; color: #7C2D12; ',
+    'Negotiating': 'background: #E3EEFF; color: #173B73; '
+  };
+  var AGING_COLORS = ['#C7C7CC', '#8E8E93', '#48484A', '#1D1D1F'];
+
+  var state = { filter: 'all', sort: 0, query: '' };
+  var data = null;
+  var lastText = null;
+
+  // ---- static chrome, located by structure so the design markup stays untouched
+  var nav = document.querySelector('nav');
+  var approvalsLink = nav.querySelector('a[href="approvals.html"]');
+  var businessEl = nav.lastElementChild;
+  var main = document.querySelector('main');
+  var dateEl = main.querySelector('header h1 + span');
+  var searchEl = main.querySelector('input[type="search"]');
+  var sections = main.querySelectorAll(':scope > section');
+  var cards = sections[0].children;
+  var agingCard = sections[1].children[0];
+  var agingBar = agingCard.children[1];
+  var agingLegend = agingCard.children[2];
+  var waitingList = sections[1].children[1].children[1];
+  var toolbar = sections[2].children[0];
+  var filterButtons = toolbar.children[0].querySelectorAll('button');
+  var sortButton = toolbar.children[1];
+  var sortLabel = sortButton.children[1];
+  var tbody = sections[2].querySelector('tbody');
+
+  function esc(v) {
+    return String(v == null ? '' : v)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function num(v) {
+    var n = Number(v);
+    return isFinite(n) ? n : 0;
+  }
+
+  // "$62,300.00": always two decimals
+  function money(cents) {
+    var c = Math.round(num(cents));
+    return (c < 0 ? '-' : '') + '$' + (Math.abs(c) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  // "$9,345" / "$802.50": cents only when not whole
+  function moneyShort(cents) {
+    var c = Math.round(num(cents));
+    var whole = c % 100 === 0;
+    return (c < 0 ? '-' : '') + '$' + (Math.abs(c) / 100).toLocaleString('en-US', { minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: whole ? 0 : 2 });
+  }
+
+  function plural(n, one, many) {
+    n = num(n);
+    return n + ' ' + (n === 1 ? one : many);
+  }
+
+  // ---- sidebar
+  function renderNav(d) {
+    var old = approvalsLink.children[2];
+    if (old) old.remove();
+    var open = num(d.nav && d.nav.approvals_open);
+    if (open > 0) {
+      approvalsLink.insertAdjacentHTML('beforeend',
+        '<span style="min-width: 20px; padding: 0 6px; border-radius: 999px; background: #C2410C; color: #FFFFFF; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center">' + esc(open) + '</span>\n');
+    }
+    businessEl.textContent = d.business == null ? '' : String(d.business);
+  }
+
+  // ---- header + stat cards
+  function renderStats(d) {
+    var s = d.stats || {};
+    dateEl.textContent = d.today == null ? '' : String(d.today);
+    cards[0].children[1].textContent = money(s.overdue_cents);
+    cards[0].children[2].textContent = plural(s.overdue_count, 'invoice', 'invoices');
+    cards[1].children[1].textContent = money(s.promised_cents);
+    cards[1].children[2].textContent = plural(s.promises_count, 'promise', 'promises');
+    cards[2].children[1].textContent = money(s.perks_committed_cents);
+    cards[2].children[2].textContent = 'of ' + money(s.perks_budget_cents);
+    cards[3].children[1].textContent = String(num(s.waiting_count));
+  }
+
+  // ---- overdue by age
+  function spokenBucket(label) {
+    var l = String(label);
+    var plus = /^(\d+)\+\s*(.*)$/.exec(l);
+    if (plus) return 'over ' + plus[1] + ' ' + plus[2];
+    return l.replace(/\s*[–—-]\s*/, ' to ');
+  }
+
+  function renderAging(d) {
+    var aging = Array.isArray(d.aging) ? d.aging : [];
+    var total = aging.reduce(function (t, a) { return t + num(a.cents); }, 0);
+    var bars = '';
+    var legend = '';
+    var spoken = [];
+    aging.forEach(function (a, i) {
+      var cents = num(a.cents);
+      var color = AGING_COLORS[Math.min(i, AGING_COLORS.length - 1)];
+      if (cents > 0) {
+        bars += '<div style="flex: ' + Math.round(cents / 10000) + ' 1 0; background: ' + color + '"></div>\n';
+      }
+      legend += '<div style="display: flex; flex-direction: column; gap: 2px">\n' +
+        '<span style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #636366"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 2px; background: ' + color + '"></span>' + esc(a.label) + '</span>\n' +
+        '<span style="font-weight: 600">' + esc(money(cents)) + '</span>\n' +
+        '</div>\n';
+      spoken.push(cents > 0 && total > 0
+        ? Math.round(cents / total * 100) + ' percent ' + spokenBucket(a.label)
+        : 'none ' + spokenBucket(a.label));
+    });
+    agingBar.setAttribute('aria-label', 'Overdue balance split by age: ' + spoken.join(', '));
+    agingBar.innerHTML = '\n' + bars;
+    agingLegend.innerHTML = '\n' + legend;
+  }
+
+  // ---- waiting on you
+  function renderWaiting(d) {
+    var waiting = Array.isArray(d.waiting) ? d.waiting : [];
+    waitingList.innerHTML = '\n' + waiting.map(function (w) {
+      return '<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid #E5E5EA">\n' +
+        '<a href="' + esc(w.href) + '" style="font-weight: 500; color: #1D1D1F; text-decoration: none">' + esc(w.customer) + '</a>\n' +
+        '<span style="font-size: 13px; color: #636366">' + esc(w.reason_label) + '</span>\n' +
+        '</div>\n';
+    }).join('');
+  }
+
+  // ---- toolbar
+  function renderToolbar(d) {
+    var counts = d.counts || {};
+    FILTERS.forEach(function (f, i) {
+      var b = filterButtons[i];
+      if (!b) return;
+      var active = state.filter === f.key;
+      b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      b.setAttribute('style', active ? BTN_ACTIVE : BTN_INACTIVE);
+      b.textContent = f.label + ' ' + num(counts[f.key]);
+    });
+    sortLabel.textContent = SORTS[state.sort];
+  }
+
+  // ---- table
+  function visibleRows(d) {
+    var rows = Array.isArray(d.rows) ? d.rows.slice() : [];
+    var f = FILTERS.filter(function (x) { return x.key === state.filter; })[0];
+    if (f && f.status) rows = rows.filter(function (r) { return r.status === f.status; });
+    var q = state.query.trim().toLowerCase();
+    if (q) {
+      rows = rows.filter(function (r) {
+        return String(r.customer == null ? '' : r.customer).toLowerCase().indexOf(q) !== -1 ||
+          String(r.invoice_id == null ? '' : r.invoice_id).toLowerCase().indexOf(q) !== -1;
+      });
+    }
+    var sort = SORTS[state.sort];
+    rows.sort(function (a, b) {
+      if (sort === 'Age') return num(b.age_days) - num(a.age_days);
+      if (sort === 'Customer') return String(a.customer).localeCompare(String(b.customer), 'en', { sensitivity: 'base' });
+      return num(b.overdue_cents) - num(a.overdue_cents);
+    });
+    return rows;
+  }
+
+  function budgetCell(r) {
+    var used = num(r.budget_used_cents);
+    var budget = num(r.budget_cents);
+    if (budget <= 0) {
+      return '<span style="font-size: 13px; color: #636366">' + esc(moneyShort(used)) + '</span>';
+    }
+    var bar = '';
+    if (used > 0) {
+      var pct = Math.min(100, used / budget * 100).toFixed(1);
+      // the design fills the bar green once the perk is committed (Promised), amber while still open
+      var color = r.status === 'Promised' ? '#047857' : '#D97706';
+      bar = '<div style="width: ' + pct + '%; background: ' + color + '"></div>';
+    }
+    return '<div style="display: flex; flex-direction: column; gap: 5px; min-width: 130px"><span style="font-size: 13px">' + esc(moneyShort(used)) +
+      ' <span style="color: #636366">/ ' + esc(moneyShort(budget)) + '</span></span>' +
+      '<div aria-hidden="true" style="display: flex; height: 4px; border-radius: 2px; background: #E5E5EA; overflow: hidden">' + bar + '</div></div>';
+  }
+
+  function td(last, style, inner) {
+    var s = (last ? 'border-bottom: 0' + (style ? '; ' : '') : '') + style;
+    return '<td' + (s ? ' style="' + s + '"' : '') + '>' + inner + '</td>\n';
+  }
+
+  function rowHtml(r, last) {
+    var tier = TIER_STYLE[r.tier] || TIER_STYLE.D;
+    var pill = PILL_STYLE[r.status] || PILL_STYLE.Scheduled;
+    return '<tr>\n' +
+      td(last, '', '<div style="display: flex; flex-direction: column"><a href="' + esc(r.href) + '" style="color: #1D1D1F; font-weight: 600; text-decoration: none">' + esc(r.customer) + '</a><span style="font-size: 12px; color: #636366">' + esc(r.invoice_id) + '</span></div>') +
+      td(last, '', '<span style="' + TIER_BASE + tier + 'font-size: 12px; font-weight: 700">' + esc(r.tier) + '</span>') +
+      td(last, 'text-align: right; font-weight: 600; white-space: nowrap', esc(money(r.overdue_cents))) +
+      td(last, 'white-space: nowrap', esc(plural(r.age_days, 'day', 'days'))) +
+      td(last, '', budgetCell(r)) +
+      td(last, '', '<span style="display: inline-block; padding: 2px 9px; border-radius: 999px; ' + pill + 'font-size: 12px; font-weight: 600; white-space: nowrap">' + esc(r.status) + '</span>') +
+      td(last, 'white-space: nowrap', esc(r.next)) +
+      td(last, r.owner === 'You' ? 'font-weight: 600' : '', esc(r.owner)) +
+      '</tr>\n';
+  }
+
+  function renderTable(d) {
+    var rows = visibleRows(d);
+    tbody.innerHTML = '\n' + rows.map(function (r, i) { return rowHtml(r, i === rows.length - 1); }).join('');
+  }
+
+  function renderControls() {
+    if (!data) return;
+    renderToolbar(data);
+    renderTable(data);
+  }
+
+  function renderAll() {
+    renderNav(data);
+    renderStats(data);
+    renderAging(data);
+    renderWaiting(data);
+    renderControls();
+  }
+
+  // ---- error toast
+  var toast = null;
+  function showError(msg) {
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.setAttribute('role', 'status');
+      toast.setAttribute('style', 'position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); max-width: calc(100vw - 32px); padding: 8px 14px; border-radius: 8px; background: #1D1D1F; color: #FFFFFF; font-family: -apple-system, BlinkMacSystemFont, \'SF Pro Text\', Inter, system-ui, \'Helvetica Neue\', Arial, sans-serif; font-size: 13px; font-weight: 500; line-height: 1.4; letter-spacing: -0.006em; box-shadow: 0 1px 2px rgba(0,0,0,0.12); z-index: 10');
+      document.body.appendChild(toast);
+    }
+    toast.textContent = msg;
+    toast.hidden = false;
+  }
+  function clearError() {
+    if (toast) toast.hidden = true;
+  }
+
+  // ---- data
+  var loading = false;
+  function load() {
+    if (loading) return;
+    loading = true;
+    fetch(VIEW_URL, { headers: { Accept: 'application/json' }, cache: 'no-store' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.text();
+      })
+      .then(function (text) {
+        clearError();
+        if (text === lastText) return;
+        var parsed = JSON.parse(text);
+        if (!parsed || typeof parsed !== 'object') throw new Error('unexpected response');
+        data = parsed;
+        lastText = text;
+        renderAll();
+      })
+      .catch(function (err) {
+        showError('Could not load the worklist' + (err && err.message ? ' (' + err.message + ')' : '') + '. Retrying.');
+      })
+      .then(function () { loading = false; });
+  }
+
+  // ---- interactions
+  Array.prototype.forEach.call(filterButtons, function (b, i) {
+    b.addEventListener('click', function () {
+      if (!FILTERS[i]) return;
+      state.filter = FILTERS[i].key;
+      renderControls();
+    });
+  });
+  sortButton.addEventListener('click', function () {
+    state.sort = (state.sort + 1) % SORTS.length;
+    renderControls();
+  });
+  searchEl.addEventListener('input', function () {
+    state.query = searchEl.value;
+    renderControls();
+  });
+  state.query = searchEl.value || '';
+
+  setInterval(function () {
+    if (!document.hidden) load();
+  }, POLL_MS);
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) load();
+  });
+  load();
+})();
+</script>
+</body>
+</html>
