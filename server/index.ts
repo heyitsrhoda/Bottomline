@@ -9,7 +9,7 @@ import { seed } from './seed.ts';
 import { makeCore } from './core.ts';
 import { makeViews } from './views.ts';
 import { env, modes } from './services.ts';
-import { voiceProvider } from './voice.ts';
+import { followCall, placeCall, voiceConnected } from './voice.ts';
 import { agentMode, negotiatorReply, runAttackSuite } from './negotiator.ts';
 import { buildMandate } from '../lib/rules.ts';
 
@@ -123,11 +123,25 @@ createServer(async (req, res) => {
       const b = await readJson(req);
       if (path === '/api/conversations') return json(res, 200, await core.startConversation(String(b.invoice_id ?? ''), b.channel));
       if (path === '/api/calls') {
-        const provider = voiceProvider();
-        if (!provider) throw new Error('No voice service is connected yet (see README → Voice).');
-        const brief = await core.startConversation(String(b.invoice_id ?? ''), 'call');
-        const r = await provider.placeCall({ conversationId: brief.conversation.id, invoiceId: brief.invoice.id, to: env.demoPhone, apiBase: env.publicUrl });
-        return json(res, 200, { conversation_id: brief.conversation.id, ...r });
+        // One hand-off: the agent names the perk it chose, the gate rules on it, and the voice service gets a brief
+        // that lists only what was approved. dry_run returns that brief without dialling.
+        const dry = b.dry_run === true;
+        if (!dry && !voiceConnected()) throw new Error('The voice service is not connected. Set VOICE_SERVICE_URL and VOICE_SERVICE_TOKEN in .env (see README → Calls).');
+        const started = await core.startConversation(String(b.invoice_id ?? ''), dry ? undefined : 'call'), cid = started.conversation.id;
+        if (started.conversation.owner === 'human' || started.conversation.status === 'paused') return json(res, 409, { error: started.conversation.owner === 'human' ? 'A person owns this conversation, so the agent cannot call.' : 'The agent is paused for this conversation.' });
+        let gate = null;
+        if (b.perk_id) {
+          const condition_type = b.condition_type === 'autopay' ? 'autopay' : 'pay_by_date';
+          const pay_by = condition_type === 'autopay' ? undefined : String(b.pay_by ?? new Date(Date.now() + 7 * 86_400_000).toLocaleDateString('en-CA'));
+          gate = core.propose(cid, { kind: 'perk', perk_id: String(b.perk_id), condition_type, pay_by });
+          if (gate.verdict !== 'approved') return json(res, 409, { error: `The gate rejected that perk: ${gate.reason}. No call was placed.`, conversation_id: cid, gate });
+        }
+        const brief = core.callBrief(cid, b.max_minutes ? Math.max(1, Math.min(10, Number(b.max_minutes) || 4)) : undefined);
+        if (dry) return json(res, 200, { conversation_id: cid, dry_run: true, gate, brief });
+        const call = await placeCall(brief);
+        core.logCallPlaced(cid, call.call_id, brief);
+        void followCall(core, cid, call.call_id, brief.max_minutes);
+        return json(res, 200, { conversation_id: cid, ...call, gate, brief });
       }
       m = path.match(/^\/api\/conversations\/([\w-]+)\/(actions|messages)$/)!;
       if (m[2] === 'actions') return json(res, 200, core.act(m[1], String(b.action ?? ''), b.args ?? {}));

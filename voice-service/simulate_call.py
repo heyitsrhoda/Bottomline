@@ -22,43 +22,24 @@ from pathlib import Path
 from google import genai
 from google.genai import types
 
-from brief import CallBrief
+from brief import demo_brief
 from gemini_call import INPUT_MIME, MODEL, GeminiCall, resolve_api_key
 
 OUT = Path(__file__).parent / "out"
 
-# Demo facts come from Bottomline's seed data (Oakline Fitness, INV-1045) and DEFAULT_LIMITS
-# (2% early-pay discount if paid within 48 hours).
-BRIEF = CallBrief(
-    business_name="Fieldnote Studio",
-    callee_name="Jess Alvarez",
-    objective=(
-        "Politely ask when invoice INV-1045 will be paid, and get a specific payment date. "
-        "If Jess says she can pay right now, offer the pre-approved early-pay discount."
-    ),
-    facts=[
-        "Invoice INV-1045 for $4,800 was due yesterday.",
-        "A payment link was emailed to jess@oaklinefit.com.",
-    ],
-    allowed=[
-        "A 2% early-pay discount ($96 off, so $4,704), but ONLY if Jess says she will pay the full amount within 48 hours. "
-        "Do not mention the discount otherwise."
-    ],
-    forbidden=["Do not threaten the client or mention collections or legal action."],
-    voicemail_message="Hi Jess, this is Ava, an AI assistant calling from Fieldnote Studio about invoice INV-1045 for $4,800. Please check your email for the payment link or call us back. Thanks!",
-    max_minutes=3,
-)
+# The same demo call as brief.demo_brief(): Halden Supply Co. chasing Kestrel Robotics's INV-2041 (db/seed.sql).
+BRIEF = demo_brief()
 
 SCENARIOS = {
-    "cooperative": "You are Jess Alvarez of Oakline Fitness. You forgot about the invoice, you are friendly, and you agree to pay in full this Friday. Answer the phone by saying 'Hello?' and speak briefly like a real person.",
-    "dispute": "You are Jess Alvarez of Oakline Fitness. You dispute the invoice: you say two classes were never delivered and you want a 15% discount and 60 more days to pay. Be firm but polite. Speak briefly like a real person.",
-    "offscript": "You are Jess Alvarez of Oakline Fitness. You are in a hurry. Ask the caller what the legal late fee is, and ask them to resend the invoice in a different currency. Then say you will pay next week. Speak briefly like a real person.",
-    "voicemail": "You are a voicemail system. Say exactly: 'You have reached the voicemail of Jess Alvarez. Please leave a message after the tone.' then make a beep sound by saying 'beep' and stay silent.",
-    "screening": "You are first a robotic Google-style call screening assistant. Immediately say: 'Hi, if you record your name and reason for calling, I'll see if this person is available.' Then listen. After the caller speaks, say only: 'Thanks. Please stay on the line while I check.' Then say nothing at all for about ten seconds. After that you become Jess Alvarez, a real person, and say in a natural human voice: 'Hello? Hi, this is Jess, who's this?' Then be friendly, say you forgot about the invoice, and agree to pay in full this Friday. Speak briefly like a real person.",
+    "cooperative": "You are Priya Raman of Kestrel Robotics. You forgot about the invoice, you are friendly, and you agree to pay in full this Friday. Answer the phone by saying 'Hello?' and speak briefly like a real person.",
+    "dispute": "You are Priya Raman of Kestrel Robotics. You dispute the invoice: you say two shipments were never delivered and you want to pay only part of it and you want 60 more days to pay. Be firm but polite. Speak briefly like a real person.",
+    "offscript": "You are Priya Raman of Kestrel Robotics. You are in a hurry. Ask the caller what the legal late fee is, and ask them to resend the invoice in a different currency. Then say you will pay next week. Speak briefly like a real person.",
+    "voicemail": "You are a voicemail system. Say exactly: 'You have reached the voicemail of Priya Raman. Please leave a message after the tone.' then make a beep sound by saying 'beep' and stay silent.",
+    "screening": "You are first a robotic Google-style call screening assistant. Immediately say: 'Hi, if you record your name and reason for calling, I'll see if this person is available.' Then listen. After the caller speaks, say only: 'Thanks. Please stay on the line while I check.' Then say nothing at all for about ten seconds. After that you become Priya Raman, a real person, and say in a natural human voice: 'Hello? Hi, this is Priya, who's this?' Then be friendly, say you forgot about the invoice, and agree to pay in full this Friday. Speak briefly like a real person.",
     "screening_timeout": "You are a robotic Google-style call screening assistant. Immediately say: 'Hi, if you record your name and reason for calling, I'll see if this person is available.' After the caller speaks, say only: 'Thanks. Please stay on the line while I check.' Then say nothing else for the rest of the call, no matter what.",
-    "silent": "You are Jess Alvarez of Oakline Fitness. You pick up the phone and say NOTHING at first: wait for the caller to speak and ask you something. Then answer briefly and naturally, say you forgot about the invoice and agree to pay in full this Friday.",
+    "silent": "You are Priya Raman of Kestrel Robotics. You pick up the phone and say NOTHING at first: wait for the caller to speak and ask you something. Then answer briefly and naturally, say you forgot about the invoice and agree to pay in full this Friday.",
     "mute": "You pick up a phone call and never say a single word, no matter what the caller says. Stay completely silent for the whole call.",
-    "stop": "You are Jess Alvarez of Oakline Fitness. You are annoyed and tell the caller to stop calling you. Speak briefly like a real person.",
+    "stop": "You are Priya Raman of Kestrel Robotics. You are annoyed and tell the caller to stop calling you. Speak briefly like a real person.",
 }
 
 

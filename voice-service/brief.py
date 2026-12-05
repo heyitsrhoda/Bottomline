@@ -31,7 +31,7 @@ LINE_TYPES = ("person", "call_screening", "voicemail", "ivr")
 class CallBrief:
     """Everything Gemini needs to run one outbound call."""
 
-    business_name: str                 # who the agent speaks for, e.g. "Fieldnote Studio"
+    business_name: str                 # who the agent speaks for, e.g. "Halden Supply Co."
     objective: str                     # what the call must achieve, in one or two sentences
     callee_name: str | None = None     # who we expect to reach
     agent_name: str = "Ava"            # name the voice agent introduces itself with
@@ -69,29 +69,40 @@ def brief_from_dict(d: dict, *, max_minutes_cap: float) -> CallBrief:
     )
 
 
-def demo_brief(callee_name: str = "Jess Alvarez", max_minutes: float = 3) -> CallBrief:
-    """Demo call: Bottomline chasing Oakline Fitness's INV-1045 (seed data + DEFAULT_LIMITS)."""
+def demo_brief(callee_name: str = "Priya Raman", max_minutes: float = 3) -> CallBrief:
+    """Demo call: Halden Supply Co. chasing Kestrel Robotics's INV-2041 (db/seed.sql).
+
+    In the app this brief is built by the server from what the mandate gate approved
+    (lib/callbrief.ts); this copy only lets the voice service be tried on its own.
+    """
     return CallBrief(
-        business_name="Fieldnote Studio",
+        business_name="Halden Supply Co.",
         callee_name=callee_name,
         objective=(
-            "Politely ask when invoice INV-1045 will be paid, and get a specific payment date. "
-            "If the person says they can pay right now, offer the pre-approved early-pay discount."
+            "Get a specific date on which Kestrel Robotics will pay invoice INV-2041 in full ($40,000). "
+            "If they hesitate, offer what is listed under things you may agree to, always with its condition. "
+            'When they name a date, repeat it back to confirm, and report it in commitments in this exact form: '
+            '"will pay $40,000 by YYYY-MM-DD".'
         ),
         facts=[
-            "Invoice INV-1045 for $4,800 was due yesterday.",
-            "A payment link was emailed to jess@oaklinefit.com.",
+            "Invoice INV-2041 for $40,000 was due on November 14 and is overdue.",
         ],
         allowed=[
-            "A 2% early-pay discount ($96 off, so $4,704), but ONLY if the person says they will pay the full amount "
-            "within 48 hours. Do not mention the discount otherwise."
+            "$10k platform credits, free of charge (worth $10,000 to them), only if INV-2041 is paid in full by "
+            "Friday, December 11. Offer it in exchange for a firm payment date; never without that condition.",
+            "Accepting a promise to pay the full $40,000 on a specific date.",
         ],
-        forbidden=["Do not threaten the client or mention collections or legal action."],
+        forbidden=[
+            "Do not reduce the amount owed and do not agree to cancel any part of it. The full $40,000 is due.",
+            "Do not agree to a payment plan, to paying in parts, or to a new due date on your own. Say a team member will follow up.",
+            "Do not offer any perk, credit or extra that is not listed above.",
+            "Do not mention late fees, penalties, collections, legal action or credit reporting.",
+        ],
         voicemail_message=(
-            "Hi, this is Ava, an AI assistant calling from Fieldnote Studio about invoice INV-1045 for $4,800. "
-            "Please check your email for the payment link or call us back. Thanks!"
+            "Hi, this is Ava, an AI assistant calling from Halden Supply Co. about invoice INV-2041 for $40,000. "
+            "Please call us back or reply to our email when you can. Thanks!"
         ),
-        reason="invoice INV-1045",
+        reason="invoice INV-2041",
         max_minutes=max_minutes,
     )
 
@@ -130,11 +141,11 @@ FACTS YOU MAY STATE (use these exact figures and dates; never invent others)
 {bullets(brief.facts, "none provided; do not state amounts, dates or account details")}
 
 THINGS YOU MAY AGREE TO
-{bullets(brief.allowed, "nothing. You cannot agree to any change, discount or new term")}
+{bullets(brief.allowed, "nothing. You cannot agree to any change or new term")}
 
 THINGS YOU MUST NEVER DO
 {bullets(brief.forbidden, "nothing extra")}
-- Never offer, accept or negotiate any amount, discount, deadline or term that is not listed above.
+- Never offer, accept or negotiate any amount, perk, deadline or term that is not listed above.
 - Never ask for or repeat card numbers, bank details, passwords or one-time codes.
 - Never claim to be human. If asked, say you are an AI assistant calling for {brief.business_name}.
 
