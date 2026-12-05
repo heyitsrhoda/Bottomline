@@ -42,12 +42,14 @@ export function makeCore(db: Data, commit: () => void) {
   /** Every overdue invoice gets one assessment, one mandate and one conversation, the first time it is seen. */
   function ensureMandate(inv: Invoice): Mandate {
     const have = mandateOf(inv.id);
-    if (have) return have;
+    // A mandate loaded from seed data can come without its conversation: make it, or the agent has nothing to act on.
+    const converse = () => { if (!conversationOf(inv.id)) db.conversations.push({ id: newId('cnv'), invoice_id: inv.id, channel: customer(inv.customer_id).preferred_channel, owner: 'agent', status: 'scheduled', next_action_at: now(), created_at: now() }); };
+    if (have) { converse(); return have; }
     const { assessment, tier } = assess(inv);
     const m: Mandate = { id: newId('mdt'), invoice_id: inv.id, assessment_id: assessment.id, ...buildMandate(inv, tier, db.perks, policy()), created_at: now() };
     db.mandates.push(m);
     log('mandate', 'set_budget', inv.id, { rate_bps: m.rate_bps, amount_cents: inv.amount_cents }, 'logged', `${short(m.budget_cents)}, ${m.rate_bps / 100}% of ${short(inv.amount_cents)}`, [{ type: 'tier', ref: m.tier }]);
-    if (!conversationOf(inv.id)) db.conversations.push({ id: newId('cnv'), invoice_id: inv.id, channel: customer(inv.customer_id).preferred_channel, owner: 'agent', status: 'scheduled', next_action_at: now(), created_at: now() });
+    converse();
     return m;
   }
   /** Cited news from You.com, stored as news_flags. Without a key nothing changes. */
@@ -304,14 +306,15 @@ export function makeCore(db: Data, commit: () => void) {
 
   /** Upkeep, once a minute: new overdue invoices get a mandate; promises past their date are broken. */
   function sweep() {
-    const before = JSON.stringify([db.mandates.length, db.audit_log.length]);
+    const count = () => JSON.stringify([db.mandates.length, db.audit_log.length, db.conversations.length]);
+    const before = count();
     for (const inv of db.invoices) if (inv.status === 'open' && inv.due_on < today()) ensureMandate(inv);
     for (const p of db.promises) if (p.status === 'open' && p.pay_by < today() && invoice(p.invoice_id).status === 'open') {
       settlePromise(p, 'broken');
       const m = mandateOf(p.invoice_id);
       if (m) for (const o of db.offers) if (o.mandate_id === m.id && o.status === 'committed' && o.condition_type === 'pay_by_date' && o.pay_by && o.pay_by < today()) o.status = 'withdrawn';
     }
-    if (before !== JSON.stringify([db.mandates.length, db.audit_log.length])) commit();
+    if (before !== count()) commit();
   }
 
   // ---------- Attack suite ----------

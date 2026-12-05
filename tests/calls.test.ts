@@ -83,3 +83,18 @@ test('scheduling: a call is dialled only when someone asked for it, and never wi
   assert.deepEqual([r.promised_pay_by, r.handed_to_person], [null, false]);
   assert.ok(core.conversation(conv.id).call_at! > new Date().toISOString());
 });
+
+test('every overdue invoice has a conversation the agent can act on, even when its mandate came from seed data', async () => {
+  const db = seed(new Date(), 'construction'), core = makeCore(db, () => {});
+  core.sweep();
+  const overdue = db.invoices.filter((i) => i.status === 'open' && i.due_on < core.today());
+  assert.ok(overdue.length > 30);
+  assert.ok(overdue.every((i) => core.mandateOf(i.id) && core.conversationOf(i.id)));
+  // Bluestone is tier D: a 0% rate, so there is no budget and the plan says so instead of offering anything.
+  const blue = overdue.find((i) => i.customer_id === 'cust_bluestone')!, m = core.mandateOf(blue.id)!;
+  assert.deepEqual([m.tier, m.budget_cents, m.body.allowed_perks.length], ['D', 0, 0]);
+  const r: any = await callNow(core, db, blue.id, { dry_run: true, model: null });
+  assert.equal(r.plan.perks.length, 0);
+  assert.match(r.plan.note, /no budget/);
+  assert.equal(r.brief.allowed.length, 1);                         // only "a promise to pay in full"
+});

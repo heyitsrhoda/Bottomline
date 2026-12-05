@@ -149,9 +149,22 @@ createServer(async (req, res) => {
       for (const k of ['value_min', 'value_max', 'risk_min', 'risk_max'] as const) if (b[k] !== undefined) t[k] = bound(b[k], k.replace('_', ' '));
       if (t.value_min >= t.value_max || t.risk_min >= t.risk_max) { Object.assign(t, before); throw new Error('The lower bound must be below the upper bound.'); }
       core.log('human', 'edit_tier', null, { tier: t.tier, ...b }, 'logged', `Tier ${t.tier}: ${t.rate_bps / 100}% of the invoice, value ${t.value_min} to ${t.value_max - 1}, risk ${t.risk_min} to ${t.risk_max - 1}`, [{ type: 'tier', ref: t.tier }]);
+      // A new rate reaches the open mandates of this tier at once. A budget never drops below what is already on offer or committed.
+      let moved = 0;
+      const usd = (cents: number) => '$' + (cents / 100).toLocaleString('en-US');
+      if (t.rate_bps !== before.rate_bps) for (const mdt of db.mandates) {
+        const inv = db.invoices.find((i) => i.id === mdt.invoice_id);
+        if (!inv || inv.status !== 'open' || mdt.tier !== t.tier) continue;
+        const b = core.budget(mdt), exception = b.budget_cents - mdt.budget_cents, next = Math.max(Math.floor((inv.amount_cents * t.rate_bps) / 10_000), b.used_cents - exception);
+        if (next === mdt.budget_cents && mdt.rate_bps === t.rate_bps) continue;
+        const was = mdt.budget_cents;
+        mdt.rate_bps = t.rate_bps; mdt.budget_cents = next;
+        mdt.body = { ...mdt.body, perk_budget_cents: next, allowed_perks: next > 0 ? db.perks.filter((p) => p.active).map((p) => p.id) : [] };
+        core.log('mandate', 'set_budget', inv.id, { rate_bps: t.rate_bps, amount_cents: inv.amount_cents, was_cents: was }, 'logged', `${usd(next)}, ${t.rate_bps / 100}% of ${usd(inv.amount_cents)} (tier ${t.tier} rate changed)`, [{ type: 'tier', ref: t.tier }]);
+        moved++;
+      }
       commit();
-      // Budgets already set stay as they are: a mandate is fixed when the invoice is first assessed.
-      return json(res, 200, { toast: `Tier ${t.tier} saved. It applies to invoices assessed from now on.` });
+      return json(res, 200, { toast: `Tier ${t.tier} saved.${moved ? ` ${moved} open mandate${moved === 1 ? '' : 's'} now use the new rate.` : ''}` });
     }
     if (POST && path === '/api/attacks') {
       const b = await readJson(req), prompt = String(b.prompt ?? '').trim().slice(0, 300);
