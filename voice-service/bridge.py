@@ -21,6 +21,7 @@ from brief import CallBrief
 from calls import CallRecord, CallStore, result_to_dict
 from config import Settings
 from gemini_call import CallResult, GeminiCall
+from memory import CogneeMemory, save_in_background
 from plivo_client import PlivoApiProtocol
 
 log = logging.getLogger("voice.bridge")
@@ -44,9 +45,11 @@ class BridgeSession:
         plivo: PlivoApiProtocol,
         store: CallStore,
         gemini_factory: Callable[..., GeminiCall] = GeminiCall,
+        memory: CogneeMemory | None = None,
     ) -> None:
         self.rec, self.brief, self.settings, self.plivo, self.store = rec, brief, settings, plivo, store
         self._factory = gemini_factory
+        self._memory = memory
         self._ws: WebSocket | None = None
         self._call: GeminiCall | None = None
         self._codec = PlivoCodec(settings.content_type, l16_big_endian=settings.l16_big_endian)
@@ -187,6 +190,7 @@ class BridgeSession:
                 log.warning("hangup request failed for call %s (it may already be over)", self.rec.call_id, exc_info=True)
         if result is not None:
             self.store.update(self.rec, status="completed" if not result.error else "failed", result=result_to_dict(result), error=result.error)
+            save_in_background(self._memory, self.rec.public())
         elif self.rec.status == "in_progress":
             self.store.update(self.rec, status="failed", error="stream closed without a result")
         if self._ws is not None:

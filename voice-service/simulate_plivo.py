@@ -166,7 +166,10 @@ async def main(scenario: str) -> int:
         default_to="+15551230001", public_url=BASE, service_token=TOKEN, content_type=MULAW_8K, max_call_minutes=3, human_gate="none",
     )
     fake = FakePlivo(scenario)
-    app = create_app(settings, fake, CallStore(None))
+    from memory import CogneeMemory
+    real = CogneeMemory.from_env()
+    memory = CogneeMemory(real.url, real.api_key, "bottomline_sim_test") if real and os.environ.get("SIM_MEMORY") else None
+    app = create_app(settings, fake, CallStore(None), memory=memory)
     server = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=PORT, log_level="warning"))
     serve = asyncio.create_task(server.serve())
     while not server.started:
@@ -185,6 +188,8 @@ async def main(scenario: str) -> int:
                 if rec["status"] not in ("queued", "dialing", "in_progress"):
                     break
     finally:
+        if memory:
+            await asyncio.sleep(10)  # let the background Cognee save finish
         server.should_exit = True
         await serve
     with wave.open(str(OUT / f"plivo-sim-{scenario}-phone.wav"), "wb") as w:

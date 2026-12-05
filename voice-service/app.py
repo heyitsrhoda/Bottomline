@@ -24,6 +24,7 @@ from fastapi import FastAPI, Header, HTTPException, Request, WebSocket
 from fastapi.responses import JSONResponse, Response
 from plivo.utils import validate_v3_signature
 
+from memory import CogneeMemory
 from bridge import BridgeSession
 from brief import brief_from_dict
 from calls import TERMINAL, CallRecord, CallStore
@@ -44,6 +45,7 @@ def create_app(
     plivo: PlivoApiProtocol | None,
     store: CallStore | None = None,
     gemini_factory: Callable[..., GeminiCall] = GeminiCall,
+    memory: CogneeMemory | None = None,
 ) -> FastAPI:
     app = FastAPI(title="Gemini voice calls", docs_url=None, redoc_url=None, openapi_url=None)
     store = store or CallStore(DATA_DIR / "calls.json")
@@ -291,7 +293,7 @@ def create_app(
                 log.info("stream signature did not verify for call %s; relying on the single-use token", call_id)
         store.update(rec, stream_token_used=True)
         await ws.accept()
-        session = BridgeSession(rec, brief_from_dict(rec.brief, max_minutes_cap=settings.max_call_minutes), settings, plivo, store, gemini_factory)  # type: ignore[arg-type]
+        session = BridgeSession(rec, brief_from_dict(rec.brief, max_minutes_cap=settings.max_call_minutes), settings, plivo, store, gemini_factory, memory=memory)  # type: ignore[arg-type]
         sessions[call_id] = session
         try:
             await session.run(ws)
@@ -309,4 +311,6 @@ def create_default_app() -> FastAPI:
     plivo = PlivoApi(settings.plivo_auth_id, settings.plivo_auth_token, settings.plivo_number) if have_plivo else None
     if settings.missing():
         log.warning("not fully configured; missing: %s", ", ".join(settings.missing()))
-    return create_app(settings, plivo)
+    memory = CogneeMemory.from_env()
+    log.info("Cognee memory: %s", f"saving calls to dataset {memory.dataset}" if memory else "off (COGNEE_API_URL / COGNEE_API_KEY not set)")
+    return create_app(settings, plivo, memory=memory)
