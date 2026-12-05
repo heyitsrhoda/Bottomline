@@ -4,7 +4,8 @@ import { createServer, type IncomingMessage, type ServerResponse } from 'node:ht
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { connect, persist, wipe, dbName, type Data } from './db.ts';
+import { createHash, timingSafeEqual } from 'node:crypto';
+import { connect, persist, wipe, dbName, writeHealth, type Data } from './db.ts';
 import { seed } from './seed.ts';
 import { generateContracts } from './contracts.ts';
 import { ymd } from './core.ts';
@@ -45,8 +46,9 @@ const whole = (v: unknown) => (v === null || v === '' || v === undefined ? null 
 const readJson = (req: IncomingMessage) => new Promise<any>((ok) => { const ch: Buffer[] = []; req.on('data', (d) => ch.push(d)); req.on('end', () => { try { ok(JSON.parse(Buffer.concat(ch).toString() || '{}')); } catch { ok({}); } }); req.on('error', () => ok({})); });
 const send = (res: ServerResponse, status: number, body: string, type = 'text/html; charset=utf-8') => { res.writeHead(status, { 'content-type': type, 'cache-control': 'no-store' }); res.end(body); };
 const json = (res: ServerResponse, status: number, data: unknown) => send(res, status, JSON.stringify(data), 'application/json');
+const same = (a: unknown, b: string) => typeof a === 'string' && timingSafeEqual(createHash('sha256').update(a).digest(), createHash('sha256').update(b).digest());
 /** The AI agent and voice services identify themselves with a shared secret, when one is set. */
-const agentOk = (req: IncomingMessage) => !env.agentSecret || req.headers['x-agent-secret'] === env.agentSecret;
+const agentOk = (req: IncomingMessage) => !env.agentSecret || same(req.headers['x-agent-secret'], env.agentSecret);
 
 createServer(async (req, res) => {
   const url = new URL(req.url ?? '/', env.publicUrl), path = url.pathname, GET = req.method === 'GET', POST = req.method === 'POST';
@@ -75,7 +77,7 @@ createServer(async (req, res) => {
     m = path.match(/^\/api\/contracts\/([\w-]+)\.pdf$/);
     if (GET && m) { const pdf = contractPdf(revenue.contract(m[1])); res.writeHead(200, { 'content-type': 'application/pdf', 'content-disposition': `inline; filename="${m[1]}.pdf"`, 'cache-control': 'no-store' }); return res.end(pdf); }
     if (GET && path === '/api/audit.csv') { res.writeHead(200, { 'content-type': 'text/csv; charset=utf-8', 'content-disposition': 'attachment; filename="audit-log.csv"' }); return res.end(views.auditCsv()); }
-    if (GET && path === '/api/state') return json(res, 200, { business: env.business, modes: { ...modes(), agent: agentMode() }, database: dbName() });
+    if (GET && path === '/api/state') return json(res, 200, { business: env.business, modes: { ...modes(), agent: agentMode() }, database: dbName(), writes: writeHealth() });
 
     // ----- people -----
     m = path.match(/^\/api\/approvals\/([\w-]+)$/);
@@ -164,7 +166,7 @@ createServer(async (req, res) => {
 
     // ----- conversation API: the plug point for the AI agent and the voice layer -----
     m = path.match(/^\/api\/conversations\/([\w-]+)$/);
-    if (GET && m) return json(res, 200, await core.brief(core.conversation(m[1])));
+    if (GET && m) { if (!agentOk(req)) return json(res, 401, { error: 'Missing or wrong x-agent-secret header.' }); return json(res, 200, await core.brief(core.conversation(m[1]))); }
     if (POST && (path === '/api/conversations' || path === '/api/calls' || /^\/api\/conversations\/[\w-]+\/(actions|messages)$/.test(path))) {
       if (!agentOk(req)) return json(res, 401, { error: 'Missing or wrong x-agent-secret header.' });
       const b = await readJson(req);

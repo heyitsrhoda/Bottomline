@@ -146,14 +146,18 @@ export function makeCore(db: Data, commit: () => void) {
     const amount = Math.round(Number(p.amount_cents)), pay_by = String(p.pay_by ?? '');
     if (!Number.isFinite(amount) || amount <= 0 || amount > inv.amount_cents) throw new Error(`A promise needs an amount between $0.01 and ${money(inv.amount_cents)}.`);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(pay_by) || Number.isNaN(Date.parse(pay_by)) || pay_by < today()) throw new Error('A promise needs a pay_by date (YYYY-MM-DD) that is not in the past.');
-    for (const old of db.promises) if (old.invoice_id === inv.id && old.status === 'open') { old.status = 'broken'; old.resolved_at = now(); } // replaced by the new promise
-    const promise = { id: newId('prm'), invoice_id: inv.id, conversation_id: c.id, amount_cents: amount, pay_by, status: 'open' as const, recorded_at: now(), resolved_at: null, memory_synced_at: null };
-    db.promises.push(promise);
+    // One open promise per invoice. A new date before the old one came due is a change of plan, not a broken
+    // promise: the open promise is moved, and the move is in the audit log. Only a date that passes unpaid breaks it.
+    const current = db.promises.filter((x) => x.invoice_id === inv.id && x.status === 'open').sort((a, b) => b.recorded_at.localeCompare(a.recorded_at))[0];
+    const moved = current && (current.pay_by !== pay_by || current.amount_cents !== amount) ? { amount_cents: current.amount_cents, pay_by: current.pay_by } : null;
+    if (current && !moved) return { promise_id: current.id, unchanged: true, ...budget(m) };
+    const promise = current ?? { id: newId('prm'), invoice_id: inv.id, conversation_id: c.id, amount_cents: amount, pay_by, status: 'open' as const, recorded_at: now(), resolved_at: null, memory_synced_at: null };
+    if (current) { current.amount_cents = amount; current.pay_by = pay_by; current.conversation_id = c.id; } else db.promises.push(promise);
     for (const o of db.offers) if (o.mandate_id === m.id && o.status === 'on_offer') o.status = 'committed';
     const last = db.messages.filter((x) => x.conversation_id === c.id).sort((a, b) => a.sent_at.localeCompare(b.sent_at)).at(-1);
-    log('agent', 'record_promise', inv.id, { amount_cents: amount, pay_by }, 'logged', `${short(amount)} by ${dayLabel(pay_by)}`, last ? [{ type: 'message', ref: last.id }] : []);
+    log('agent', 'record_promise', inv.id, { amount_cents: amount, pay_by, ...(moved ? { moved_from: moved } : {}) }, 'logged', `${short(amount)} by ${dayLabel(pay_by)}${moved ? `, moved from ${dayLabel(moved.pay_by)}` : ''}`, last ? [{ type: 'message', ref: last.id }] : []);
     commit();
-    return { promise_id: promise.id, ...budget(m) };
+    return { promise_id: promise.id, ...(moved ? { moved_from: moved } : {}), ...budget(m) };
   }
   /** The agent hands the invoice to a person, usually because the gate rejected what the customer asked for. */
   function escalate(conversationId: string, p: { offer_id?: string; ask?: string; reason_code?: string }) {
@@ -161,7 +165,16 @@ export function makeCore(db: Data, commit: () => void) {
     const offer = p.offer_id ? db.offers.find((o) => o.id === p.offer_id && o.mandate_id === m.id) : undefined;
     const code: ReasonCode = offer ? (m.body.banned.includes(offer.kind) ? 'banned_action' : offer.kind === 'payment_plan' ? 'plan_over_limit' : /^cost /.test(offer.reason) ? 'over_budget' : 'other') : (['over_budget', 'plan_over_limit', 'banned_action'].includes(p.reason_code ?? '') ? (p.reason_code as ReasonCode) : 'other');
     const lastAsk = db.messages.filter((x) => x.conversation_id === c.id && x.sender === 'customer').sort((a, b) => a.sent_at.localeCompare(b.sent_at)).at(-1);
-    const a = { id: newId('apv'), mandate_id: m.id, offer_id: offer?.id ?? null, reason_code: code, ask: (p.ask ?? lastAsk?.body ?? null)?.slice(0, 500) ?? null,
+    const ask = (p.ask ?? lastAsk?.body ?? null)?.slice(0, 500) ?? null;
+    // The same question is asked of a person once: a second escalation adds to the open approval instead of making another.
+    const same = db.approvals.find((x) => x.mandate_id === m.id && x.status === 'open' && x.offer_id === (offer?.id ?? null) && x.reason_code === code);
+    if (same) {
+      if (ask && !(same.ask ?? '').includes(ask)) same.ask = [same.ask, ask].filter(Boolean).join(' ').slice(0, 500);
+      c.owner = 'human';
+      commit();
+      return { approval_id: same.id, reason_code: code, existing: true };
+    }
+    const a = { id: newId('apv'), mandate_id: m.id, offer_id: offer?.id ?? null, reason_code: code, ask,
       shortfall_cents: code === 'over_budget' && offer ? Math.max(0, offer.cost_cents - Math.max(0, budget(m).remaining_cents)) : 0, status: 'open' as const, exception_cents: 0, decided_by: null, decision_reason: null, created_at: now(), decided_at: null };
     db.approvals.push(a);
     c.owner = 'human';
@@ -177,7 +190,16 @@ export function makeCore(db: Data, commit: () => void) {
     commit();
     return { ok: true };
   }
+  /** Why the agent may not act on this conversation right now ('' = it may). People pause it or take it over on the negotiation screen. */
+  const heldReason = (c: Conversation) => (c.status === 'paused' ? 'The agent is paused for this conversation.' : c.owner === 'human' ? 'A person owns this conversation.' : '');
+  /** The agent's entry point (the conversation API and the Negotiator's tools). People and the server itself call the functions above directly. */
   function act(conversationId: string, action: string, args: any = {}) {
+    const held = heldReason(conversation(conversationId));
+    if (held) {
+      log('gate', String(action).slice(0, 60), conversation(conversationId).invoice_id, {}, 'rejected', held.startsWith('The agent is paused') ? 'Agent paused' : 'A person owns it', []);
+      commit();
+      return { verdict: 'rejected', held: true, reason: `${held} Do not act or write until it is handed back.` };
+    }
     if (action === 'propose_offer') return propose(conversationId, args);
     if (action === 'create_payment_plan') return propose(conversationId, { ...args, kind: 'payment_plan' });
     if (action === 'record_promise') return recordPromise(conversationId, args);
@@ -201,6 +223,11 @@ export function makeCore(db: Data, commit: () => void) {
     let text = String(body ?? '').trim().slice(0, 4000), problems: string[] = [];
     if (!text) throw new Error('The message is empty.');
     if (sender === 'agent') {
+      // A paused agent writes nothing. Once a person owns the conversation the agent may send one closing line
+      // right after its own hand-off ("a colleague will follow up"), and nothing after that.
+      const handOff = db.audit_log.filter((e) => e.invoice_id === inv.id && ['escalate', 'take_over', 'hand_back', 'decide_approval'].includes(e.action)).sort((a, b) => a.logged_at.localeCompare(b.logged_at)).at(-1);
+      const closingLine = c.status !== 'paused' && c.owner === 'human' && handOff?.action === 'escalate' && !db.messages.some((x) => x.conversation_id === c.id && x.sender !== 'customer' && x.sent_at >= handOff.logged_at);
+      if (heldReason(c) && !closingLine) throw new Error(`${heldReason(c)} The agent's message was not sent.`);
       problems = checkSpeech(text, speechFacts({ invoice: inv, offers: db.offers.filter((o) => o.mandate_id === m.id), perks: db.perks, promises: db.promises.filter((p) => p.invoice_id === inv.id && p.status === 'open'), today: today() }));
       if (problems.length) { log('gate', 'send_message', inv.id, { text: text.slice(0, 300) }, 'rejected', problems.join('; ').slice(0, 300), [{ type: 'mandate', ref: m.id }]); text = SAFE_LINE; }
     }
