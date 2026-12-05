@@ -57,6 +57,7 @@ createServer(async (req, res) => {
     const page = path === '/' ? 'index' : path.match(/^\/([\w-]+)\.html$/)?.[1];
     if (GET && page === 'approvals') { res.writeHead(302, { location: views.approvalTarget(url.searchParams.get('id') ?? undefined) }); return res.end(); } // approvals now live on the negotiation screen
     if (GET && page && PAGES.includes(page)) { const f = join(PUBLIC, `${page}.html`); return existsSync(f) ? send(res, 200, readFileSync(f, 'utf8')) : send(res, 404, 'Page not built yet'); }
+    if (GET && (path === '/favicon.svg' || path === '/favicon.ico')) return send(res, 200, readFileSync(join(PUBLIC, 'favicon.svg'), 'utf8'), 'image/svg+xml');
     if (GET && path === '/app.js') return send(res, 200, readFileSync(join(PUBLIC, 'app.js'), 'utf8'), 'text/javascript; charset=utf-8');
 
     // ----- what each screen shows -----

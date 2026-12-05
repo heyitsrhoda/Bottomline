@@ -91,7 +91,7 @@ class FakePlivo:
         client = genai.Client(api_key=resolve_api_key(), http_options={"api_version": "v1beta"})
         persona = types.LiveConnectConfig(
             response_modalities=[types.Modality.AUDIO],
-            system_instruction=SCENARIOS[self.scenario],
+            system_instruction=SCENARIOS[self.scenario].replace("Jess Alvarez of Oakline Fitness", os.environ.get("SIM_CALLEE", "Jess Alvarez of Oakline Fitness")).replace("Jess", os.environ.get("SIM_CALLEE", "Jess").split()[0]),
             output_audio_transcription=types.AudioTranscriptionConfig(),
         )
         async with client.aio.live.connect(model=MODEL, config=persona) as callee, websockets.connect(ws_url) as ws:
@@ -179,7 +179,8 @@ async def main(scenario: str) -> int:
             auth = {"Authorization": f"Bearer {TOKEN}"}
             from dataclasses import asdict
 
-            r = await http.post(f"{BASE}/calls", json={"brief": asdict(demo_brief("Jess Alvarez", 3))}, headers=auth)
+            brief = json.load(open(os.environ["SIM_BRIEF"]))["brief"] if os.environ.get("SIM_BRIEF") else asdict(demo_brief("Jess Alvarez", 3))
+            r = await http.post(f"{BASE}/calls", json={"brief": brief}, headers=auth)
             print("POST /calls ->", r.status_code, r.json())
             cid = r.json()["call_id"]
             rec = {}

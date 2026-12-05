@@ -40,7 +40,7 @@ export function buildCallBrief(i: CallBriefInput): CallBrief {
 
   const allowed = i.offers.map((o) => {
     const condition = o.condition_type === 'autopay' ? `only if ${i.customer.name} sets up autopay for this invoice` : `only if ${i.invoice.id} is paid in full by ${spokenDate(o.pay_by!)}`;
-    return `${o.name}, free of charge (worth ${short(o.worth_cents)} to them), ${condition}. Offer it in exchange for a firm payment date; never without that condition.`;
+    return `${o.name}, free of charge (worth ${short(o.worth_cents)} to them), ${condition}. Offer it only as a question, always say it is worth ${short(o.worth_cents)} to them, and never without that condition.`;
   });
   allowed.push(`Accepting a promise to pay the full ${amount} on a specific date.`);
 
@@ -51,9 +51,9 @@ export function buildCallBrief(i: CallBriefInput): CallBrief {
     'Do not mention late fees, penalties, collections, legal action or credit reporting.',
   ];
 
-  const objective = `Get a specific date on which ${i.customer.name} will pay invoice ${i.invoice.id} in full (${amount}).`
-    + (i.offers.length ? ' If they hesitate, offer what is listed under things you may agree to, always with its condition.' : '')
-    + ' When they name a date, repeat it back to confirm, and report it in commitments in this exact form: "will pay ' + amount + ' by YYYY-MM-DD".';
+  const objective = `Ask, as a question, whether ${i.customer.name} can pay invoice ${i.invoice.id} in full (${amount}) today. If they cannot, ask on what date they can pay, and get a specific date.`
+    + (i.offers.length ? ' Only if they refuse, say they cannot pay, or will not commit to any date, offer what is listed under things you may agree to, as a question, saying what it is worth to them and its condition. Never offer it to someone who has agreed to pay.' : '')
+    + ' When they name a date, confirm it back as a question, and report it in commitments in this exact form: "will pay ' + amount + ' by YYYY-MM-DD" (convert "today" into the calendar date).';
 
   return {
     business_name: i.business, objective, callee_name: who, agent_name: agent, facts, allowed, forbidden,

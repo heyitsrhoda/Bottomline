@@ -38,7 +38,7 @@ from typing import Any, Awaitable, Callable
 from google import genai
 from google.genai import types
 
-from brief import OUTCOMES, CallBrief, build_system_instruction, screening_intro, tool_declarations, voicemail_text
+from brief import OUTCOMES, CallBrief, build_system_instruction, opening_line, screening_intro, tool_declarations, voicemail_text
 from line import asks_for_name, classify_line
 
 log = logging.getLogger("voice.gemini")
@@ -526,7 +526,7 @@ class GeminiCall:
         t0 = time.monotonic()
         # Speak first, immediately: one sentence that works for a person, a screener and a voicemail alike.
         self._opened = True
-        await self._open_window("opener", f'[OPENING: the call just connected. Say exactly this one sentence now, then stop and wait: "{screening_intro(self.brief)}"]')
+        await self._open_window("opener", f'[OPENING: the call just connected. Say exactly this now, then stop and wait for the answer: "{opening_line(self.brief)}"]')
         while not self._done.is_set():
             await asyncio.sleep(LOOP_S)
             now = time.monotonic()
@@ -555,8 +555,8 @@ class GeminiCall:
                 elif self._opener_done_at and self._opened and not text and now - max(self._opener_done_at, self._text_at) >= OPENER_FOLLOWUP_S and (quiet >= 1.5 or now - self._opener_done_at >= 2 * OPENER_FOLLOWUP_S):
                     who = self.brief.callee_name or "the person"
                     await self._become_person("no reply after the opening", (
-                        f"[PERSON: someone is on the line and has heard your introduction but has not said anything yet. "
-                        f"Carry on now: ask whether you are speaking with {who}, then continue with the call. Do not repeat your introduction.]"
+                        f"[PERSON: someone is on the line and has heard your opening but has not answered. "
+                        f"Repeat just the question, briefly: are you speaking with {who}? Then wait. Do not repeat your introduction.]"
                     ))
                 elif self._last_voice_at and not text and quiet >= NO_TEXT_PERSON_S:
                     await self._become_person("sound without words", self._person_cue("[PERSON: someone answered. Greet them now and begin the call.]"))
@@ -620,7 +620,7 @@ class GeminiCall:
         if callee_waiting:
             await self._cue("[The person has spoken and is waiting for your reply. Answer what they said now, briefly.]")
         else:
-            await self._cue("[It has been quiet for a few seconds. Say one short sentence: check they are still there, or move on to your next point.]")
+            await self._cue("[There has been no answer for a few seconds. Repeat your last question once, in fewer or different words, then wait for the answer. Do not move on to a new topic.]")
         return True
 
     async def _retry_cue(self, now: float) -> None:
