@@ -4,11 +4,15 @@ import { createServer, type IncomingMessage, type ServerResponse } from 'node:ht
 import { readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { load, save, seed, type DB, type StoredInvoice, type StoredClient, type Act } from './store.ts';
+import { randomUUID } from 'node:crypto';
+import { connect, persist, dbName, type Data, type InvoiceDoc, type ClientDoc, type AuditDoc, type MessageDoc, type OfferDoc } from './db.ts';
+import { seed } from './seed.ts';
+import { makeAgent } from './agent.ts';
+import { settlePayment, LIVE } from '../lib/agent/payments.ts';
+import { TIERS, type Perk } from '../lib/agent/types.ts';
 import { env, modes, writeWithClaude, sendEmail } from './services.ts';
 import { chooseOffer } from '../lib/agent/offers.ts';
 import { decide } from '../lib/agent/policy.ts';
-import { newCredit, settleCredit } from '../lib/agent/credits.ts';
 import { formatMoney, formatDeadline, DAY_MS } from '../lib/agent/money.ts';
 import { buildReminderPrompt, checkReminder, parseEmail, reminderSlotValues, templateReminder, type ReminderInput } from '../lib/agent/reminder.ts';
 import { fillSlots } from '../lib/agent/reply.ts';
@@ -17,7 +21,10 @@ import { chat, type ChatTurn } from './chat.ts';
 const here = dirname(fileURLToPath(import.meta.url));
 const APP_PAGE = resolve(here, '..', process.env.APP_PAGE ?? 'public/details.html');
 const BRIEFING_PAGE = join(here, '..', 'public', 'briefing.html');
-let db: DB = load(env.demoEmail, env.publicUrl);
+const seedArgs = () => ({ demoEmail: env.demoEmail, demoPhone: env.demoPhone, publicUrl: env.publicUrl, timeZone: env.timeZone });
+const db: Data = await connect();
+if (!db.settings.length) { Object.assign(db, seed(seedArgs())); await persist(db); console.log('  Empty database: demo data loaded.'); }
+const S = () => db.settings[0];
 const listeners = new Set<ServerResponse>();
 
 // ---------- formatting ----------
@@ -37,53 +44,59 @@ const initials = (name: string) => name.split(/\s+/).filter((w) => /^[A-Z]/.test
 const now = () => new Date().toISOString();
 
 // ---------- helpers ----------
-const balance = (i: StoredInvoice) => Math.max(0, i.amountCents - i.paidCents);
-const lateDays = (i: StoredInvoice) => Math.floor((Date.now() - Date.parse(i.dueDate + 'T23:59:59Z')) / DAY_MS) + 1;
-const clientOf = (i: StoredInvoice) => db.clients.find((c) => c.id === i.clientId)!;
-const invoiceOf = (clientId: string) => db.invoices.find((i) => i.clientId === clientId);
+const uid = () => randomUUID();
+const balance = (i: InvoiceDoc) => Math.max(0, i.amountCents - i.paidCents);
+const lateDays = (i: InvoiceDoc) => Math.floor((Date.now() - Date.parse(i.dueDate + 'T23:59:59Z')) / DAY_MS) + 1;
+const clientOf = (i: InvoiceDoc) => db.clients.find((c) => c.id === i.clientId)!;
 const payLink = (id: string) => `${env.publicUrl}/pay/${id}`;
 const tidy = (t: string) => t.replace(/\.\.(?!\.)/g, '.'); // "Harbor Coffee Co." + "."
-const act = (a: Omit<Act, 'at'>) => db.activity.unshift({ ...a, feed: tidy(a.feed), reason: tidy(a.reason), at: now() });
-const say = (clientId: string, m: Omit<DB['threads'][string][number], 'at'>) => (db.threads[clientId] ??= []).push({ ...m, at: now() });
-const clearWaiting = (clientId: string) => { db.threads[clientId] = (db.threads[clientId] ?? []).filter((m) => !(m.k === 'sys' && /approval/.test(m.t))); };
+const act = (a: Omit<AuditDoc, 'id' | 'at'>) => { db.audit.push({ ...a, id: uid(), feed: tidy(a.feed), reason: tidy(a.reason), at: now() }); };
+const say = (clientId: string, m: Omit<MessageDoc, 'id' | 'clientId' | 'at'>) => { db.messages.push({ ...m, id: uid(), clientId, at: now() }); };
+const thread = (clientId: string) => db.messages.filter((m) => m.clientId === clientId).sort((a, b) => a.at.localeCompare(b.at));
+const clearWaiting = (clientId: string) => { db.messages = db.messages.filter((m) => !(m.clientId === clientId && m.k === 'sys' && /approval/.test(m.t))); };
+const agent = makeAgent({ db, tz, act, say, commit: () => commit() });
+const ruleClient = (c: ClientDoc) => ({ id: c.id, name: c.name, contactName: c.contactName });
+/** The offer the client has been told about on this invoice, if its deadline has not passed. */
+const offerOn = (i: InvoiceDoc): OfferDoc | undefined => db.offers.find((o) => o.invoiceIds.includes(i.id) && LIVE.includes(o.status) && Date.parse(o.deadline) > Date.now());
+const offerText = (o: OfferDoc) => o.kind === 'perk' ? `${o.perkName} for a payment of ${formatMoney(o.payCents)}` : o.kind === 'next_invoice_credit' ? `${o.percent}% next-invoice credit` : `${o.percent}% discount`;
+/** The invoice as the email-offer rules see it: what is still owed, and the offers already made on it. */
+const ruleInvoice = (i: InvoiceDoc) => ({ ...i, amountCents: balance(i), adjustments: db.offers.filter((o) => o.invoiceIds.includes(i.id) && o.status !== 'proposed' && o.kind !== 'perk').map((o) => ({ kind: o.kind, percent: o.percent ?? 0, status: 'offered' })) }) as any;
+const cap = (r: string) => r[0].toUpperCase() + r.slice(1);
 
-function statusOf(i: StoredInvoice, c: StoredClient) {
-  if (i.status === 'paid') {
-    const last = db.payments.find((p) => p.invoiceId === i.id);
-    return { status: `Paid ${last ? dueFmt(last.receivedOn) : ''}`.trim(), st: 'paid' };
-  }
+function statusOf(i: InvoiceDoc, c: ClientDoc) {
+  if (i.status === 'paid') return { status: `Paid ${i.paidOn ? dueFmt(i.paidOn) : ''}`.trim(), st: 'paid' };
   if (i.paidCents > 0) return { status: `Partly paid — ${formatMoney(balance(i))} left`, st: '' };
-  const o = i.pendingOffer;
-  if (o && Date.parse(o.deadline) > Date.now()) return { status: o.type === 'next_invoice_credit' ? `Credit offered — ${o.percent}% off next invoice` : `Offer sent — ${o.percent}% off`, st: '' };
+  const o = offerOn(i);
+  if (o) return { status: o.kind === 'perk' ? `Perk offered — ${o.perkName}` : o.kind === 'next_invoice_credit' ? `Credit offered — ${o.percent}% off next invoice` : `Offer sent — ${o.percent}% off`, st: '' };
   if (c.paused) return { status: i.disputed ? 'Disputed — chasing paused' : 'Chasing paused', st: 'paused' };
   if (i.statusNote) return { status: i.statusNote, st: '' };
   if (i.remindersSent === 0) return { status: lateDays(i) > 0 ? 'Not chased yet' : 'Not due', st: '' };
   return { status: `Reminder ${i.remindersSent} sent`, st: '' };
 }
 
-function creditNote(c: DB['credits'][number]) {
-  if (c.status === 'earned') return 'Paid in full on time · applies to their next invoice';
-  if (c.status === 'applied') return `Applied to ${c.appliedToInvoiceId}`;
-  return Date.parse(c.deadline) > Date.now() ? `Earned if paid in full by ${formatDeadline(c.deadline, tz)}` : 'Deadline passed without full payment';
+function creditNote(o: OfferDoc) {
+  if (o.status === 'earned') return 'Paid in full on time · applies to their next invoice';
+  if (o.status === 'fulfilled') return 'Applied to their next invoice';
+  return o.status !== 'expired' && Date.parse(o.deadline) > Date.now() ? `Earned if paid in full by ${formatDeadline(o.deadline, tz)}` : 'Deadline passed without full payment';
 }
 
 // ---------- payroll forecast (same model as the details page chart) ----------
 const PAYROLL_CENTS = 16_000_00, CASH_AT_PAYROLL_CENTS = 12_200_00;
-const collectedCents = () => db.payments.reduce((s, p) => s + p.amountCents, 0);
+const collectedCents = () => db.payments.filter((p) => p.via !== 'seed').reduce((s, p) => s + p.amountCents, 0);
 const payrollDate = () => fmtDay(new Date(Date.now() + 14 * DAY_MS).toISOString());
 const shortfallCents = () => PAYROLL_CENTS - (CASH_AT_PAYROLL_CENTS + collectedCents());
 
 // ---------- the daily briefing: headline + up to 3 next actions, chosen by code ----------
-function previewOffer(inv: StoredInvoice, c: StoredClient): string {
-  if (inv.pendingOffer && Date.parse(inv.pendingOffer.deadline) > Date.now()) return `Reminds them of the ${inv.pendingOffer.percent}% ${inv.pendingOffer.type === 'next_invoice_credit' ? 'next-invoice credit' : 'discount'} already offered.`;
+function previewOffer(inv: InvoiceDoc, c: ClientDoc): string {
+  const live = offerOn(inv);
+  if (live) return `Reminds them of the offer already made: ${offerText(live)}.`;
   if (inv.paidCents > 0) return `${formatMoney(inv.paidCents)} already paid. Friendly reminder for the rest.`;
-  const client = { id: c.id, name: c.name, contactName: c.contactName }, history = { clientId: c.id, source: 'mongo' as const, ...c.history };
-  const ruleInvoice = { ...inv, amountCents: balance(inv) } as any;
-  const o = chooseOffer(client, ruleInvoice, history, db.limits);
+  const client = ruleClient(c), history = agent.historyOf(c.id), ri = ruleInvoice(inv);
+  const o = chooseOffer(client, ri, history, S().limits);
   if (o.type === 'none') return 'Friendly reminder, no discount.';
-  const p = decide({ kind: o.type, percent: o.percent }, { client, invoice: ruleInvoice, history }, db.limits);
+  const p = decide({ kind: o.type, percent: o.percent }, { client, invoice: ri, history }, S().limits);
   if (p.decision !== 'auto') return 'Friendly reminder. An offer would need your approval, so it’s left out.';
-  return o.type === 'next_invoice_credit' ? `Includes ${o.percent}% off their next invoice if they pay in full within ${db.limits.nextInvoiceCredit.payWithinHours} hours.` : `Includes ${o.percent}% off if they pay within ${db.limits.earlyPayDiscount.payWithinHours} hours.`;
+  return o.type === 'next_invoice_credit' ? `Includes ${o.percent}% off their next invoice if they pay in full within ${S().limits.nextInvoiceCredit.payWithinHours} hours.` : `Includes ${o.percent}% off if they pay within ${S().limits.earlyPayDiscount.payWithinHours} hours.`;
 }
 function briefing() {
   const hour = Number(new Date().toLocaleTimeString('en-US', { hour: 'numeric', hour12: false, timeZone: tz }));
@@ -100,7 +113,7 @@ function briefing() {
   }
   const sf = shortfallCents(), open = db.invoices.filter((i) => i.status === 'open');
   return {
-    greeting: `${greeting}, ${db.owner.name}`,
+    greeting: `${greeting}, ${S().owner.name}`,
     headline: sf > 0
       ? { tone: 'warn', text: `You’ll be ${formatMoney(sf)} short for payroll on ${payrollDate()} if late invoices stay unpaid.` }
       : { tone: 'good', text: `Payroll on ${payrollDate()} is covered, with ${formatMoney(-sf)} to spare.` },
@@ -108,15 +121,17 @@ function briefing() {
     actions: actions.slice(0, 3),
   };
 }
+/** Open invoices, plus ones paid in the last 30 days. Older paid invoices are history (see GET /api/clients/:id). */
+const shown = () => db.invoices.filter((i) => i.status === 'open' || (i.status === 'paid' && i.paidOn && Date.now() - Date.parse(i.paidOn) < 30 * DAY_MS)).sort((a, b) => a.id.localeCompare(b.id));
 function overview() {
   const sf = shortfallCents();
   return {
     owed: db.invoices.filter((i) => i.status === 'open').reduce((s, i) => s + balance(i), 0) / 100,
     collected: collectedCents() / 100,
     payroll: { date: payrollDate(), amount: PAYROLL_CENTS / 100, shortfall: sf / 100 },
-    invoices: db.invoices.map((i) => { const c = clientOf(i); return { id: i.id, client: c.name, amount: i.amountCents / 100, balance: balance(i) / 100, days_late: lateDays(i), status: statusOf(i, c).status, chasing_paused: c.paused, disputed: Boolean(i.disputed) }; }),
+    invoices: shown().map((i) => { const c = clientOf(i); return { id: i.id, client: c.name, amount: i.amountCents / 100, balance: balance(i) / 100, days_late: lateDays(i), status: statusOf(i, c).status, chasing_paused: c.paused, disputed: Boolean(i.disputed) }; }),
     approvals: db.approvals.map((a) => ({ id: a.id, client: db.clients.find((x) => x.id === a.clientId)!.name, ask: a.ask, why: a.why })),
-    limits: { next_invoice_credit_percent: db.limits.nextInvoiceCredit.maxPercent, early_pay_discount_percent: db.limits.earlyPayDiscount.maxPercent },
+    limits: { next_invoice_credit_percent: S().limits.nextInvoiceCredit.maxPercent, early_pay_discount_percent: S().limits.earlyPayDiscount.maxPercent },
   };
 }
 const chatDeps = () => ({
@@ -130,14 +145,14 @@ const chatDeps = () => ({
     act({ label: 'Paused', action: paused ? 'Chasing paused' : 'Chasing resumed', client: c.name, reason: 'Asked in chat', dec: 'Asked', feed: `${paused ? 'Paused' : 'Resumed'} chasing for ${c.name}.` });
     commit(); return { toast: `${paused ? 'Paused' : 'Resumed'} chasing for ${c.name}.` };
   },
-  recent: (n: number) => [...db.activity].sort((a, b) => b.at.localeCompare(a.at)).slice(0, n).map((a) => ({ time: stamp(a.at), feed: a.feed })),
-  ownerName: db.owner.name, business: db.owner.business,
+  recent: (n: number) => [...db.audit].sort((a, b) => b.at.localeCompare(a.at)).slice(0, n).map((a) => ({ time: stamp(a.at), feed: a.feed })),
+  ownerName: S().owner.name, business: S().owner.business,
 });
 
 // ---------- the state the UI renders ----------
 function publicState() {
   const m = modes();
-  const lastContact = (cid: string) => { const t = db.threads[cid] ?? []; return t.length ? rel(t[t.length - 1].at) : '—'; };
+  const lastContact = (cid: string) => { const t = thread(cid); return t.length ? rel(t[t.length - 1].at) : '—'; };
   return {
     live: true,
     modes: m,
@@ -145,39 +160,35 @@ function publicState() {
     today: new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric', timeZone: tz }),
     chartStart: now(),
     payrollLabel: fmtDay(new Date(Date.now() + 14 * DAY_MS).toISOString()),
-    collected: db.payments.reduce((s, p) => s + p.amountCents, 0) / 100,
-    limits: db.limits,
-    invoices: db.invoices.map((i) => {
+    collected: collectedCents() / 100,
+    limits: S().limits,
+    invoices: shown().map((i) => {
       const c = clientOf(i);
-      return { client: c.name, clientId: c.id, id: i.id, amount: i.amountCents / 100, balance: balance(i) / 100, due: dueFmt(i.dueDate), days: lateDays(i), risk: c.risk, tip: c.tip, expect: c.expect, payUrl: payLink(i.id), ...statusOf(i, c) };
+      return { client: c.name, clientId: c.id, id: i.id, amount: i.amountCents / 100, balance: balance(i) / 100, due: dueFmt(i.dueDate), days: lateDays(i), risk: cap(agent.assessmentOf(c).risk), tip: c.tip, expect: c.expect, payUrl: payLink(i.id), ...statusOf(i, c) };
     }),
     clients: db.clients.map((c) => ({ id: c.id, name: c.name, contact: c.contactFull, email: c.displayEmail, last: lastContact(c.id), paused: c.paused })),
-    threads: Object.fromEntries(db.clients.map((c) => [c.name, (db.threads[c.id] ?? []).map((t) => ({ k: t.k, w: `${t.k === 'agent' ? 'Agent' : t.who ?? c.contactFull} · ${rel(t.at)}`, t: t.t, q: t.q, t2: t.t2, ok: t.ok }))])),
-    log: [...db.activity].sort((a, b) => b.at.localeCompare(a.at)).slice(0, 60).map((a) => ({ time: stamp(a.at), label: a.label, action: a.action, client: a.client, reason: a.reason, dec: a.dec, feed: a.feed })),
+    threads: Object.fromEntries(db.clients.map((c) => [c.name, thread(c.id).map((t) => ({ k: t.k, w: `${t.k === 'agent' ? 'Agent' : t.who ?? c.contactFull} · ${rel(t.at)}`, t: t.t, q: t.q, t2: t.t2, ok: t.ok }))])),
+    log: [...db.audit].sort((a, b) => b.at.localeCompare(a.at)).slice(0, 60).map((a) => ({ time: stamp(a.at), label: a.label, action: a.action, client: a.client, reason: a.reason, dec: a.dec, feed: a.feed })),
     approvals: db.approvals.map((a) => {
-      const c = db.clients.find((x) => x.id === a.clientId)!, i = db.invoices.find((x) => x.id === a.invoiceId)!;
-      return { id: a.id, client: c.name, ini: initials(c.name), inv: a.invoiceId, amount: balance(i) / 100, ask: a.ask, askBy: `${a.askBy} · ${rel(a.askAt)}`, why: a.why, reply: a.reply,
+      const c = db.clients.find((x) => x.id === a.clientId)!, i = db.invoices.find((x) => x.id === a.invoiceId);
+      return { id: a.id, client: c.name, ini: initials(c.name), inv: a.invoiceId, amount: (i ? balance(i) : 0) / 100, fromCall: Boolean(a.callId), ask: a.ask, askBy: `${a.askBy} · ${rel(a.askAt)}`, why: a.why, reply: a.reply,
         offer: { type: a.offer.type, percent: a.offer.percent, deadline: a.offer.deadline ? formatDeadline(a.offer.deadline, tz) : null, reason: a.offer.reason } };
     }),
-    credits: db.credits.map((c) => ({ client: c.label ?? db.clients.find((x) => x.id === c.clientId)?.name ?? c.clientId, percent: c.percent, src: c.sourceInvoiceId, status: c.status, note: creditNote(c) })),
-    outbox: db.outbox.slice(0, 10),
+    credits: db.offers.filter((o) => o.kind === 'next_invoice_credit' && o.status !== 'proposed').sort((a, b) => b.createdAt.localeCompare(a.createdAt)).map((o) => ({ client: db.clients.find((x) => x.id === o.clientId)?.name ?? o.clientId, percent: o.percent, src: o.invoiceIds[0], status: o.status === 'earned' ? 'earned' : o.status === 'fulfilled' ? 'applied' : 'offered', note: creditNote(o) })),
+    outbox: [...db.outbox].sort((a, b) => b.at.localeCompare(a.at)).slice(0, 10),
   };
 }
 function commit() {
-  save(db);
+  void persist(db);
   const payload = `data: ${JSON.stringify(publicState())}\n\n`;
   for (const res of listeners) res.write(payload);
 }
 
-// ---------- offers ----------
-function recordOffer(inv: StoredInvoice, c: StoredClient, offer: { type: 'next_invoice_credit' | 'early_pay_discount'; percent: number; deadline: string; payNowCents: number | null }) {
-  inv.pendingOffer = { type: offer.type, percent: offer.percent, deadline: offer.deadline, payNowCents: offer.payNowCents ?? inv.amountCents };
-  inv.adjustments = [...(inv.adjustments ?? []), { kind: offer.type, percent: offer.percent, status: 'offered' }];
-  c.history.lastOfferAt = now();
-  if (offer.type === 'next_invoice_credit') {
-    db.credits.unshift(newCredit({ ...offer, reason: '', payNowCents: offer.payNowCents ?? inv.amountCents }, inv as any));
-    c.history.creditsReceived += 1;
-  }
+// ---------- offers made by email ----------
+function recordOffer(inv: InvoiceDoc, c: ClientDoc, offer: { type: 'next_invoice_credit' | 'early_pay_discount'; percent: number; deadline: string; payNowCents: number | null }, source: OfferDoc['source']) {
+  // A credit is earned by paying the invoice in full; a discount by paying the discounted amount.
+  const payCents = offer.type === 'next_invoice_credit' ? inv.amountCents : inv.paidCents + (offer.payNowCents ?? balance(inv));
+  db.offers.push({ id: uid(), clientId: c.id, invoiceIds: [inv.id], kind: offer.type, status: 'approved', percent: offer.percent, payCents, deadline: offer.deadline, createdAt: now(), source });
 }
 
 // ---------- chase: offer → policy → Claude → email ----------
@@ -186,25 +197,24 @@ async function chase(invoiceId: string) {
   if (!inv || inv.status !== 'open') throw new Error('That invoice is already paid.');
   const c = clientOf(inv);
   if (c.paused) throw new Error(`Chasing is paused for ${c.name.replace(/\.$/, '')}. Say “resume ${c.name.split(' ')[0]}” to turn it back on.`);
-  const client = { id: c.id, name: c.name, contactName: c.contactName };
-  const history = { clientId: c.id, source: 'mongo' as const, ...c.history };
-  const ruleInvoice = { ...inv, amountCents: balance(inv) } as any;
+  const client = ruleClient(c), history = agent.historyOf(c.id), ri = ruleInvoice(inv);
 
   let offer: any = null, offerNote = '';
-  const open = inv.pendingOffer && Date.parse(inv.pendingOffer.deadline) > Date.now();
-  if (open) offer = { ...inv.pendingOffer, reason: 'Reminding them of the offer already made.' };
+  const open = offerOn(inv);
+  if (open && open.kind !== 'perk') offer = { type: open.kind, percent: open.percent, deadline: open.deadline, payNowCents: open.payCents - inv.paidCents, reason: 'Reminding them of the offer already made.' };
+  else if (open) offerNote = `The perk offered on a call still stands (${offerText(open)}), so no new offer.`;
   else if (inv.paidCents > 0) offerNote = 'Already partly paid, so no new offer.';
   else {
-    const o = chooseOffer(client, ruleInvoice, history, db.limits);
+    const o = chooseOffer(client, ri, history, S().limits);
     offerNote = o.reason;
     if (o.type !== 'none') {
-      const p = decide({ kind: o.type, percent: o.percent }, { client, invoice: ruleInvoice, history }, db.limits);
+      const p = decide({ kind: o.type, percent: o.percent }, { client, invoice: ri, history }, S().limits);
       if (p.decision === 'auto') offer = o;
       else act({ label: p.decision === 'blocked' ? 'Blocked' : 'Flagged', action: 'Offer left out', client: c.name, reason: p.reasons.join(' '), dec: p.decision === 'blocked' ? 'Blocked' : 'Asked', feed: `Left the ${o.percent}% offer out of the reminder to ${c.name}: ${p.reasons.join(' ')}` });
     }
   }
 
-  const r: ReminderInput = { client, invoice: inv as any, amountDueCents: balance(inv), daysLate: Math.max(0, lateDays(inv)), remindersSent: inv.remindersSent, offer, ownerName: db.owner.name, businessName: db.owner.business };
+  const r: ReminderInput = { client, invoice: inv as any, amountDueCents: balance(inv), daysLate: Math.max(0, lateDays(inv)), remindersSent: inv.remindersSent, offer, ownerName: S().owner.name, businessName: S().owner.business };
   let raw = await writeWithClaude(buildReminderPrompt(r));
   let writtenBy: 'claude' | 'template' = 'claude';
   const problems = raw ? checkReminder(raw, r) : ['Claude not connected'];
@@ -213,8 +223,8 @@ async function chase(invoiceId: string) {
   const sent = await sendEmail(c.email, subject, body);
 
   inv.remindersSent += 1; inv.statusNote = undefined;
-  if (offer && !open) recordOffer(inv, c, offer);
-  db.outbox.unshift({ at: now(), to: c.email || '(no DEMO_CLIENT_EMAIL set)', subject, body, invoiceId: inv.id, delivered: sent.ok ? 'resend' : 'outbox-only', writtenBy, note: [writtenBy === 'template' ? `Safe template used (${problems.join(', ')})` : '', sent.note ?? ''].filter(Boolean).join(' · ') || undefined });
+  if (offer && !open) recordOffer(inv, c, offer, 'email');
+  db.outbox.push({ id: uid(), at: now(), to: c.email || '(no DEMO_CLIENT_EMAIL set)', subject, body, invoiceId: inv.id, delivered: sent.ok ? 'resend' : 'outbox-only', writtenBy, note: [writtenBy === 'template' ? `Safe template used (${problems.join(', ')})` : '', sent.note ?? ''].filter(Boolean).join(' · ') || undefined });
   say(c.id, { k: 'agent', t: body });
   say(c.id, { k: 'sys', ok: sent.ok, t: `${sent.ok ? `Emailed to ${c.email}` : 'Not emailed (no email key): saved to outbox'} · ${writtenBy === 'claude' ? 'written by Claude' : 'safe template'}` });
   const offerTxt = offer ? (offer.type === 'next_invoice_credit' ? `${offer.percent}% next-invoice credit` : `${offer.percent}% early-pay discount`) : '';
@@ -228,8 +238,9 @@ async function chase(invoiceId: string) {
 async function resolveApproval(id: string, action: string, reply: string) {
   const a = db.approvals.find((x) => x.id === id);
   if (!a) throw new Error('That approval was already handled.');
-  const inv = db.invoices.find((i) => i.id === a.invoiceId)!, c = clientOf(inv);
   db.approvals = db.approvals.filter((x) => x !== a);
+  if (a.callId) { const r = agent.resolveCallApproval(a, action === 'approve', String(reply ?? '')); commit(); return r; }
+  const inv = db.invoices.find((i) => i.id === a.invoiceId)!, c = clientOf(inv);
   clearWaiting(c.id);
   if (action !== 'approve') {
     say(c.id, { k: 'sys', t: 'Rejected by Maya · agent is holding' });
@@ -241,9 +252,9 @@ async function resolveApproval(id: string, action: string, reply: string) {
   const sent = await sendEmail(c.email, `Re: ${inv.id}`, text);
   const o = a.offer;
   if ((o.type === 'next_invoice_credit' || o.type === 'early_pay_discount') && o.deadline && inv.status === 'open') {
-    recordOffer(inv, c, { type: o.type, percent: o.percent, deadline: o.deadline, payNowCents: o.payNowCents });
+    recordOffer(inv, c, { type: o.type, percent: o.percent, deadline: o.deadline, payNowCents: o.payNowCents }, 'approval');
   } else inv.statusNote = 'Reply sent — full amount due';
-  db.outbox.unshift({ at: now(), to: c.email || '(no DEMO_CLIENT_EMAIL set)', subject: `Re: ${inv.id}`, body: text, invoiceId: inv.id, delivered: sent.ok ? 'resend' : 'outbox-only', writtenBy: 'maya', note: sent.note });
+  db.outbox.push({ id: uid(), at: now(), to: c.email || '(no DEMO_CLIENT_EMAIL set)', subject: `Re: ${inv.id}`, body: text, invoiceId: inv.id, delivered: sent.ok ? 'resend' : 'outbox-only', writtenBy: 'maya', note: sent.note });
   say(c.id, { k: 'agent', t: text });
   say(c.id, { k: 'sys', ok: true, t: `Approved by Maya · ${sent.ok ? 'emailed' : 'saved to outbox'}` });
   const what = o.type === 'next_invoice_credit' ? `${o.percent}% next-invoice credit offered` : o.type === 'early_pay_discount' ? `${o.percent}% discount offered` : 'Reply sent, no discount';
@@ -257,29 +268,29 @@ const ymd = (d: Date) => d.toLocaleDateString('en-CA', { timeZone: tz }); // YYY
 function applyPayment(p: { invoiceId: string; amountCents: number; via: 'manual' | 'simulated'; receivedOn?: string }) {
   const inv = db.invoices.find((i) => i.id === p.invoiceId);
   if (!inv) return false;
-  const c = clientOf(inv), receivedOn = p.receivedOn ?? ymd(new Date()), how = p.via === 'manual' ? `recorded by ${db.owner.name}` : 'simulated';
-  db.payments.unshift({ invoiceId: p.invoiceId, amountCents: p.amountCents, via: p.via, receivedOn, recordedAt: now() });
-  inv.paidCents += p.amountCents;
-
-  const byDay = (deadline: string) => receivedOn <= ymd(new Date(deadline)); // statements give a day, not an hour
-  const o = inv.pendingOffer, inTime = o && byDay(o.deadline);
-  if (o?.type === 'early_pay_discount' && inTime && inv.paidCents >= o.payNowCents) {
-    inv.paidCents = inv.amountCents;
-    inv.adjustments = (inv.adjustments ?? []).map((a) => a.kind === 'early_pay_discount' ? { ...a, status: 'applied' } : a);
-    act({ label: 'Payment', action: 'Discount applied', client: c.name, reason: `${o.percent}% early-payment discount, paid in time`, dec: 'Auto', feed: `${o.percent}% early-payment discount applied to ${inv.id}.` });
-  }
-  const full = inv.paidCents >= inv.amountCents;
-  if (full) { inv.status = 'paid'; inv.pendingOffer = null; }
+  const c = clientOf(inv), receivedOn = p.receivedOn ?? ymd(new Date()), how = p.via === 'manual' ? `recorded by ${S().owner.name}` : 'simulated';
+  const payment = { id: uid(), invoiceId: inv.id, clientId: c.id, amountCents: p.amountCents, via: p.via, receivedOn, recordedAt: now() };
+  db.payments.push(payment);
+  // One pure function decides what this payment does to the invoice and to every offer riding on it.
+  const r = settlePayment(inv, payment, db.offers.filter((o) => o.clientId === c.id), db.payments.filter((y) => y.via !== 'seed'), tz);
+  inv.paidCents = r.invoice.paidCents; inv.status = r.invoice.status;
+  const full = inv.status === 'paid';
+  if (full) inv.paidOn = receivedOn;
+  if (r.discountApplied) act({ label: 'Payment', action: 'Discount applied', client: c.name, clientId: c.id, reason: `${r.discountApplied}% early-payment discount, paid in time`, dec: 'Auto', feed: `${r.discountApplied}% early-payment discount applied to ${inv.id}.` });
   say(c.id, { k: 'sys', ok: true, t: `Payment of ${formatMoney(p.amountCents)} received (${how})${full ? ' · paid in full' : ` · ${formatMoney(balance(inv))} left`}` });
-  act({ label: 'Payment', action: full ? 'Paid in full' : 'Partial payment', client: c.name, reason: `${inv.id}: ${formatMoney(p.amountCents)} (${how})${full ? '' : `, ${formatMoney(balance(inv))} left`}`, dec: 'Auto',
+  act({ label: 'Payment', action: full ? 'Paid in full' : 'Partial payment', client: c.name, clientId: c.id, reason: `${inv.id}: ${formatMoney(p.amountCents)} (${how})${full ? '' : `, ${formatMoney(balance(inv))} left`}`, dec: 'Auto',
     feed: `${c.name} paid ${formatMoney(p.amountCents)} on ${inv.id}. ${full ? 'Paid in full.' : `${formatMoney(balance(inv))} left.`}` });
-
-  const credit = db.credits.find((x) => x.sourceInvoiceId === inv.id && x.status === 'offered');
-  if (credit) {
-    const r = settleCredit(credit, { amountCents: inv.amountCents, paidTotalCents: inv.paidCents, paidAt: byDay(credit.deadline) ? credit.deadline : now() });
-    if (r.earned) { Object.assign(credit, r.credit); act({ label: 'Payment', action: 'Credit earned', client: c.name, reason: `Paid ${inv.id} in full by the deadline: ${credit.percent}% off their next invoice`, dec: 'Auto', feed: `${c.name} earned ${credit.percent}% off their next invoice.` }); }
+  for (const u of r.offerUpdates) {
+    const o = db.offers.find((x) => x.id === u.id)!;
+    o.status = u.status;
+    if (u.status === 'fulfilled') o.fulfilledAt = now();
+    if (u.status !== 'earned') continue;
+    o.earnedAt = now();
+    if (o.kind === 'perk') act({ label: 'Payment', action: 'Perk earned', client: c.name, clientId: c.id, reason: `${formatMoney(o.payCents)} arrived by the deadline: ${o.perkName}`, dec: 'Auto', feed: `${c.name} earned ${o.perkName}. Deliver it, then mark it fulfilled.` });
+    else act({ label: 'Payment', action: 'Credit earned', client: c.name, clientId: c.id, reason: `Paid ${inv.id} in full by the deadline: ${o.percent}% off their next invoice`, dec: 'Auto', feed: `${c.name} earned ${o.percent}% off their next invoice.` });
   }
-  commit();
+  agent.sweep(); // a payment can keep a promise
+  commit();      // payment, invoice and offers are written in one transaction
   return true;
 }
 
@@ -302,10 +313,10 @@ function recordPayment(invoiceId: string, amount: unknown, receivedOn: unknown) 
 async function simulate(kind: string) {
   const C = (id: string) => db.clients.find((c) => c.id === id)!;
   if (kind === 'never') {
-    const c = C('lumen'), inv = invoiceOf('lumen')!;
+    const c = C('lumen'), inv = db.invoices.find((i) => i.id === 'INV-1043')!;
     say(c.id, { k: 'client', who: c.contactFull, t: 'We never got the invoice.' });
-    const text = `Sorry about that, ${c.contactName}! Here is ${inv.id} for ${formatMoney(balance(inv))} again, with the payment link: ${payLink(inv.id)}`;
-    const sent = await sendEmail(c.email, `${inv.id} from ${db.owner.business} (resent)`, text);
+    const text = `Sorry about that, ${c.contactName}! Here is ${inv.id} for ${formatMoney(balance(inv))} again, here: ${payLink(inv.id)}`;
+    const sent = await sendEmail(c.email, `${inv.id} from ${S().owner.business} (resent)`, text);
     say(c.id, { k: 'agent', t: text });
     inv.statusNote = 'Invoice resent';
     act({ label: 'Reply', action: 'Invoice resent', client: c.name, reason: 'Client said “We never got the invoice”', dec: 'Auto', feed: `Lumen Health said they never got the invoice. ${sent.ok ? 'Emailed' : 'Drafted'} it again with the payment link.` });
@@ -319,19 +330,18 @@ async function simulate(kind: string) {
     commit(); return { toast: 'Agent replied to Harbor Coffee with the contract terms.' };
   }
   if (kind === 'discount') {
-    const c = C('brightside'), inv = invoiceOf('brightside')!;
+    const c = C('brightside'), inv = db.invoices.find((i) => i.id === 'INV-1044')!;
     if (inv.status !== 'open') throw new Error('Brightside has already paid.');
     if (db.approvals.some((a) => a.clientId === c.id)) throw new Error('Brightside’s request is already waiting in Approvals.');
-    const client = { id: c.id, name: c.name, contactName: c.contactName }, history = { clientId: c.id, source: 'mongo' as const, ...c.history };
-    const ruleInvoice = { ...inv, amountCents: balance(inv) } as any;
+    const client = ruleClient(c), history = agent.historyOf(c.id), ri = ruleInvoice(inv);
     const askAt = now(), ask = 'Can we get 20% off? Things have been slow this quarter.';
     say(c.id, { k: 'client', who: c.contactFull, t: ask });
-    const o = chooseOffer(client, ruleInvoice, history, db.limits);
+    const o = chooseOffer(client, ri, history, S().limits);
     let offer: any = { type: 'none', percent: 0, deadline: null, reason: o.reason, payNowCents: null };
     let why = `${c.contactName} asked for 20%, above your limits.`;
     let reply = `Hi ${c.contactName},\n\nThanks for being upfront, and sorry to hear things have been slow. We aren’t able to offer a discount on ${inv.id}, but you can pay whenever you’re ready here: ${payLink(inv.id)}\n\nThanks,\nMaya`;
     if (o.type !== 'none') {
-      const p = decide({ kind: o.type, percent: o.percent, requestedPercent: 20 }, { client, invoice: ruleInvoice, history, timeZone: tz }, db.limits);
+      const p = decide({ kind: o.type, percent: o.percent, requestedPercent: 20 }, { client, invoice: ri, history, timeZone: tz }, S().limits);
       if (p.counteroffer) {
         offer = { ...p.counteroffer, reason: o.reason };
         why = `${p.reasons.join(' ')} The agent suggests your in-limit offer instead.`;
@@ -354,14 +364,16 @@ async function simulate(kind: string) {
 
 // ---------- invoice page (what the client sees; read-only) ----------
 const esc = (s: string) => s.replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]!));
-function invoicePage(inv: StoredInvoice) {
-  const c = clientOf(inv), due = balance(inv), o = inv.pendingOffer, live = o && Date.parse(o.deadline) > Date.now();
-  const offerHtml = !live ? '' : o!.type === 'next_invoice_credit'
+function invoicePage(inv: InvoiceDoc) {
+  const c = clientOf(inv), due = balance(inv), o = offerOn(inv), live = Boolean(o);
+  const offerHtml = !live ? '' : o!.kind === 'perk'
+    ? `<div class="offer">Pay at least <b>${formatMoney(o!.payCents)}</b> by ${esc(fmtDay(o!.deadline))} and get <b>${esc(o!.sayAs ?? o!.perkName ?? 'a perk')}</b>, free.</div>`
+    : o!.kind === 'next_invoice_credit'
     ? `<div class="offer">Pay the full ${formatMoney(due)} by ${esc(formatDeadline(o!.deadline, tz))} and get <b>${o!.percent}% off your next invoice</b>.</div>`
-    : `<div class="offer">Pay <b>${formatMoney(o!.payNowCents - inv.paidCents)}</b> by ${esc(formatDeadline(o!.deadline, tz))} (${o!.percent}% early-payment discount).</div>`;
-  return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${inv.id} · ${esc(db.owner.business)}</title>
+    : `<div class="offer">Pay <b>${formatMoney(o!.payCents - inv.paidCents)}</b> by ${esc(formatDeadline(o!.deadline, tz))} (${o!.percent}% early-payment discount).</div>`;
+  return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${inv.id} · ${esc(S().owner.business)}</title>
 <style>body{margin:0;background:#F6F8FA;font:16px/1.55 -apple-system,Segoe UI,Arial,sans-serif;color:#1A1A1A;display:grid;place-items:center;min-height:100vh;padding:16px;box-sizing:border-box}.c{background:#fff;border:1px solid #E5E7EB;border-radius:14px;padding:28px;max-width:420px;width:100%;box-shadow:0 8px 24px rgba(16,24,40,.08)}h1{color:#1F3A5F;font-size:20px;margin:0 0 4px}.m{color:#6B7280;font-size:14px}.big{font-size:40px;font-weight:700;color:#1F3A5F;margin:16px 0 4px;letter-spacing:-.02em}.offer{background:#E8F7EF;color:#1E7A4A;border-radius:10px;padding:12px 14px;margin:14px 0;font-size:14.5px}.t{font-size:12.5px;color:#6B7280;margin-top:12px;text-align:center}.paid{color:#1E7A4A;font-weight:700;font-size:18px;margin:0 0 12px}</style></head><body><div class="c">
-<h1>${esc(db.owner.business)}</h1><div class="m">${inv.id} · ${esc(c.name)}</div>
+<h1>${esc(S().owner.business)}</h1><div class="m">${inv.id} · ${esc(c.name)}</div>
 ${inv.status === 'paid' ? `<p class="paid" style="margin-top:16px">Paid in full. Thank you!</p>` : `<div class="big">${formatMoney(due)}</div><div class="m">Balance due${inv.paidCents ? ` (${formatMoney(inv.paidCents)} already paid)` : ''}</div>${offerHtml}
 <div class="t">Please pay by bank transfer using the details on your invoice. This page updates once your payment arrives.</div>`}
 </div></body></html>`;
@@ -372,6 +384,26 @@ const readBody = (req: IncomingMessage) => new Promise<Buffer>((ok, bad) => { co
 const readJson = async (req: IncomingMessage) => { try { return JSON.parse((await readBody(req)).toString() || '{}'); } catch { return {}; } };
 const send = (res: ServerResponse, status: number, body: string, type = 'text/html; charset=utf-8') => { res.writeHead(status, { 'content-type': type, 'cache-control': 'no-store' }); res.end(body); };
 const json = (res: ServerResponse, status: number, data: any) => send(res, status, JSON.stringify(data && typeof data.toast === 'string' ? { ...data, toast: tidy(data.toast) } : data && typeof data.error === 'string' ? { ...data, error: tidy(data.error) } : data), 'application/json');
+
+const num = (v: unknown, lo: number, hi: number, d: number) => { const n = Number(v); return v !== undefined && v !== null && v !== '' && Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : d; };
+/** Checks and fills a perk from the catalog form. Money comes in as dollars. */
+function perkFrom(b: any, old?: Perk): Perk {
+  const name = String(b.name ?? old?.name ?? '').trim().slice(0, 80);
+  if (!name) throw new Error('A perk needs a name.');
+  const cost = b.cost !== undefined ? Math.round(Number(b.cost) * 100) : old?.costCents;
+  if (!Number.isFinite(cost) || cost! <= 0) throw new Error('Enter what the perk costs you, above zero.');
+  const tiers = (Array.isArray(b.tiers) ? b.tiers : old?.tiers ?? ['watch']).filter((t: any) => (TIERS as readonly string[]).includes(t));
+  if (!tiers.length) throw new Error(`Tiers must be from: ${TIERS.join(', ')}.`);
+  return {
+    id: old?.id ?? uid(), name, description: String(b.description ?? old?.description ?? '').slice(0, 300),
+    sayAs: String(b.sayAs ?? old?.sayAs ?? `a ${name.toLowerCase()}`).trim().slice(0, 120), costCents: cost!,
+    minPayCents: b.minPay !== undefined ? Math.round(num(b.minPay, 0, 1e9, 0) * 100) : old?.minPayCents ?? 0,
+    minPayPercentOfDebt: num(b.minPayPercentOfDebt, 0, 100, old?.minPayPercentOfDebt ?? 0),
+    tiers, maxPerClient: Math.round(num(b.maxPerClient, 1, 100, old?.maxPerClient ?? 1)), active: b.active !== undefined ? Boolean(b.active) : old?.active ?? true,
+  };
+}
+/** The AI agent and voice services identify themselves with a shared secret, when one is set. */
+const agentOk = (req: IncomingMessage) => !env.agentSecret || req.headers['x-agent-secret'] === env.agentSecret;
 
 createServer(async (req, res) => {
   const url = new URL(req.url ?? '/', env.publicUrl);
@@ -400,10 +432,14 @@ createServer(async (req, res) => {
       commit(); return json(res, 200, { toast: c.paused ? `Chasing paused for ${c.name}.` : `Chasing resumed for ${c.name}.` });
     }
     if (req.method === 'POST' && path === '/api/limits') {
-      const b = await readJson(req), L = db.limits;
-      const num = (v: unknown, lo: number, hi: number, d: number) => { const n = Number(v); return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : d; };
+      const b = await readJson(req), L = S().limits;
       L.nextInvoiceCredit.enabled = b.creditOn !== false; L.nextInvoiceCredit.maxPercent = num(b.creditMax, 0, 5, L.nextInvoiceCredit.maxPercent); L.nextInvoiceCredit.payWithinHours = num(b.creditHours, 1, 336, L.nextInvoiceCredit.payWithinHours);
       L.earlyPayDiscount.enabled = b.discOn !== false; L.earlyPayDiscount.maxPercent = num(b.discMax, 0, 5, L.earlyPayDiscount.maxPercent); L.earlyPayDiscount.payWithinHours = num(b.discHours, 1, 336, L.earlyPayDiscount.payWithinHours);
+      if (b.perksOn !== undefined) L.perks.enabled = Boolean(b.perksOn);
+      L.perks.budgetPercent = num(b.perkBudgetPercent, 0, 20, L.perks.budgetPercent); L.perks.payWithinDays = num(b.perkPayWithinDays, 1, 30, L.perks.payWithinDays);
+      L.maxPromiseDays = num(b.maxPromiseDays, 1, 120, L.maxPromiseDays); L.autoApproveUnderCents = Math.round(num(b.autoApproveUnder, 0, 1e7, L.autoApproveUnderCents / 100) * 100);
+      L.calls.startHour = num(b.callStartHour, 0, 23, L.calls.startHour); L.calls.endHour = num(b.callEndHour, 1, 24, L.calls.endHour);
+      L.calls.maxPerDay = num(b.callsPerDay, 0, 5, L.calls.maxPerDay); L.calls.maxPerWeek = num(b.callsPerWeek, 0, 14, L.calls.maxPerWeek);
       act({ label: 'Reply', action: 'Limits updated', client: '—', reason: `Credit ${L.nextInvoiceCredit.enabled ? `${L.nextInvoiceCredit.maxPercent}% within ${L.nextInvoiceCredit.payWithinHours}h` : 'off'}; discount ${L.earlyPayDiscount.enabled ? `${L.earlyPayDiscount.maxPercent}% within ${L.earlyPayDiscount.payWithinHours}h` : 'off'}`, dec: 'Asked', feed: 'You updated the agent’s limits.' });
       commit(); return json(res, 200, { toast: 'Limits saved. The agent uses them from the next message.' });
     }
@@ -416,7 +452,60 @@ createServer(async (req, res) => {
     }
     m = path.match(/^\/api\/simulate\/(\w+)$/);
     if (req.method === 'POST' && m) return json(res, 200, await simulate(m[1]));
-    if (req.method === 'POST' && path === '/api/reset') { db = seed(env.demoEmail, env.publicUrl); commit(); return json(res, 200, { toast: 'Demo reset.' }); }
+    if (req.method === 'POST' && path === '/api/reset') { Object.assign(db, seed(seedArgs())); agent.sweep(); commit(); return json(res, 200, { toast: 'Demo reset.' }); }
+
+    // ----- JSON API for the web UI (see README → API) -----
+    if (req.method === 'GET' && path === '/api/clients') return json(res, 200, db.clients.map((c) => agent.clientRow(c)));
+    m = path.match(/^\/api\/clients\/([\w-]+)$/);
+    if (req.method === 'GET' && m) return json(res, 200, agent.clientCard(m[1]));
+    m = path.match(/^\/api\/clients\/([\w-]+)\/mandate$/);
+    if (req.method === 'GET' && m) return json(res, 200, agent.mandateOf(agent.client(m[1])));
+    m = path.match(/^\/api\/clients\/([\w-]+)\/news$/);
+    if (req.method === 'POST' && m) { const c = agent.client(m[1]); const signals = await agent.refreshNews(c, new Date(), true); return json(res, 200, { source: modes().news, signals, assessment: agent.assessmentOf(c) }); }
+    m = path.match(/^\/api\/clients\/([\w-]+)\/call$/);
+    if (req.method === 'POST' && m) return json(res, 200, await agent.placeCall(m[1]));
+    if (req.method === 'GET' && path === '/api/perks') return json(res, 200, db.perks);
+    if (req.method === 'POST' && path === '/api/perks') { const perk = perkFrom(await readJson(req)); db.perks.push(perk); commit(); return json(res, 200, { perk, toast: `Added ${perk.name}.` }); }
+    m = path.match(/^\/api\/perks\/([\w-]+)$/);
+    if (m && (req.method === 'PUT' || req.method === 'DELETE')) {
+      const i = db.perks.findIndex((x) => x.id === m![1]); if (i < 0) return json(res, 404, { error: 'No such perk.' });
+      if (req.method === 'DELETE') { const [gone] = db.perks.splice(i, 1); commit(); return json(res, 200, { toast: `Removed ${gone.name}.` }); }
+      db.perks[i] = perkFrom(await readJson(req), db.perks[i]); commit(); return json(res, 200, { perk: db.perks[i], toast: `Saved ${db.perks[i].name}.` });
+    }
+    if (req.method === 'GET' && path === '/api/offers') return json(res, 200, [...db.offers].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).map((o) => ({ ...o, client: db.clients.find((c) => c.id === o.clientId)?.name, label: agent.offerLabel(o) })));
+    m = path.match(/^\/api\/offers\/([\w-]+)\/fulfil$/);
+    if (req.method === 'POST' && m) {
+      const o = db.offers.find((x) => x.id === m![1]); if (!o) return json(res, 404, { error: 'No such offer.' });
+      if (o.status !== 'earned') throw new Error('Only an earned offer can be marked fulfilled.');
+      o.status = 'fulfilled'; o.fulfilledAt = now(); const c = agent.client(o.clientId);
+      act({ label: 'Reply', action: 'Perk delivered', client: c.name, clientId: c.id, reason: agent.offerLabel(o), dec: 'Asked', feed: `You delivered ${o.perkName ?? agent.offerLabel(o)} to ${c.name}.` });
+      commit(); return json(res, 200, { toast: 'Marked as delivered.' });
+    }
+    if (req.method === 'GET' && path === '/api/queue') return json(res, 200, { voice: modes().voice, queue: agent.queueView() });
+    if (req.method === 'GET' && path === '/api/metrics') return json(res, 200, agent.metrics(num(url.searchParams.get('days'), 1, 365, 30)));
+    if (req.method === 'GET' && path === '/api/audit') {
+      const cid = url.searchParams.get('clientId'), call = url.searchParams.get('callId');
+      return json(res, 200, db.audit.filter((a) => (!cid || a.clientId === cid) && (!call || a.callId === call)).sort((a, b) => b.at.localeCompare(a.at)).slice(0, num(url.searchParams.get('limit'), 1, 1000, 200)));
+    }
+
+    // ----- calls: the plug point for the AI agent and the voice layer (see README) -----
+    if (req.method === 'GET' && path === '/api/calls') return json(res, 200, [...db.calls].sort((a, b) => b.startedAt.localeCompare(a.startedAt)).map(agent.publicCall));
+    m = path.match(/^\/api\/calls\/([\w-]+)$/);
+    if (req.method === 'GET' && m) return json(res, 200, agent.publicCall(agent.callDoc(m[1])));
+    if (req.method === 'POST' && path.startsWith('/api/calls')) {
+      if (!agentOk(req)) return json(res, 401, { error: 'Missing or wrong x-agent-secret header.' });
+      const b = await readJson(req);
+      if (path === '/api/calls') return json(res, 200, await agent.startCall(String(b.clientId ?? ''), b.channel === 'voice' ? 'voice' : 'simulator'));
+      m = path.match(/^\/api\/calls\/([\w-]+)\/(actions|heard|say|turn|end)$/);
+      if (m) {
+        const [, id, what] = m;
+        if (what === 'actions') return json(res, 200, agent.action(id, b.tool, b.input));
+        if (what === 'heard') return json(res, 200, agent.heard(id, b.text ?? ''));
+        if (what === 'say') return json(res, 200, agent.speak(id, b.text ?? ''));
+        if (what === 'turn') return json(res, 200, await agent.turn(id, b.text ?? ''));
+        return json(res, 200, await agent.endCall(id, { recordingUrl: b.recordingUrl, answeredBy: b.answeredBy }));
+      }
+    }
 
     m = path.match(/^\/pay\/([\w-]+)$/);
     if (req.method === 'GET' && m) {
@@ -432,5 +521,10 @@ createServer(async (req, res) => {
 }).listen(env.port, () => {
   console.log(`\n  Bottomline is live:  ${env.publicUrl}`);
   console.log(`  Details page:    ${env.publicUrl}/details  (${APP_PAGE})`);
+  console.log(`  Database:        MongoDB “${dbName()}”`);
   console.log(`  Modes:           ${JSON.stringify(modes())}\n`);
 });
+
+// The scheduler: once a minute, expire offers, settle promises, refresh the call queue, and place the next call if a voice service is connected.
+agent.sweep();
+setInterval(() => { agent.tick().catch((e) => console.warn('[scheduler]', (e as Error).message)); }, 60_000).unref();

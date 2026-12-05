@@ -16,4 +16,7 @@ export const DEFAULT_LIMITS: Limits = {
   },
   autoApproveUnderCents: 25_000_00, // $25,000
   offerCooldownDays: 90,
+  perks: { enabled: true, budgetPercent: 3, payWithinDays: 5 },
+  maxPromiseDays: 30,
+  calls: { startHour: 9, endHour: 18, maxPerDay: 1, maxPerWeek: 3, maxUnansweredInRow: 3 },
 };

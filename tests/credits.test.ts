@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { applyCredit, newCredit, settleCredit } from '../lib/agent/credits.ts';
 import { chooseOffer } from '../lib/agent/offers.ts';
-import { loadClientHistory } from '../lib/agent/history.ts';
+import { buildClientHistory } from '../lib/agent/history.ts';
 import { NOW, client, goodRepeat, invoice, limits } from './fixtures.ts';
 
 const offer = chooseOffer(client, invoice(), goodRepeat(), limits(), NOW);
@@ -35,18 +35,20 @@ test('applied to the next invoice, amount computed in code', () => {
   assert.throws(() => applyCredit(earned, invoice({ id: 'X', adjustments: [{ kind: 'early_pay_discount', percent: 2, status: 'offered' }] })), /never combined/);
 });
 
-test('history comes from Cognee when wired in, otherwise MongoDB', async () => {
-  const memory = { getClientHistory: async () => ({ clientId: 'c-oak', pastInvoices: [], creditsReceived: 0, lastOfferAt: null }) };
-  assert.equal((await loadClientHistory({ clientId: 'c-oak', memory })).source, 'cognee');
-
-  const data: Record<string, any[]> = {
-    invoices: [{ id: 'A', clientId: 'c-oak', amountCents: 100, dueDate: '2025-01-01', status: 'paid' }, { id: 'INV-1045', clientId: 'c-oak', amountCents: 4_800_00, dueDate: '2025-11-30', status: 'open' }],
-    payments: [{ clientId: 'c-oak', invoiceId: 'A', amountCents: 100, paidAt: '2025-01-03' }],
-    credits: [], offers: [{ clientId: 'c-oak', createdAt: '2025-06-01' }],
-  };
-  const db = { collection: (n: string) => ({ find: () => ({ toArray: async () => data[n] }) }) };
-  const h = await loadClientHistory({ clientId: 'c-oak', excludeInvoiceId: 'INV-1045', memory: { getClientHistory: async () => null }, db });
+test('history is built from invoices, payments and offers; open invoices under negotiation are left out', () => {
+  const invoices = [
+    { id: 'A', clientId: 'c-oak', amountCents: 100, dueDate: '2025-01-01', status: 'paid' as const },
+    { id: 'INV-1045', clientId: 'c-oak', amountCents: 4_800_00, dueDate: '2025-11-30', status: 'open' as const },
+    { id: 'Z', clientId: 'other', amountCents: 5, dueDate: '2025-01-01', status: 'paid' as const },
+  ];
+  const payments = [{ invoiceId: 'A', receivedOn: '2025-01-03' }];
+  const offers = [
+    { clientId: 'c-oak', kind: 'early_pay_discount', status: 'expired', createdAt: '2025-06-01' },
+    { clientId: 'c-oak', kind: 'perk', status: 'proposed', createdAt: '2025-11-01' }, // never reached the client
+  ];
+  const h = buildClientHistory('c-oak', invoices, payments, offers, ['INV-1045']);
   assert.equal(h.source, 'mongo');
-  assert.deepEqual(h.pastInvoices.map((p) => p.paidDate), ['2025-01-03']);
+  assert.deepEqual(h.pastInvoices.map((x) => [x.invoiceId, x.paidDate]), [['A', '2025-01-03']]);
   assert.equal(h.lastOfferAt, '2025-06-01');
+  assert.equal(h.creditsReceived, 0);
 });
