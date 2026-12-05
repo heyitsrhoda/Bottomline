@@ -80,7 +80,7 @@ export function makeViews(db: Data, core: Core) {
     const timeline = [
       ...(c ? db.messages.filter((x) => x.conversation_id === c.id).map((x) => ({ at: x.sent_at, order: x.sender === 'customer' ? 0 : 2, type: 'message' as const, sender: x.sender, who: x.sender === 'agent' ? 'Bottomline' : x.sender === 'human' ? 'You' : first, body: x.body, time: timeLabel(x.sent_at) })) : []),
       ...log.filter((e) => e.source === 'gate' || e.action === 'record_promise' || e.action === 'escalate' || e.source === 'human').map((e) => ({ at: e.logged_at, order: 1, type: 'gate' as const, verdict: resultLabel(e.result), call: gateCall(e), detail: e.action === 'record_promise' ? '' : dot(e.reason) })),
-    ].sort((x, y) => x.at.slice(0, 16).localeCompare(y.at.slice(0, 16)) || x.order - y.order || x.at.localeCompare(y.at));
+    ].sort((x, y) => x.at.localeCompare(y.at) || x.order - y.order);
     const why = log.map((e, k) => {
       const a2 = e.args as any, perk = perkShort(a2.perk).toLowerCase();
       const title = e.action === 'assess' ? resultLabel(e.result) : e.action === 'set_budget' ? `Budget ${(e.reason ?? '').match(/^\$\d{1,3}(,\d{3})*(\.\d+)?/)?.[0] ?? ''}` : e.action === 'record_promise' ? 'Promise recorded' : e.action === 'escalate' ? 'Handed to a person' : e.source === 'gate' ? `${resultLabel(e.result)} ${a2.perk ? perk : a2.kind ? kindLabel(a2.kind).toLowerCase() : words(e.action).toLowerCase()}` : words(e.action);

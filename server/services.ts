@@ -1,6 +1,5 @@
 // External services. Each one falls back to a safe local mode when its key is missing. MongoDB is the only one required.
 import { Resend } from 'resend';
-import { voiceProvider } from './voice.ts';
 
 export const env = {
   port: Number(process.env.PORT ?? 3000),
@@ -15,6 +14,9 @@ export const env = {
   cogneeUrl: (process.env.COGNEE_API_URL ?? '').replace(/\/$/, ''),
   cogneeKey: process.env.COGNEE_API_KEY ?? '',
   youKey: process.env.YOU_API_KEY ?? '',
+  /** voice-service/ (Plivo + Gemini Live): where it listens, and its bearer token. */
+  voiceUrl: (process.env.VOICE_SERVICE_URL ?? '').replace(/\/$/, ''),
+  voiceToken: process.env.VOICE_SERVICE_TOKEN ?? '',
 };
 
 const resend = process.env.RESEND_API_KEY && env.demoEmail ? new Resend(process.env.RESEND_API_KEY) : null;
@@ -24,7 +26,7 @@ export const modes = () => ({
   email: resend ? 'Resend' : 'stored only',
   memory: env.cogneeUrl ? 'Cognee' : 'MongoDB only',
   news: env.youKey ? 'You.com' : 'off',
-  voice: voiceProvider()?.name ?? 'not connected',
+  voice: env.voiceUrl && env.voiceToken ? 'voice-service' : 'not connected',
 });
 
 /** Sends an agent or human message of an email conversation. Always to DEMO_CLIENT_EMAIL, never to the customer's address. */

@@ -12,7 +12,7 @@ Demo business: Halden Supply Co. All customers and amounts are invented.
 | Screen design | `frontend-design/` | The reference. `public/` is the same seven screens fed with live data |
 | Database schema | `db/schema.sql`, `db/seed.sql` | The reference. MongoDB uses the same collections and field names |
 | AI agent that talks to the customer (the Negotiator) | `server/negotiator.ts`: Claude with five tools that all go through the gate | Done. Needs Claude credentials; without them a small rule-based reference agent answers through the same gate |
-| Voice calls | separate service, plugs into the **conversation API** or `server/voice.ts` | Built by someone else. Nothing here dials a phone |
+| Voice calls | `voice-service/` (Plivo + Gemini Live), called through `server/voice.ts` | Built by another team member. The server sends it one brief per call and records the result (see **Calls**) |
 
 The one rule everything is built around: **the model only talks; plain code decides money.**
 
@@ -67,7 +67,8 @@ MongoDB Atlas works the same way: put its connection string in `MONGODB_URI`. A 
 | `COGNEE_API_URL`, `COGNEE_API_KEY` | Long-term customer memory in Cognee | Memory comes from MongoDB only |
 | `YOU_API_KEY` | Cited news about customers, stored as `news_flags` | No new news flags |
 | `RESEND_API_KEY`, `DEMO_CLIENT_EMAIL` | Agent messages in email conversations are really sent, only to `DEMO_CLIENT_EMAIL` | Messages are stored, not sent |
-| `DEMO_CLIENT_PHONE` | The only number a call may go to | No call conversation can start |
+| `DEMO_CLIENT_PHONE` | The only number a call may go to (it must also be on the voice service's allowlist) | No call can be placed |
+| `VOICE_SERVICE_URL`, `VOICE_SERVICE_TOKEN` | Where `voice-service/` listens, and its bearer token | `POST /api/calls` only works with `dry_run` |
 | `AGENT_API_SECRET` | The conversation API requires the `x-agent-secret` header | The API is open (fine on localhost) |
 | `BUSINESS_NAME` | The name in the sidebar | Halden Supply Co. |
 
@@ -119,21 +120,42 @@ Customers → `customer.html?id=` (total contract value, open AR, overdue, defer
 - **Drafts.** The accounting treatment and journal entries are labelled as drafts for an accountant to review. How a credit is treated depends on the contract.
 - The contract PDF is generated from the order by `server/contract-pdf.ts` (`GET /api/contracts/:id.pdf`).
 
-## Conversation API: the plug point for the AI agent and voice
+## Conversation API: the plug point for the AI agent
 
 JSON over HTTP. If `AGENT_API_SECRET` is set, send it as the `x-agent-secret` header on these `POST`s.
 
 | Request | What it does |
 |---|---|
-| `POST /api/conversations` `{invoice_id, channel?}` | Starts (or resumes) the conversation for an invoice. `channel` is `email`, `sms` or `call`. Returns the brief: `conversation`, `invoice`, `customer`, `mandate` (budget, what is left, and the `body` JSON), allowed `perks`, earlier `offers`, `promises`, `messages`, and `memory` recalled from Cognee |
+| `POST /api/conversations` `{invoice_id, channel?}` | Starts (or resumes) the conversation for an invoice. `channel` is `email`, `sms` or `call`. Returns the brief: `conversation`, `invoice`, `customer`, `account` (see below), `mandate` (budget, what is left, and the `body` JSON), allowed `perks`, earlier `offers`, `promises`, `messages`, and `memory` recalled from Cognee |
 | `GET /api/conversations/:id` | The same brief, fresh |
 | `POST /api/conversations/:id/actions` `{action, args}` | **The gate.** `propose_offer` `{kind, perk_id?, condition_type?, pay_by?, percent?}`, `create_payment_plan` `{installments, last_due_on}`, `record_promise` `{amount_cents, pay_by}`, `escalate` `{offer_id?, ask?}`, `withdraw_offer` `{offer_id}`. A proposal returns `{offer_id, verdict, reason, label, reason_code, remaining_cents, ...}` |
 | `POST /api/conversations/:id/messages` `{sender, body}` | Stores a message; `sender` is `agent`, `customer` or `human`. An agent message goes through the speech guard: the response's `message.body` is what was actually stored and sent |
-| `POST /api/calls` `{invoice_id}` | Starts a call conversation through the registered voice provider |
+| `POST /api/calls` `{invoice_id, perk_id?, condition_type?, pay_by?, max_minutes?, dry_run?}` | Hands the invoice to the voice service for one phone call (see **Calls**) |
 
 **For the AI agent.** Start a conversation, read the brief, and talk. To offer anything, call `propose_offer` first and only say it if the verdict is `approved`. Pass every message you want to send through `/messages` and use the body that comes back. Report what the customer said with `sender: "customer"`. When the gate says no to something the customer insists on, call `escalate`. Your model, prompts and framework are yours; the rules hold because they are on this side of the API.
 
-**For voice.** Use the same API with `channel: "call"`. The pipeline must be speech → text → agent → text → speech, so that the text passes through `/messages` before it is spoken; a speech-to-speech model would skip the guard. Either drive the call yourself, or implement `VoiceProvider` from `server/voice.ts` and call `registerVoiceProvider(...)` at startup so the server can place calls with `POST /api/calls`.
+The `account` block is what is known about the customer beyond this one invoice, for choosing which perk to offer: `registered_at`, `first_invoice_on` and `customer_since` (the earlier of the two), `open_total_cents`, `overdue_total_cents`, `open_invoices`, `payment_history` (paid invoices with `paid_on` and `days_late`, and how many were on time), `promises` (kept, broken, open), the latest `assessment` (value, risk, tier), `news`, and `earlier_conversations` on the customer's other invoices.
+
+## Calls: one brief, then the voice service talks
+
+`voice-service/` runs the call on its own: it gets everything once, before dialling, and cannot ask the gate anything during the call. So the decision is made first, and the brief only repeats it.
+
+1. The agent that picks the perk reads the brief (`POST /api/conversations`) and calls `POST /api/calls` with the `perk_id` it chose and the condition (`pay_by`, default 7 days from today, or `condition_type: "autopay"`).
+2. The gate rules on that perk. If it says no, the answer is `409` with the gate's reason and no call is placed. Perks already approved in this conversation are included without naming them again.
+3. The server builds the call brief (`buildCallBrief()` in `lib/callbrief.ts`) and sends it to the voice service's `POST /calls`, always to `DEMO_CLIENT_PHONE`:
+   - `facts`: today's date, the invoice (number, amount, due date, days overdue), and an open promise if there is one.
+   - `allowed`: only the perks the gate approved, each with what it is worth to the customer and its condition; and accepting a promise to pay in full on a date.
+   - `forbidden`: reducing or cancelling any of the amount, payment plans or new due dates, any perk not listed, and threats (fees, collections, legal action).
+   - `objective`: get a date for full payment, and report it as "will pay $X by YYYY-MM-DD".
+
+   The call brief carries only what the call needs. The customer's history, scores and total debt (the `account` block) are for choosing the perk, and stay with the agent that chooses it.
+4. When the call ends the server reads the result and writes it down (`recordCall()` in `server/core.ts`): the transcript becomes messages; a commitment with a clear date becomes a promise (and the perk on the table becomes committed); a commitment without a date, a refusal, a follow-up question or a "do not call" goes to a person on the Approvals screen; nobody reached means try again tomorrow.
+
+`dry_run: true` returns the brief without dialling (a `perk_id` sent with it is still ruled on by the gate and stays on the table). A paused conversation, or one a person has taken over, is not called.
+
+What cannot be checked during a call is checked after it: every line the voice agent said goes through the speech guard, and if it quoted an amount, a date or a percentage that was not in its brief, or made a threat, the call is logged as `review_call: rejected` and handed to a person. The limits during the call itself are the brief's text, nothing stronger.
+
+To connect: start `voice-service/` (its settings are in `voice-service/config.py`), put its address in `VOICE_SERVICE_URL` and its bearer token (`VOICE_SERVICE_TOKEN` there, or `~/.voice-service-token`) in this app's `VOICE_SERVICE_TOKEN`. The two services both read `PORT` and `PUBLIC_URL`, so give each its own environment.
 
 The reference agent (`referenceReply()` in `server/core.ts`) is a few rules, not a model. It exists so that "Play the customer" works before the real agent is connected, and it has no rights the real agent will not have.
 
@@ -182,7 +204,8 @@ The server loads the collections at start, works on that copy, and writes every 
 | `server/views.ts` | The JSON behind each screen |
 | `server/index.ts` | HTTP server |
 | `server/db.ts`, `server/seed.ts` | MongoDB layer and the seed loader |
-| `server/services.ts`, `server/voice.ts` | Cognee, You.com, Resend; the voice provider interface |
+| `server/services.ts` | Cognee, You.com, Resend |
+| `lib/callbrief.ts`, `server/voice.ts` | The brief a phone call is given, and the client for `voice-service/` |
 
 ## Still to decide
 

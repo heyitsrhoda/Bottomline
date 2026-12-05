@@ -79,6 +79,13 @@ async function briefText(core: Core, conversationId: string): Promise<string> {
     perks: b.perks.map((p) => ({ perk_id: p.id, name: p.name, worth_to_customer_cents: p.worth_cents })),
     offers_so_far: b.offers.map((o) => ({ offer_id: o.id, kind: o.kind, perk_id: o.perk_id, status: o.status, pay_by: o.pay_by, gate_reason: o.reason })),
     promises: b.promises.map((p) => ({ amount_cents: p.amount_cents, pay_by: p.pay_by, status: p.status })),
+    // What is known about the customer beyond this invoice: for choosing which perk to offer, not for quoting.
+    account: {
+      customer_since: b.account.customer_since, open_total_cents: b.account.open_total_cents, overdue_total_cents: b.account.overdue_total_cents, overdue_count: b.account.overdue_count,
+      payment_history: { paid_count: b.account.payment_history.paid_count, on_time_count: b.account.payment_history.on_time_count, recent: b.account.payment_history.invoices.slice(0, 6) },
+      promises: b.account.promises, scores: b.account.assessment ? { value: b.account.assessment.value_score, risk: b.account.assessment.risk_score } : null,
+      news: b.account.news.map((n) => ({ flag: n.flag, headline: n.headline })),
+    },
     memory: b.memory,
   }, null, 1);
 }

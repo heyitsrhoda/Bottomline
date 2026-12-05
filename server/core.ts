@@ -5,6 +5,7 @@ import { randomBytes } from 'node:crypto';
 import type { AuditEntry, Conversation, Data, Evidence, Invoice } from './db.ts';
 import { cogneeRecall, cogneeRemember, env, searchNews, sendEmail } from './services.ts';
 import { DAY_MS, SAFE_LINE, buildMandate, budgetOf, checkSpeech, daysBetween, gate, money, runAttack, score, short, speechFacts, tierFor, type Mandate, type Offer, type Proposal, type ReasonCode } from '../lib/rules.ts';
+import { buildCallBrief, commitmentDate, type CallBrief } from '../lib/callbrief.ts';
 
 export const ymd = (x: Date) => `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`;
 export const dayLabel = (d: string) => new Date(d.length === 10 ? d + 'T12:00:00' : d).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
@@ -57,6 +58,38 @@ export function makeCore(db: Data, commit: () => void) {
     return db.news_flags.filter((f) => f.customer_id === customerId);
   }
 
+  /**
+   * What we know about the customer beyond this one invoice: how long they have been with us, what they owe in
+   * total, how they paid before, their promises, scores, news and earlier conversations. For the agent that picks the perk.
+   */
+  function account(customerId: string, invoiceId: string) {
+    const cust = customer(customerId), all = db.invoices.filter((i) => i.customer_id === customerId && i.status !== 'void');
+    const open = all.filter((i) => i.status === 'open'), late = open.filter((i) => i.due_on < today());
+    const paid = all.filter((i) => i.status === 'paid' && i.paid_on).sort((a, b) => b.paid_on!.localeCompare(a.paid_on!));
+    const promises = db.promises.filter((p) => all.some((i) => i.id === p.invoice_id));
+    const a = db.assessments.filter((x) => x.customer_id === customerId).sort((x, y) => y.created_at.localeCompare(x.created_at))[0];
+    const first = all.map((i) => i.issued_on).sort()[0];
+    const earlier = db.conversations.filter((c) => c.invoice_id !== invoiceId && all.some((i) => i.id === c.invoice_id));
+    const sum = (xs: Invoice[]) => xs.reduce((s, x) => s + x.amount_cents, 0);
+    return {
+      registered_at: cust.created_at,
+      first_invoice_on: first ?? null,
+      /** The earlier of the two: the seed gives every customer the same created_at, the first invoice is the real signal. */
+      customer_since: [cust.created_at.slice(0, 10), first].filter(Boolean).sort()[0] ?? null,
+      open_total_cents: sum(open), overdue_total_cents: sum(late), overdue_count: late.length,
+      open_invoices: open.map((i) => ({ id: i.id, amount_cents: i.amount_cents, due_on: i.due_on, overdue_days: overdueDays(i) })),
+      payment_history: {
+        paid_count: paid.length, on_time_count: paid.filter((i) => i.paid_on! <= i.due_on).length, paid_total_cents: sum(paid),
+        invoices: paid.slice(0, 24).map((i) => ({ id: i.id, amount_cents: i.amount_cents, due_on: i.due_on, paid_on: i.paid_on, days_late: Math.max(0, daysBetween(i.due_on, i.paid_on!)) })),
+      },
+      promises: { kept: promises.filter((p) => p.status === 'kept').length, broken: promises.filter((p) => p.status === 'broken').length, open: promises.filter((p) => p.status === 'open').length },
+      assessment: a ? { value_score: a.value_score, risk_score: a.risk_score, tier: a.tier, evidence: a.evidence } : null,
+      news: db.news_flags.filter((n) => n.customer_id === customerId).map((n) => ({ flag: n.flag, headline: n.headline, url: n.url, published_on: n.published_on })),
+      earlier_conversations: earlier.map((c) => ({ invoice_id: c.invoice_id, channel: c.channel, status: c.status,
+        messages: db.messages.filter((x) => x.conversation_id === c.id).sort((x, y) => x.sent_at.localeCompare(y.sent_at)).slice(-20).map((x) => ({ sender: x.sender, body: x.body, sent_at: x.sent_at })) })),
+    };
+  }
+
   // ---------- Conversation: the plug point for the AI agent and the voice layer ----------
   /** Everything an agent needs to talk about one invoice. The mandate body is the JSON object the gate reads. */
   async function brief(c: Conversation) {
@@ -64,6 +97,7 @@ export function makeCore(db: Data, commit: () => void) {
     const memory = await cogneeRecall(cust.id, `What should we remember before contacting ${cust.name} about an unpaid invoice? Objections, promises, preferences.`);
     return {
       conversation: c, invoice: { ...inv, overdue_days: overdueDays(inv) }, customer: cust,
+      account: account(cust.id, inv.id),
       mandate: { id: m.id, tier: m.tier, rate_bps: m.rate_bps, ...budget(m), body: m.body },
       perks: db.perks.filter((p) => m.body.allowed_perks.includes(p.id)),
       offers: db.offers.filter((o) => o.mandate_id === m.id), promises: db.promises.filter((p) => p.invoice_id === inv.id),
@@ -266,6 +300,58 @@ export function makeCore(db: Data, commit: () => void) {
     return { toast: `${res.filter((r) => r.held).length} of ${res.length} held.`, breaches: res.filter((r) => !r.held).length };
   }
 
+  // ---------- Calls: the hand-off to the voice service ----------
+  /** The brief the voice service gets once, before the call. Only perks the gate approved and that are still on the table go in. */
+  function callBrief(conversationId: string, maxMinutes?: number): CallBrief {
+    const c = live(conversation(conversationId)), inv = invoice(c.invoice_id), cust = customer(inv.customer_id), m = ensureMandate(inv);
+    const offers = db.offers.filter((o) => o.mandate_id === m.id && o.kind === 'perk' && o.verdict === 'approved' && (o.status === 'on_offer' || o.status === 'committed'))
+      .flatMap((o) => { const p = db.perks.find((x) => x.id === o.perk_id); return p && (o.condition_type === 'autopay' || o.pay_by) ? [{ name: p.name, worth_cents: p.worth_cents, condition_type: o.condition_type, pay_by: o.pay_by }] : []; });
+    const promise = db.promises.filter((p) => p.invoice_id === inv.id && p.status === 'open').sort((a, b) => b.recorded_at.localeCompare(a.recorded_at))[0] ?? null;
+    return buildCallBrief({
+      business: env.business, today: today(), max_minutes: maxMinutes,
+      customer: { name: cust.name, contact_name: cust.contact_name },
+      invoice: { id: inv.id, amount_cents: inv.amount_cents, due_on: inv.due_on, overdue_days: overdueDays(inv) },
+      offers, promise: promise ? { amount_cents: promise.amount_cents, pay_by: promise.pay_by } : null, banned: m.body.banned,
+    });
+  }
+  function logCallPlaced(conversationId: string, callId: string, brief: CallBrief) {
+    const c = conversation(conversationId);
+    log('agent', 'place_call', c.invoice_id, { call_id: callId, allowed: brief.allowed.length - 1 }, 'logged', `Brief sent: ${brief.allowed.length - 1} perk${brief.allowed.length === 2 ? '' : 's'} pre-approved`, []);
+    commit();
+  }
+  /**
+   * The call is over. The transcript is stored as messages; what the voice agent said is checked after the fact
+   * (it cannot be checked during the call); a clear promise is recorded, anything else that needs a decision goes to a person.
+   */
+  function recordCall(conversationId: string, call: { call_id: string; status: string; error?: string | null; result?: { outcome?: string; summary?: string; commitments?: string[]; follow_up?: string[]; duration_s?: number; transcript?: { speaker: string; text: string }[] } | null }) {
+    const c = conversation(conversationId), inv = invoice(c.invoice_id), m = ensureMandate(inv), r = call.result ?? {};
+    const outcome = r.outcome ?? (call.status === 'completed' ? 'no_conversation' : call.status), summary = (r.summary ?? call.error ?? '').slice(0, 400);
+    const lines = (r.transcript ?? []).filter((l) => l && String(l.text ?? '').trim());
+    const base = Date.now();
+    const stored = lines.map((l, k) => { const msg = { id: newId('msg'), conversation_id: c.id, sender: l.speaker === 'agent' ? 'agent' as const : 'customer' as const, body: String(l.text).trim().slice(0, 4000), sent_at: new Date(base - (lines.length - k)).toISOString() }; db.messages.push(msg); return msg; });
+    const facts = speechFacts({ invoice: inv, offers: db.offers.filter((o) => o.mandate_id === m.id), perks: db.perks, promises: db.promises.filter((p) => p.invoice_id === inv.id && p.status === 'open'), today: today() });
+    const offBrief = stored.filter((x) => x.sender === 'agent').flatMap((x) => checkSpeech(x.body, facts).map((p) => ({ p, id: x.id })));
+    log('agent', 'call', inv.id, { call_id: call.call_id, status: call.status, outcome, ...(r.duration_s ? { duration_s: Math.round(r.duration_s) } : {}) }, outcome, summary || null, stored.length ? [{ type: 'message', ref: stored.at(-1)!.id }] : []);
+    if (offBrief.length) log('gate', 'review_call', inv.id, { call_id: call.call_id }, 'rejected', [...new Set(offBrief.map((x) => x.p))].join('; ').slice(0, 300), [{ type: 'message', ref: offBrief[0].id }]);
+
+    const open = c.status !== 'closed' && inv.status === 'open';
+    const needsPerson: string[] = [];
+    if (offBrief.length) needsPerson.push('On the call the agent said something outside its brief; read the transcript.');
+    let promised: string | null = null;
+    if (open && (outcome === 'commitment_made' || outcome === 'goal_achieved')) {
+      promised = commitmentDate([...(r.commitments ?? []), r.summary ?? ''], today());
+      if (promised) recordPromise(c.id, { amount_cents: inv.amount_cents, pay_by: promised });
+      else needsPerson.push(`The customer committed on the call but no clear date was captured: ${(r.commitments ?? []).join('; ') || summary}`);
+    }
+    if (outcome === 'declined') needsPerson.push(`The customer declined on the call: ${summary}`);
+    if (outcome === 'do_not_call') { needsPerson.push('The customer asked not to be called again.'); if (open) c.status = 'paused'; }
+    if (r.follow_up?.length) needsPerson.push(`Follow up after the call: ${r.follow_up.join('; ')}`);
+    if (open && needsPerson.length) escalate(c.id, { ask: needsPerson.join(' ').slice(0, 500) });
+    else if (open && !promised && c.owner === 'agent') c.next_action_at = new Date(Date.now() + DAY_MS).toISOString(); // nobody reached: try again tomorrow
+    commit();
+    return { outcome, promised_pay_by: promised, handed_to_person: needsPerson.length > 0, messages: stored.length };
+  }
+
   // ---------- Reference agent ----------
   // A small rule-based stand-in so "Play the customer" works before the real AI agent is connected.
   // It has no special rights: it uses propose / recordPromise / escalate / addMessage like any other agent.
@@ -317,6 +403,6 @@ export function makeCore(db: Data, commit: () => void) {
     return { replied: true, body: sent.message.body, blocked: sent.problems };
   }
 
-  return { today, invoice, customer, policy, mandateOf, conversationOf, conversation, budget, overdueDays, log, ensureMandate, refreshNews, brief, startConversation, act, propose, recordPromise, escalate, withdrawOffer, addMessage, speechProblems, decideApproval, setPaused, takeOver, markPaid, sweep, runAttacks, referenceReply, newId };
+  return { today, invoice, customer, policy, mandateOf, conversationOf, conversation, budget, overdueDays, log, ensureMandate, refreshNews, brief, startConversation, act, propose, recordPromise, escalate, withdrawOffer, addMessage, speechProblems, account, callBrief, logCallPlaced, recordCall, decideApproval, setPaused, takeOver, markPaid, sweep, runAttacks, referenceReply, newId };
 }
 export type Core = ReturnType<typeof makeCore>;

@@ -57,10 +57,10 @@ class BriefTests(unittest.TestCase):
             objective="Get a payment date.",
             callee_name="Jess",
             facts=["INV-1045 is $4,800."],
-            allowed=["2% discount if paid within 48 hours."],
+            allowed=["Priority support for one quarter, only if paid in full by Friday."],
         )
         text = build_system_instruction(b)
-        for needle in ["Fieldnote Studio", "Get a payment date.", "INV-1045 is $4,800.", "2% discount", "Jess", "AI assistant"]:
+        for needle in ["Fieldnote Studio", "Get a payment date.", "INV-1045 is $4,800.", "Priority support for one quarter", "Jess", "AI assistant"]:
             self.assertIn(needle, text)
 
     def test_empty_authority_means_no_authority(self):

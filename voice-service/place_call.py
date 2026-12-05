@@ -32,7 +32,7 @@ def request(method: str, url: str, token: str, body: dict | None = None) -> tupl
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--name", default="Jess", help="name the agent uses for the person it expects to reach")
+    ap.add_argument("--name", default="Priya", help="name the agent uses for the person it expects to reach")
     ap.add_argument("--minutes", type=float, default=3)
     args = ap.parse_args()
     s = load_settings()
