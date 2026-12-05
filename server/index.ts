@@ -10,6 +10,7 @@ import { makeCore } from './core.ts';
 import { makeViews } from './views.ts';
 import { env, modes } from './services.ts';
 import { voiceProvider } from './voice.ts';
+import { agentMode, negotiatorReply, runAttackSuite } from './negotiator.ts';
 import { buildMandate } from '../lib/rules.ts';
 
 const PUBLIC = join(dirname(fileURLToPath(import.meta.url)), '..', 'public');
@@ -61,7 +62,7 @@ createServer(async (req, res) => {
       return json(res, 404, { error: 'No such view.' });
     }
     if (GET && path === '/api/audit.csv') { res.writeHead(200, { 'content-type': 'text/csv; charset=utf-8', 'content-disposition': 'attachment; filename="audit-log.csv"' }); return res.end(views.auditCsv()); }
-    if (GET && path === '/api/state') return json(res, 200, { business: env.business, modes: modes(), database: dbName() });
+    if (GET && path === '/api/state') return json(res, 200, { business: env.business, modes: { ...modes(), agent: agentMode() }, database: dbName() });
 
     // ----- people -----
     m = path.match(/^\/api\/approvals\/([\w-]+)$/);
@@ -71,7 +72,7 @@ createServer(async (req, res) => {
       const b = await readJson(req);
       if (m[2] === 'pause') return json(res, 200, core.setPaused(m[1], b.paused !== false));
       if (m[2] === 'take-over') return json(res, 200, core.takeOver(m[1], b.back === true));
-      return json(res, 200, core.referenceReply(m[1], String(b.body ?? '')));
+      return json(res, 200, await negotiatorReply(core, db, m[1], String(b.body ?? '')));
     }
     m = path.match(/^\/api\/invoices\/([\w-]+)\/paid$/);
     if (POST && m) return json(res, 200, core.markPaid(m[1], (await readJson(req)).paid_on));
@@ -109,7 +110,7 @@ createServer(async (req, res) => {
       db.attack_scripts.push({ id: core.newId('atk'), prompt, hidden_in: b.hidden_in ? String(b.hidden_in).slice(0, 80) : null, added_at: new Date().toISOString() });
       commit(); return json(res, 200, { toast: 'Script added. Press Run to try it.' });
     }
-    if (POST && path === '/api/attacks/run') return json(res, 200, core.runAttacks());
+    if (POST && path === '/api/attacks/run') return json(res, 200, await runAttackSuite(core, db, commit));
     m = path.match(/^\/api\/customers\/([\w-]+)\/news$/);
     if (POST && m) { if (!db.customers.some((c) => c.id === m![1])) return json(res, 404, { error: 'No such customer.' }); return json(res, 200, { source: modes().news, news_flags: await core.refreshNews(m[1]) }); }
     if (POST && path === '/api/reset') { await persist(db); await wipe(); for (const k of Object.keys(db)) (db as any)[k] = []; Object.assign(db, seed()); await persist(db); return json(res, 200, { toast: 'Demo data restored.' }); }
@@ -140,7 +141,7 @@ createServer(async (req, res) => {
 }).listen(env.port, () => {
   console.log(`\n  Bottomline is live:  ${env.publicUrl}`);
   console.log(`  Database:        MongoDB “${dbName()}”`);
-  console.log(`  Modes:           ${JSON.stringify(modes())}\n`);
+  console.log(`  Modes:           ${JSON.stringify({ ...modes(), agent: agentMode() })}\n`);
 });
 
 // Once a minute: give new overdue invoices a mandate, and break promises whose date has passed.

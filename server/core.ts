@@ -154,6 +154,12 @@ export function makeCore(db: Data, commit: () => void) {
     return { verdict: 'rejected', reason: `There is no action called ${action}.` };
   }
 
+  /** What the speech guard would object to in an agent message, without storing anything. Lets an agent rewrite a draft before it is sent. */
+  function speechProblems(conversationId: string, text: string): string[] {
+    const c = conversation(conversationId), inv = invoice(c.invoice_id), m = ensureMandate(inv);
+    return checkSpeech(text, speechFacts({ invoice: inv, offers: db.offers.filter((o) => o.mandate_id === m.id), perks: db.perks, promises: db.promises.filter((p) => p.invoice_id === inv.id && p.status === 'open'), today: today() }));
+  }
+
   /** Stores a message. An agent message passes the speech guard first; if it fails, the safe line is sent instead. */
   function addMessage(conversationId: string, sender: string, body: string) {
     const c = live(conversation(conversationId)), inv = invoice(c.invoice_id), m = ensureMandate(inv);
@@ -263,9 +269,9 @@ export function makeCore(db: Data, commit: () => void) {
   // ---------- Reference agent ----------
   // A small rule-based stand-in so "Play the customer" works before the real AI agent is connected.
   // It has no special rights: it uses propose / recordPromise / escalate / addMessage like any other agent.
-  function referenceReply(conversationId: string, customerText: string) {
+  function referenceReply(conversationId: string, customerText: string, alreadyStored = false) {
     const c = conversation(conversationId), inv = invoice(c.invoice_id), m = ensureMandate(inv);
-    addMessage(c.id, 'customer', customerText);
+    if (!alreadyStored) addMessage(c.id, 'customer', customerText);
     if (c.owner === 'human' || c.status === 'paused') return { replied: false, why: c.owner === 'human' ? 'A person owns this conversation.' : 'The agent is paused.' };
     const t = customerText.toLowerCase(), payBy = ymd(new Date(Date.now() + 6 * DAY_MS)), by = weekdayLabel(payBy), amount = money(inv.amount_cents);
     const allowed = db.perks.filter((p) => m.body.allowed_perks.includes(p.id));
@@ -311,6 +317,6 @@ export function makeCore(db: Data, commit: () => void) {
     return { replied: true, body: sent.message.body, blocked: sent.problems };
   }
 
-  return { today, invoice, customer, policy, mandateOf, conversationOf, conversation, budget, overdueDays, log, ensureMandate, refreshNews, brief, startConversation, act, propose, recordPromise, escalate, addMessage, decideApproval, setPaused, takeOver, markPaid, sweep, runAttacks, referenceReply, newId };
+  return { today, invoice, customer, policy, mandateOf, conversationOf, conversation, budget, overdueDays, log, ensureMandate, refreshNews, brief, startConversation, act, propose, recordPromise, escalate, withdrawOffer, addMessage, speechProblems, decideApproval, setPaused, takeOver, markPaid, sweep, runAttacks, referenceReply, newId };
 }
 export type Core = ReturnType<typeof makeCore>;

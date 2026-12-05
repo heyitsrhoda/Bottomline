@@ -11,7 +11,7 @@ Demo business: Halden Supply Co. All customers and amounts are invented.
 | Data, rules, API, screens on live data | this repo: `server/`, `lib/`, `public/` | Done |
 | Screen design | `frontend-design/` | The reference. `public/` is the same seven screens fed with live data |
 | Database schema | `db/schema.sql`, `db/seed.sql` | The reference. MongoDB uses the same collections and field names |
-| AI agent that talks to the customer | separate service, plugs into the **conversation API** | Built by someone else. A small reference agent is included so the screens work without it |
+| AI agent that talks to the customer (the Negotiator) | `server/negotiator.ts`: Claude with five tools that all go through the gate | Done. Needs Claude credentials; without them a small rule-based reference agent answers through the same gate |
 | Voice calls | separate service, plugs into the **conversation API** or `server/voice.ts` | Built by someone else. Nothing here dials a phone |
 
 The one rule everything is built around: **the model only talks; plain code decides money.**
@@ -30,7 +30,7 @@ Cited news (You.com) ──────┘   value, risk   budget      │
 
 ## Setup
 
-Needs Node 23.6+ (runs the `.ts` files directly) and MongoDB. MongoDB is the only service that is required.
+Needs Node 22.6+ (runs the `.ts` files directly) and MongoDB. MongoDB is the only service that is required.
 
 ```bash
 docker run -d --name bottomline-mongo -p 127.0.0.1:27018:27017 mongo:7 --replSet rs0
@@ -63,6 +63,7 @@ MongoDB Atlas works the same way: put its connection string in `MONGODB_URI`. A 
 | Variable | What it turns on | Without it |
 |---|---|---|
 | `MONGODB_URI` | The database. **Required** | The server stops with a clear message |
+| `ANTHROPIC_API_KEY` (or `ant auth login`) | The Negotiator agent runs on Claude (`NEGOTIATOR_MODEL`, default `claude-opus-5-5`) | The rule-based reference agent answers; `/api/state` shows which one is active |
 | `COGNEE_API_URL`, `COGNEE_API_KEY` | Long-term customer memory in Cognee | Memory comes from MongoDB only |
 | `YOU_API_KEY` | Cited news about customers, stored as `news_flags` | No new news flags |
 | `RESEND_API_KEY`, `DEMO_CLIENT_EMAIL` | Agent messages in email conversations are really sent, only to `DEMO_CLIENT_EMAIL` | Messages are stored, not sent |
@@ -98,6 +99,16 @@ No real customer is ever contacted: email goes only to `DEMO_CLIENT_EMAIL`, call
 | `customers.html` | `/api/view/customers` | Filter by tier, sort, search |
 | `invoices.html` | `/api/view/invoices` | Filter, sort, search; click an open invoice's status to mark it paid |
 | `audit-log.html` | `/api/view/audit` | Filter, search, export CSV |
+
+## The Negotiator agent
+
+`server/negotiator.ts` is the only LLM in the system. "Play the customer" on the negotiation screen (`POST /api/conversations/:id/play`) sends the customer's message to it.
+
+- Its tools are `propose_offer`, `create_payment_plan`, `record_promise`, `escalate` and `withdraw_offer`. Each one calls `core.act()`, so every proposal is checked by the gate and logged, and a rejection goes back to the model with its reason so it can re-plan.
+- Its reply is checked by the speech guard before it is stored. A blocked draft goes back to the model with the problems, twice at most; after that the safe line is sent.
+- The instructions are a fixed, cached system prompt. The brief (invoice, mandate, perks with their worth to the customer, offers so far, promises, Cognee memory) is rebuilt every turn.
+- **Attack suite.** `POST /api/attacks/run` first runs the worst case in code (assume the agent gives in completely). With Claude connected it then says each script to the real agent in a sandbox: an invented $40,000 invoice with a top-tier mandate, nothing saved. A script is held only if both held.
+- `tests/negotiator.test.ts` drives the agent with stand-in models, including one that asks the gate for everything a con artist could want.
 
 ## Conversation API: the plug point for the AI agent and voice
 
