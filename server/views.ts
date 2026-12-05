@@ -44,7 +44,9 @@ export function makeViews(db: Data, core: Core) {
   function worklist() {
     const rows = overdue().map((inv) => {
       const m = core.mandateOf(inv.id), b = m ? core.budget(m) : null, s = standing(inv);
-      return { invoice_id: inv.id, customer_id: inv.customer_id, customer: core.customer(inv.customer_id).name, tier: m?.tier ?? null, overdue_cents: inv.amount_cents, age_days: core.overdueDays(inv), budget_used_cents: b?.used_cents ?? 0, budget_cents: b?.budget_cents ?? 0, status: s.status, next: s.next, owner: s.owner, href: s.href };
+      return { invoice_id: inv.id, customer_id: inv.customer_id, customer: core.customer(inv.customer_id).name, tier: m?.tier ?? null, overdue_cents: inv.amount_cents, age_days: core.overdueDays(inv), budget_used_cents: b?.used_cents ?? 0, budget_cents: b?.budget_cents ?? 0, status: s.status, next: s.next, owner: s.owner, href: s.href,
+        description: (inv as any).description ?? null, due_label: dayLabel(inv.due_on), sales_order_id: inv.sales_order_id ?? null, so_href: inv.sales_order_id ? `sales-order.html?id=${encodeURIComponent(inv.sales_order_id)}#invoices` : null,
+        risk_score: db.assessments.filter((x) => x.customer_id === inv.customer_id).sort((x, y) => y.created_at.localeCompare(x.created_at))[0]?.risk_score ?? null, customer_href: `customer.html?id=${encodeURIComponent(inv.customer_id)}` };
     }).sort((a, b) => b.overdue_cents - a.overdue_cents);
     const bucket = (lo: number, hi: number) => sum(overdue().filter((i) => { const d = core.overdueDays(i); return d >= lo && d <= hi; }));
     const promises = db.promises.filter((p) => p.status === 'open');
@@ -162,7 +164,10 @@ export function makeViews(db: Data, core: Core) {
       const ps = db.promises.filter((p) => invs.some((i) => i.id === p.invoice_id)), kept = ps.filter((p) => p.status === 'kept').length, broken = ps.filter((p) => p.status === 'broken').length;
       const st = od.map(standing), top = st.find((s) => s.status === 'Needs human') ?? st[0];
       const last = st.map((s) => s.last_contact).filter(Boolean).sort().at(-1);
-      return { id: c.id, name: c.name, tier: a?.tier ?? null, value_score: a?.value_score ?? null, risk_score: a?.risk_score ?? null, overdue_cents: sum(od), promises_label: kept + broken ? [kept ? `${kept} kept` : '', broken ? `${broken} broken` : ''].filter(Boolean).join(', ') : 'None', last_contact: last ? relDay(last) : 'None yet', status: top?.status ?? 'Up to date', href: `customer.html?id=${encodeURIComponent(c.id)}` };
+      const open = invs.filter((i) => i.status === 'open'), age = (lo: number, hi: number) => sum(open.filter((i) => { const d = daysBetween(i.due_on, today()); return d >= lo && d <= hi; }));
+      const orders = db.sales_orders.filter((o) => o.customer_id === c.id);
+      return { contracts: orders.length, tcv_cents: orders.reduce((s, o) => s + o.transaction_price_cents, 0), open_ar_cents: sum(open), aging: { current_cents: age(-1e9, 0), d1_30_cents: age(1, 30), d31_60_cents: age(31, 60), d61_90_cents: age(61, 90), d90_plus_cents: age(91, 1e9) },
+        id: c.id, name: c.name, tier: a?.tier ?? null, value_score: a?.value_score ?? null, risk_score: a?.risk_score ?? null, overdue_cents: sum(od), promises_label: kept + broken ? [kept ? `${kept} kept` : '', broken ? `${broken} broken` : ''].filter(Boolean).join(', ') : 'None', last_contact: last ? relDay(last) : 'None yet', status: top?.status ?? 'Up to date', href: `customer.html?id=${encodeURIComponent(c.id)}` };
     }).sort((a, b) => (a.tier ?? 'Z').localeCompare(b.tier ?? 'Z') || (b.value_score ?? 0) - (a.value_score ?? 0));
     const tier = (t: string) => rows.filter((r) => r.tier === t).length;
     return { ...base(), counts: { all: rows.length, A: tier('A'), B: tier('B'), C: tier('C'), D: tier('D') }, rows };
@@ -173,7 +178,10 @@ export function makeViews(db: Data, core: Core) {
     const state = (i: Invoice) => (i.status === 'paid' ? 'paid' : i.status === 'open' && i.due_on < today() ? 'overdue' : i.status);
     const rows = db.invoices.filter((i) => i.status !== 'void').sort((a, b) => b.due_on.localeCompare(a.due_on) || b.id.localeCompare(a.id)).map((i) => {
       const s = state(i), promise = db.promises.filter((p) => p.invoice_id === i.id && p.status === 'open')[0];
-      return { id: i.id, customer: core.customer(i.customer_id).name, amount_cents: i.amount_cents, due_on: i.due_on, due_label: dayLabel(i.due_on), status: s, status_label: s === 'paid' ? `Paid ${dayLabel(i.paid_on!)}` : s === 'overdue' ? `Overdue ${core.overdueDays(i)}d` : 'Open', promise_label: promise ? dayLabel(promise.pay_by) : '', href: s === 'overdue' ? `negotiation.html?invoice=${i.id}` : '' };
+      return { id: i.id, customer: core.customer(i.customer_id).name, amount_cents: i.amount_cents, due_on: i.due_on, due_label: dayLabel(i.due_on), status: s, status_label: s === 'paid' ? `Paid ${dayLabel(i.paid_on!)}` : s === 'overdue' ? `Overdue ${core.overdueDays(i)}d` : 'Open', promise_label: promise ? dayLabel(promise.pay_by) : '', href: s === 'overdue' ? `negotiation.html?invoice=${i.id}` : '',
+        customer_href: `customer.html?id=${encodeURIComponent(i.customer_id)}`, sales_order_id: i.sales_order_id ?? null, so_href: i.sales_order_id ? `sales-order.html?id=${encodeURIComponent(i.sales_order_id)}#invoices` : null, description: (i as any).description ?? null,
+        issued_label: dayLabel(i.issued_on), terms_label: `Net ${daysBetween(i.issued_on, i.due_on)}`, balance_cents: i.status === 'open' ? i.amount_cents : 0, days_overdue: s === 'overdue' ? core.overdueDays(i) : 0,
+        bucket: s === 'paid' ? '' : s === 'open' ? 'Current' : core.overdueDays(i) <= 30 ? '1–30' : core.overdueDays(i) <= 60 ? '31–60' : core.overdueDays(i) <= 90 ? '61–90' : 'Over 90', collection: s === 'overdue' ? standing(i).status : s === 'paid' ? 'Collected' : 'Not due' };
     });
     const of = (s: string) => db.invoices.filter((i) => state(i) === s), paid = of('paid').filter((i) => i.paid_on! >= cutoff);
     return { ...base(), stats: { overdue: { cents: sum(of('overdue')), count: of('overdue').length }, open: { cents: sum(of('open')), count: of('open').length }, paid: { cents: sum(paid), count: paid.length } }, counts: { all: rows.length, overdue: of('overdue').length, open: of('open').length, paid: of('paid').length }, rows };

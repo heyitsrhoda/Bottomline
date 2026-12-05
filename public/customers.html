@@ -87,14 +87,20 @@ th{font-size:12px;font-weight:500;color:#636366}
 </button>
 </div>
 <div style="overflow-x: auto">
-<table style="width: 100%; min-width: 860px">
+<table style="width: 100%; min-width: 1320px">
 <thead>
 <tr>
 <th scope="col">Customer</th>
 <th scope="col">Tier</th>
-<th scope="col">Value</th>
 <th scope="col">Risk</th>
-<th scope="col" style="text-align: right">Overdue</th>
+<th scope="col" style="text-align: right">Contracts</th>
+<th scope="col" style="text-align: right">Contract value</th>
+<th scope="col" style="text-align: right">Current</th>
+<th scope="col" style="text-align: right">1–30 days</th>
+<th scope="col" style="text-align: right">31–60 days</th>
+<th scope="col" style="text-align: right">61–90 days</th>
+<th scope="col" style="text-align: right">Over 90 days</th>
+<th scope="col" style="text-align: right">Open AR</th>
 <th scope="col">Promises</th>
 <th scope="col">Last contact</th>
 <th scope="col">Status</th>
@@ -102,6 +108,7 @@ th{font-size:12px;font-weight:500;color:#636366}
 </thead>
 <tbody>
 </tbody>
+<tfoot></tfoot>
 </table>
 </div>
 </section>
@@ -111,7 +118,7 @@ th{font-size:12px;font-weight:500;color:#636366}
 <script>
 (function () {
   var API = '/api/view/customers';
-  var SORTS = ['Value', 'Risk', 'Overdue', 'Name'];
+  var SORTS = ['Open AR', 'Risk', 'Overdue', 'Name'];
   var RISK_HIGH = 70;
   var state = { data: null, tier: 'all', sort: 0, query: '' };
 
@@ -193,13 +200,30 @@ th{font-size:12px;font-weight:500;color:#636366}
     var muted = empty || /^none\b/i.test(String(value));
     return td(last, muted ? 'color: #636366' : '', empty ? '—' : esc(value));
   }
+  // An aging amount: a dash when nothing is in the bucket, in the attention colour when it is past due.
+  function amt(last, cents, pastDue) {
+    var has = isNum(cents) && cents !== 0;
+    return td(last, 'text-align: right' + (has && pastDue ? '; color: #C2410C' : '') + (has ? '' : '; color: #AEAEB2'), has ? esc(money(cents)) : '\u2014');
+  }
+  function footHtml(rows) {
+    function sum(get) { return rows.reduce(function (s, r) { var v = get(r); return s + (isNum(v) ? v : 0); }, 0); }
+    function cell(v, strong) { return '<td style="text-align: right; border-bottom: 0; border-top: 1px solid #D1D1D6; background: #FBFBFD; font-weight: ' + (strong ? 700 : 600) + '">' + esc(money(v)) + '</td>'; }
+    var blank = '<td style="border-bottom: 0; border-top: 1px solid #D1D1D6; background: #FBFBFD"></td>';
+    return '<tr><td style="border-bottom: 0; border-top: 1px solid #D1D1D6; background: #FBFBFD; font-weight: 600">Total, ' + rows.length + (rows.length === 1 ? ' customer' : ' customers') + '</td>' + blank + blank +
+      '<td style="text-align: right; border-bottom: 0; border-top: 1px solid #D1D1D6; background: #FBFBFD; font-weight: 600">' + sum(function (r) { return r.contracts; }) + '</td>' +
+      cell(sum(function (r) { return r.tcv_cents; })) +
+      ['current_cents', 'd1_30_cents', 'd31_60_cents', 'd61_90_cents', 'd90_plus_cents'].map(function (k) { return cell(sum(function (r) { return (r.aging || {})[k]; })); }).join('') +
+      cell(sum(function (r) { return r.open_ar_cents; }), true) + blank + blank + blank + '</tr>';
+  }
   function rowHtml(r, last) {
     return '<tr>\n' +
       td(last, '', '<a href="' + esc(safeHref(r.href)) + '" style="color: #1D1D1F; font-weight: 600; text-decoration: none">' + esc(r.name) + '</a>') + '\n' +
       td(last, '', tierBadge(r.tier)) + '\n' +
-      td(last, '', scoreCell(r.value_score, false)) + '\n' +
       td(last, '', scoreCell(r.risk_score, true)) + '\n' +
-      td(last, 'text-align: right; font-weight: 600', esc(money(r.overdue_cents))) + '\n' +
+      td(last, 'text-align: right', esc(r.contracts == null ? '' : r.contracts)) + '\n' +
+      td(last, 'text-align: right', esc(money(r.tcv_cents))) + '\n' +
+      amt(last, (r.aging || {}).current_cents, false) + '\n' + amt(last, (r.aging || {}).d1_30_cents, true) + '\n' + amt(last, (r.aging || {}).d31_60_cents, true) + '\n' + amt(last, (r.aging || {}).d61_90_cents, true) + '\n' + amt(last, (r.aging || {}).d90_plus_cents, true) + '\n' +
+      td(last, 'text-align: right; font-weight: 600', esc(money(r.open_ar_cents))) + '\n' +
       textCell(last, r.promises_label) + '\n' +
       textCell(last, r.last_contact) + '\n' +
       td(last, '', statusPill(r.status)) + '\n' +
@@ -224,6 +248,7 @@ th{font-size:12px;font-weight:500;color:#636366}
     var sort = SORTS[state.sort];
     if (sort === 'Risk') rows.sort(desc('risk_score'));
     else if (sort === 'Overdue') rows.sort(desc('overdue_cents'));
+    else if (sort === 'Open AR') rows.sort(desc('open_ar_cents'));
     else if (sort === 'Name') rows.sort(function (a, b) {
       return String(a.name == null ? '' : a.name).localeCompare(String(b.name == null ? '' : b.name), 'en', { sensitivity: 'base' });
     });
@@ -250,6 +275,7 @@ th{font-size:12px;font-weight:500;color:#636366}
     sortLabel.textContent = SORTS[state.sort];
     var rows = visibleRows();
     tbody.innerHTML = '\n' + rows.map(function (r, i) { return rowHtml(r, i === rows.length - 1); }).join('\n') + '\n';
+    tbody.parentNode.querySelector('tfoot').innerHTML = rows.length ? footHtml(rows) : '';
   }
 
   var toast = null;

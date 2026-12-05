@@ -128,13 +128,17 @@ th{font-size:12px;font-weight:500;color:#636366;white-space:nowrap}
 </button>
 </div>
 <div style="overflow-x: auto">
-<table style="width: 100%; min-width: 880px">
+<table style="width: 100%; min-width: 1240px">
 <thead>
 <tr>
 <th scope="col">Customer</th>
+<th scope="col">Invoice</th>
+<th scope="col">Sales order</th>
 <th scope="col">Tier</th>
-<th scope="col" style="text-align: right">Overdue</th>
-<th scope="col">Age</th>
+<th scope="col" style="text-align: right">Risk</th>
+<th scope="col">Due</th>
+<th scope="col" style="text-align: right">Balance due</th>
+<th scope="col">Days overdue</th>
 <th scope="col">Perk budget</th>
 <th scope="col">Status</th>
 <th scope="col">Next</th>
@@ -369,8 +373,12 @@ th{font-size:12px;font-weight:500;color:#636366;white-space:nowrap}
     var tier = TIER_STYLE[r.tier] || TIER_STYLE.D;
     var pill = PILL_STYLE[r.status] || PILL_STYLE.Scheduled;
     return '<tr>\n' +
-      td(last, '', '<div style="display: flex; flex-direction: column"><a href="' + esc(r.href) + '" style="color: #1D1D1F; font-weight: 600; text-decoration: none">' + esc(r.customer) + '</a><span style="font-size: 12px; color: #636366">' + esc(r.invoice_id) + '</span></div>') +
+      td(last, '', '<div style="display: flex; flex-direction: column"><a href="' + esc(r.href) + '" style="color: #1D1D1F; font-weight: 600; text-decoration: none">' + esc(r.customer) + '</a><span style="font-size: 12px; color: #636366">' + esc(r.description || '') + '</span></div>') +
+      td(last, 'white-space: nowrap', '<a href="' + esc(r.href) + '" style="text-decoration: none; font-weight: 500">' + esc(r.invoice_id) + '</a>') +
+      td(last, 'white-space: nowrap', r.so_href ? '<a href="' + esc(r.so_href) + '" style="text-decoration: none; font-weight: 500">' + esc(r.sales_order_id) + '</a>' : '\u2014') +
       td(last, '', '<span style="' + TIER_BASE + tier + 'font-size: 12px; font-weight: 700">' + esc(r.tier) + '</span>') +
+      td(last, 'text-align: right; white-space: nowrap' + (r.risk_score >= 60 ? '; color: #C2410C; font-weight: 600' : ''), r.risk_score == null ? '\u2014' : esc(r.risk_score)) +
+      td(last, 'white-space: nowrap', esc(r.due_label || '')) +
       td(last, 'text-align: right; font-weight: 600; white-space: nowrap', esc(money(r.overdue_cents))) +
       td(last, 'white-space: nowrap', esc(plural(r.age_days, 'day', 'days'))) +
       td(last, '', budgetCell(r)) +
