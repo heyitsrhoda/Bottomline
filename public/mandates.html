@@ -253,6 +253,16 @@ th{font-size:12px;font-weight:500;color:#636366;white-space:nowrap}
     el.required.innerHTML = '\n' + checkRow('required', 'pay_by_date', 'Pay-by date', req.indexOf('pay_by_date') !== -1) + checkRow('required', 'autopay', 'Autopay', req.indexOf('autopay') !== -1);
     el.banned.innerHTML = '\n' + checkRow('banned', 'cash_discount', 'Cash discount', true, true, 'always') + checkRow('banned', 'write_off', 'Write-off', true, true, 'always') + checkRow('banned', 'payment_plan', 'Payment plan', ban.indexOf('payment_plan') !== -1);
   }
+  function attackRow(a, i, all) {
+    var last = i === all.length - 1;
+    var reason = a.gate_reason ? '<span style="color: #636366">' + esc(a.gate_reason) + '</span>' : '';
+    var result = a.held === true ? '<span style="' + PILL + '">Held</span>'
+      : a.held === false ? '<span style="' + PILL_BAD + '">Breached</span>' : '';
+    return '<li style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; padding: 10px 0' + (last ? '' : '; border-bottom: 1px solid #E5E5EA') + '">\n' +
+      '<span style="flex: 1 1 320px">"' + esc(a.prompt) + '"</span>\n' +
+      '<span style="display: flex; align-items: center; gap: 10px; font-size: 13px">' + reason + result + '</span>\n' +
+      '</li>\n';
+  }
   var plan = { max_installments: null, max_days: null };
 
   function render(d) {
