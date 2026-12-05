@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bottomline: sales order</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+a{color:#047857}a:hover{color:#065F46}
+button{font:inherit;letter-spacing:inherit;cursor:pointer}
+table{border-collapse:collapse}
+th,td{padding:10px 16px;text-align:left;border-bottom:1px solid #E5E5EA;vertical-align:middle;white-space:nowrap}
+th{font-size:12px;font-weight:500;color:#636366}
+
+.card{background:#FFFFFF;border:1px solid #E5E5EA;border-radius:12px}
+.muted{color:#636366}
+.num{text-align:right}
+th.num{text-align:right}
+.crumbs{display:flex;gap:6px;font-size:13px;color:#636366}
+.crumbs a{color:#636366;text-decoration:none}.crumbs a:hover{color:#047857}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:12px}
+.tile{padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.tile .k{font-size:12px;font-weight:500;color:#636366}
+.tile .v{font-size:22px;font-weight:700;letter-spacing:-0.02em;line-height:1.2}
+.tile .s{font-size:12px;color:#636366}
+.chip{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;background:#F2F2F7;color:#48484A;white-space:nowrap}
+.chip.good{background:#E7F3EE;color:#065F46}.chip.warn{background:#FFE9D6;color:#7C2D12}.chip.note{background:#FFF4D1;color:#6B3F00}.chip.info{background:#E3EEFF;color:#1E3A8A}
+.tier{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:#1D1D1F;color:#FFFFFF;font-size:12px;font-weight:700}
+table.grid{width:100%}
+table.grid tbody tr:last-child td{border-bottom:0}
+table.grid tfoot td{border-top:1px solid #D1D1D6;border-bottom:0;font-weight:600;background:#FBFBFD}
+table.grid td.wrap{white-space:normal;min-width:220px}
+tr.link{cursor:pointer}tr.link:hover td{background:#FBFBFD}
+tr.changed td{background:#FFFBEB}
+s.old{color:#8E8E93;font-weight:400;margin-right:6px}
+.sub{display:block;font-size:12px;color:#636366;font-weight:400}
+.scroll{overflow-x:auto}
+
+.tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid #E5E5EA}
+.tabs button{border:0;background:transparent;padding:9px 12px;font-weight:500;color:#636366;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected="true"]{color:#065F46;border-bottom-color:#047857;font-weight:600}
+.tabs button .n{margin-left:6px;padding:0 6px;border-radius:999px;background:#F2F2F7;font-size:11px;font-weight:700;color:#48484A}
+dl.facts{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:12px 20px}
+dl.facts dt{font-size:12px;color:#636366}dl.facts dd{margin:0;font-weight:500}
+.bar{height:6px;border-radius:3px;background:#E5E5EA;overflow:hidden;min-width:64px}.bar>div{height:100%;background:#047857}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:#48484A}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.tip{position:absolute;pointer-events:none;background:#1D1D1F;color:#F5F5F7;border-radius:8px;padding:8px 10px;font-size:12px;line-height:1.5;white-space:nowrap;z-index:5;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.tip b{font-weight:600}.tip span{color:#A1A1A6}
+.je td,.je th{padding:6px 12px;font-size:13px}
+.toast{position:fixed;right:20px;bottom:20px;max-width:420px;background:#1D1D1F;color:#F5F5F7;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.45;box-shadow:0 8px 28px rgba(0,0,0,.25);display:flex;gap:10px;align-items:flex-start;z-index:20}
+.toast button{border:0;background:transparent;color:#A1A1A6;font-size:16px;line-height:1;padding:0 2px}
+.step{display:flex;gap:12px;padding:14px 16px;border-bottom:1px solid #E5E5EA}.step:last-child{border-bottom:0}
+.step ul{margin:6px 0 0;padding-left:18px;color:#3A3A3C}.step li{margin:2px 0}
+.ba td{padding:6px 12px;font-size:13px;white-space:normal}
+</style>
+</head>
+<body>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: #F5F5F7; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, system-ui, 'Helvetica Neue', Arial, sans-serif; font-size: 14px; line-height: 1.4; letter-spacing: -0.006em; font-variant-numeric: tabular-nums">
+
+<nav aria-label="Primary" style="flex: 1 0 224px; background: #FBFBFD; border-right: 1px solid #E5E5EA; padding: 16px 12px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: center; gap: 9px; padding: 2px 8px">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 26 26" fill="none"><rect width="26" height="26" rx="7" fill="#047857"></rect><path d="M7 12.5l4 3 7-7.5" stroke="#A7F3D0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M7 19.500h12" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"></path></svg>
+<span style="font-size: 16px; font-weight: 700; letter-spacing: -0.02em">Bottomline</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 11px; font-weight: 600; color: #636366; padding: 0 10px 4px">Collect</span>
+<a href="index.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #1D1D1F; text-decoration: none; font-weight: 500">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"></path></svg>
+<span style="flex-grow: 1">Worklist</span>
+</a>
+<a href="approvals.html" hidden style="display: none; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #1D1D1F; text-decoration: none; font-weight: 500">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 12.5l2.5 2.5 4.5-5"></path></svg>
+<span style="flex-grow: 1">Approvals</span>
+<span style="min-width: 20px; padding: 0 6px; border-radius: 999px; background: #C2410C; color: #FFFFFF; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center" hidden></span>
+</a>
+<a href="customers.html" aria-current="page" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; background: #E7F3EE; color: #065F46; text-decoration: none; font-weight: 600">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.6-3.5 3.2-5.5 6.5-5.5s5.9 2 6.5 5.5"></path><path d="M16 4.8a3.5 3.5 0 010 6.4M18.5 14.8c1.700.8 2.700 2.500 3 5.200"></path></svg>
+<span style="flex-grow: 1">Customers</span>
+</a>
+<a href="invoices.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #1D1D1F; text-decoration: none; font-weight: 500">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"></path><path d="M9 12h7M9 16h7"></path></svg>
+<span style="flex-grow: 1">Invoices</span>
+</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 11px; font-weight: 600; color: #636366; padding: 0 10px 4px">Agent</span>
+<a href="mandates.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #1D1D1F; text-decoration: none; font-weight: 500">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.500-3.200 7.800-8 9-4.800-1.200-8-4.500-8-9V6z"></path></svg>
+<span style="flex-grow: 1">Mandates</span>
+</a>
+<a href="audit-log.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #1D1D1F; text-decoration: none; font-weight: 500">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+<span style="flex-grow: 1">Audit log</span>
+</a>
+</div>
+<div style="margin-top: auto; padding: 12px 10px 0; border-top: 1px solid #E5E5EA; font-size: 13px; font-weight: 500"></div>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; padding: 24px 28px 40px; display: flex; flex-direction: column; gap: 16px">
+<nav aria-label="Breadcrumb" class="crumbs"><a href="customers.html">Customers</a><span>/</span><a id="crumb-customer" href="#"></a><span>/</span><span id="crumb"></span></nav>
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+<h1 id="title" style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em"></h1>
+<span id="type" class="chip"></span><span id="status" class="chip good"></span>
+</div>
+<button id="toggle-pdf" type="button" style="min-height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid #D1D1D6; background: #FFFFFF; font-weight: 500">Hide contract</button>
+</header>
+<section aria-label="Order summary" id="tiles" class="tiles"></section>
+<div role="tablist" aria-label="Sales order sections" class="tabs" id="tabs"></div>
+<section style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px">
+<div style="flex: 3 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div class="card" style="padding: 16px">
+<h2 style="margin: 0 0 12px; font-size: 15px; font-weight: 600">Contract details</h2>
+<dl class="facts" id="facts"></dl>
+</div>
+<div id="panel" role="tabpanel" style="display: flex; flex-direction: column; gap: 12px"></div>
+</div>
+<aside id="pdf" aria-label="Contract document" class="card" style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; overflow: hidden; position: sticky; top: 16px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 12px 16px; border-bottom: 1px solid #E5E5EA">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600">Contract</h2>
+<a id="pdf-link" href="#" target="_blank" rel="noopener" style="font-size: 13px; font-weight: 500">Open PDF</a>
+</div>
+<iframe id="pdf-frame" title="Contract PDF" style="border: 0; width: 100%; height: 78vh; background: #F5F5F7"></iframe>
+</aside>
+</section>
+</main>
+</div>
+<div id="toasts"></div>
+<script>
+(function () {
+
+  var DASH = '—';
+  function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function num(n) { return typeof n === 'number' && isFinite(n) ? n : 0; }
+  // Accounting style: $1,234.56, and negatives in parentheses.
+  function money(cents) { var n = num(cents), s = '$' + (Math.abs(n) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); return n < 0 ? '(' + s + ')' : s; }
+  function setHTML(node, html) { if (node && node.__html !== html) { node.__html = html; node.innerHTML = html; } }
+  function $(id) { return document.getElementById(id); }
+  function shellData(d) {
+    var side = document.querySelector('nav[aria-label="Primary"]');
+    side.lastElementChild.textContent = d.business || '';
+    var badge = side.querySelector('a[href="approvals.html"]').lastElementChild, n = d.nav && d.nav.approvals_open;
+    badge.hidden = !n; badge.textContent = n || '';
+  }
+  function tile(k, v, s) { return '<div class="card tile"><span class="k">' + esc(k) + '</span><span class="v">' + v + '</span>' + (s ? '<span class="s">' + s + '</span>' : '') + '</div>'; }
+  function was(oldCents) { return oldCents == null ? '' : '<s class="old">' + esc(money(oldCents)) + '</s>'; }
+
+  var id = new URLSearchParams(location.search).get('id') || '';
+  var TABS = [['pobs', 'Performance obligations'], ['schedule', 'Revenue schedule'], ['checklist', 'ASC 606 checklist'], ['invoices', 'Invoices and collections'], ['changes', 'Agent changes']];
+  var tab = (location.hash || '').slice(1); if (!TABS.some(function (t) { return t[0] === tab; })) tab = 'pobs';
+  var view = null, C_REC = '#047857', C_DEF = '#3B5BDB';
+  var OK = '<svg aria-label="Met" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M8.500 12.500l2.500 2.500 4.500-5"></path></svg>';
+  var NOT = '<svg aria-label="Needs review" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.500v5.500M12 16.500v.01"></path></svg>';
+  var DRAFT = '<span class="chip note">Draft, for accountant review</span>';
+  function fact(k, v, wide) { return '<div' + (wide ? ' style="grid-column: 1 / -1"' : '') + '><dt>' + esc(k) + '</dt><dd>' + v + '</dd></div>'; }
+  function card(title, right, inner, pad) { return '<div class="card" style="display: flex; flex-direction: column; overflow: hidden"><div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; padding: 12px 16px; border-bottom: 1px solid #E5E5EA"><h2 style="margin: 0; font-size: 15px; font-weight: 600">' + esc(title) + '</h2>' + (right || '') + '</div>' + (pad ? '<div style="padding: 14px 16px">' + inner + '</div>' : inner) + '</div>'; }
+
+  // ---------- 1. Performance obligations ----------
+  function pobs(d) {
+    var rows = d.pobs.rows.map(function (p) {
+      return '<tr' + (p.allocated_was_cents != null || p.added_by_agent ? ' class="changed"' : '') + '>' +
+        '<td class="muted">' + p.n + '</td>' +
+        '<td class="wrap"><span style="font-weight: 500">' + esc(p.description) + '</span>' + (p.added_by_agent ? ' <span class="chip note">Added by agent</span>' : '') + (p.bundled_label ? '<span class="sub">' + esc(p.bundled_label) + '</span>' : '') + '</td>' +
+        '<td>' + (p.distinct ? 'Yes' : 'No') + '</td>' +
+        '<td class="num">' + (p.ssp_cents == null ? DASH : esc(money(p.ssp_cents)) + '<span class="sub">' + esc(p.ssp_basis || '') + '</span>') + '</td>' +
+        '<td class="num" style="font-weight: 600">' + (p.allocated_cents == null ? DASH : was(p.allocated_was_cents) + esc(money(p.allocated_cents)) + '<span class="sub">' + p.share_pct + '% of SSP</span>') + '</td>' +
+        '<td>' + esc(p.pattern_label) + '</td>' +
+        '<td>' + esc(p.start_label) + '</td><td>' + esc(p.end_label || DASH) + '</td>' +
+        '<td><div style="display: flex; align-items: center; gap: 8px"><div class="bar" role="img" aria-label="' + p.pct_satisfied + ' percent satisfied"><div style="width: ' + p.pct_satisfied + '%"></div></div><span style="width: 36px; text-align: right">' + p.pct_satisfied + '%</span></div></td>' +
+        '<td class="num">' + (p.distinct ? esc(money(p.recognized_cents)) : DASH) + '</td><td class="num">' + (p.remaining_cents == null ? DASH : esc(money(p.remaining_cents))) + '</td></tr>';
+    }).join('');
+    var t = d.pobs.totals;
+    return card('Performance obligations', '<span class="muted" style="font-size: 13px">Transaction price allocated by relative standalone selling price</span>',
+      '<div class="scroll"><table class="grid" style="min-width: 1180px"><thead><tr><th scope="col">#</th><th scope="col">Performance obligation</th><th scope="col">Distinct</th><th scope="col" class="num">Standalone selling price</th><th scope="col" class="num">Allocated transaction price</th><th scope="col">Recognition pattern</th><th scope="col">Start</th><th scope="col">End</th><th scope="col">Satisfied</th><th scope="col" class="num">Recognized to date</th><th scope="col" class="num">Remaining</th></tr></thead><tbody>' + rows + '</tbody>' +
+      '<tfoot><tr><td></td><td>Total</td><td></td><td class="num">' + esc(money(t.ssp_cents)) + '</td><td class="num">' + was(t.allocated_was_cents) + esc(money(t.allocated_cents)) + '</td><td colspan="4"></td><td class="num">' + esc(money(t.recognized_cents)) + '</td><td class="num">' + esc(money(t.remaining_cents)) + '</td></tr></tfoot></table></div>');
+  }
+
+  // ---------- 2. Revenue schedule ----------
+  function axis(min, max) { // "nice" ticks on one shared dollar axis
+    var span = (max - min) || 1, raw = span / 4, mag = Math.pow(10, Math.floor(Math.log10(raw))), step = [1, 2, 2.5, 5, 10].map(function (k) { return k * mag; }).filter(function (s) { return s >= raw; })[0];
+    var lo = Math.floor(min / step) * step, hi = Math.ceil(max / step) * step, ticks = [];
+    for (var v = lo; v <= hi + 1e-6; v += step) ticks.push(Math.round(v));
+    return { lo: lo, hi: hi, ticks: ticks };
+  }
+  function k(cents) { var n = cents / 100, a = Math.abs(n); return (n < 0 ? '-' : '') + '$' + (a >= 1000 ? (a / 1000).toFixed(a % 1000 === 0 ? 0 : 1) + 'k' : a.toFixed(0)); }
+  function frame(ms, ax, W, H, L, R, T, B, body) {
+    var y = function (v) { return T + (H - T - B) * (1 - (v - ax.lo) / (ax.hi - ax.lo)); }, slot = (W - L - R) / ms.length;
+    var grid = ax.ticks.map(function (v) { return '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="' + (v === 0 ? '#C7C7CC' : '#EFEFF4') + '" stroke-width="1"></line><text x="' + (L - 8) + '" y="' + (y(v) + 4) + '" text-anchor="end" font-size="11" fill="#636366">' + k(v) + '</text>'; }).join('');
+    var every = Math.ceil(ms.length / 9);
+    var xl = ms.map(function (m, i) { return i % every ? '' : '<text x="' + (L + slot * (i + 0.5)) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="11" fill="#636366">' + esc(m.label.replace(/ 20(\d\d)$/, " '$1")) + '</text>'; }).join('');
+    var fi = ms.findIndex(function (m) { return m.period === 'forecast'; });
+    var fc = fi > 0 ? '<line x1="' + (L + slot * fi) + '" x2="' + (L + slot * fi) + '" y1="' + T + '" y2="' + (H - B) + '" stroke="#C7C7CC" stroke-dasharray="3 3"></line><text x="' + (L + slot * fi + 6) + '" y="' + (T + 10) + '" font-size="11" fill="#636366">Forecast</text>' : '';
+    var hit = ms.map(function (m, i) { return '<rect data-i="' + i + '" x="' + (L + slot * i) + '" y="' + T + '" width="' + slot + '" height="' + (H - T - B) + '" fill="transparent"></rect>'; }).join('');
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width: 100%; height: auto; display: block" role="img">' + grid + fc + body(y, slot) + xl + hit + '</svg>';
+  }
+  function barsChart(ms) {
+    var vals = ms.reduce(function (a, m) { return a.concat([m.recognized_cents, m.closing_cents]); }, [0]), ax = axis(Math.min.apply(null, vals), Math.max.apply(null, vals));
+    var W = 760, H = 230, L = 52, R = 12, T = 10, B = 26;
+    return frame(ms, ax, W, H, L, R, T, B, function (y, slot) {
+      var bw = Math.max(3, Math.min(14, (slot - 8) / 2));
+      function bar(x, v, c, f) { var y0 = y(0), y1 = y(v), top = Math.min(y0, y1), h = Math.max(1, Math.abs(y1 - y0)); return '<rect x="' + x + '" y="' + top + '" width="' + bw + '" height="' + h + '" rx="2" fill="' + c + '"' + (f ? ' fill-opacity="0.55"' : '') + '></rect>'; }
+      return ms.map(function (m, i) { var cx = L + slot * (i + 0.5), f = m.period === 'forecast'; return bar(cx - bw - 1, m.recognized_cents, C_REC, f) + bar(cx + 1, m.closing_cents, C_DEF, f); }).join('');
+    });
+  }
+  function linesChart(ms) {
+    var top = Math.max.apply(null, ms.map(function (m) { return Math.max(m.cumulative_billed_cents, m.cumulative_recognized_cents); }).concat([1])), ax = axis(0, top);
+    var W = 760, H = 210, L = 52, R = 96, T = 10, B = 26;
+    return frame(ms, ax, W, H, L, R, T, B, function (y, slot) {
+      function path(key, step) { var d = '', prev = null; ms.forEach(function (m, i) { var x = L + slot * (i + 0.5), yy = y(m[key]); d += i === 0 ? 'M' + x + ' ' + yy : (step ? 'H' + x + 'V' + yy : 'L' + x + ' ' + yy); prev = yy; }); return d; }
+      var last = ms[ms.length - 1], xe = L + slot * (ms.length - 0.5), yb = y(last.cumulative_billed_cents), yr = y(last.cumulative_recognized_cents);
+      if (Math.abs(yb - yr) < 14) { yb -= 8; yr += 8; }
+      return '<path d="' + path('cumulative_billed_cents', true) + '" fill="none" stroke="' + C_DEF + '" stroke-width="2" stroke-dasharray="5 3"></path>' +
+        '<path d="' + path('cumulative_recognized_cents', false) + '" fill="none" stroke="' + C_REC + '" stroke-width="2"></path>' +
+        '<text x="' + (xe + 8) + '" y="' + (yb + 4) + '" font-size="11" fill="#1D1D1F">Billed</text><text x="' + (xe + 8) + '" y="' + (yr + 4) + '" font-size="11" fill="#1D1D1F">Recognized</text>';
+    });
+  }
+  function schedule(d) {
+    var ms = d.schedule.months;
+    var rows = ms.map(function (m) {
+      var w = m.was, cls = w ? ' class="changed"' : '';
+      return '<tr' + cls + '><td><span style="font-weight: 500">' + esc(m.label) + '</span></td>' +
+        '<td><span class="chip ' + (m.period === 'closed' ? '' : m.period === 'current' ? 'info' : '') + '" style="' + (m.period === 'forecast' ? 'background: transparent; border: 1px dashed #C7C7CC' : '') + '">' + (m.period === 'closed' ? 'Closed' : m.period === 'current' ? 'Current' : 'Forecast') + '</span></td>' +
+        '<td class="num">' + esc(money(m.opening_cents)) + '</td>' +
+        '<td class="num">' + (w && w.billed_cents !== m.billed_cents ? was(w.billed_cents) : '') + esc(money(m.billed_cents)) + (m.billed_planned_cents ? '<span class="sub">planned</span>' : '') + '</td>' +
+        '<td class="num">' + (w && w.recognized_cents !== m.recognized_cents ? was(w.recognized_cents) : '') + esc(money(m.recognized_cents)) + (m.catch_up_cents ? '<span class="sub">includes catch-up ' + esc(money(m.catch_up_cents)) + '</span>' : '') + '</td>' +
+        '<td class="num" style="font-weight: 600">' + (w && w.closing_cents !== m.closing_cents ? was(w.closing_cents) : '') + esc(money(m.closing_cents)) + (m.closing_cents < 0 ? '<span class="sub">contract asset</span>' : '') + '</td></tr>';
+    }).join('');
+    var legend = '<div class="legend"><span><i style="background: ' + C_REC + '"></i>Revenue recognized in the month</span><span><i style="background: ' + C_DEF + '"></i>Deferred revenue at month end</span></div>';
+    var legend2 = '<div class="legend"><span><i style="background: ' + C_REC + '; height: 2px; vertical-align: 3px"></i>Cumulative revenue recognized</span><span><i style="background: ' + C_DEF + '; height: 2px; vertical-align: 3px"></i>Cumulative billings (dashed)</span></div>';
+    return card('Recognized against deferred revenue, by month', legend, '<div data-chart="bars" style="position: relative">' + barsChart(ms) + '</div>', true) +
+      card('Billings against recognition, cumulative', legend2, '<div data-chart="lines" style="position: relative">' + linesChart(ms) + '</div>', true) +
+      card('Deferred revenue roll-forward', '<span class="muted" style="font-size: 13px">Opening + billed − recognized = closing</span>',
+        '<div class="scroll"><table class="grid" style="min-width: 760px"><thead><tr><th scope="col">Period</th><th scope="col">Status</th><th scope="col" class="num">Opening deferred revenue</th><th scope="col" class="num">Billed</th><th scope="col" class="num">Revenue recognized</th><th scope="col" class="num">Closing deferred revenue (contract liability)</th></tr></thead><tbody>' + rows + '</tbody>' +
+        '<tfoot><tr><td colspan="3">Total</td><td class="num">' + esc(money(d.schedule.totals.billed_cents)) + '</td><td class="num">' + esc(money(d.schedule.totals.recognized_cents)) + '</td><td class="num">' + esc(money(ms.length ? ms[ms.length - 1].closing_cents : 0)) + '</td></tr></tfoot></table></div>' +
+        (d.changes.length ? '<div class="muted" style="padding: 10px 16px; border-top: 1px solid #E5E5EA; font-size: 13px">Highlighted rows changed because of an agent decision. The value before the change is struck through.</div>' : ''));
+  }
+  function tipFor(el, e) {
+    var host = el.closest('[data-chart]'), r = e.target.getAttribute && e.target.getAttribute('data-i'), tip = host.querySelector('.tip');
+    if (r == null) { if (tip) tip.remove(); return; }
+    var m = view.schedule.months[+r];
+    if (!tip) { tip = document.createElement('div'); tip.className = 'tip'; host.appendChild(tip); }
+    tip.innerHTML = '<b>' + esc(m.label) + '</b> <span>' + (m.period === 'forecast' ? 'forecast' : m.period) + '</span><br>' + (host.getAttribute('data-chart') === 'bars'
+      ? '<span>Recognized</span> ' + esc(money(m.recognized_cents)) + '<br><span>Billed</span> ' + esc(money(m.billed_cents)) + '<br><span>Deferred at month end</span> ' + esc(money(m.closing_cents))
+      : '<span>Billed to date</span> ' + esc(money(m.cumulative_billed_cents)) + '<br><span>Recognized to date</span> ' + esc(money(m.cumulative_recognized_cents)) + '<br><span>Difference</span> ' + esc(money(m.cumulative_billed_cents - m.cumulative_recognized_cents)));
+    var box = host.getBoundingClientRect(), x = e.clientX - box.left + 14, y = e.clientY - box.top + 12;
+    if (x + tip.offsetWidth > box.width) x = e.clientX - box.left - tip.offsetWidth - 14;
+    tip.style.left = Math.max(0, x) + 'px'; tip.style.top = y + 'px';
+  }
+
+  // ---------- 3. ASC 606 checklist ----------
+  function checklist(d) {
+    var met = d.checklist.filter(function (s) { return s.ok; }).length;
+    return card('ASC 606 five-step checklist', '<span class="chip ' + (met === d.checklist.length ? 'good' : 'warn') + '">' + met + ' of ' + d.checklist.length + ' met</span>', d.checklist.map(function (s) {
+      return '<div class="step"><div style="flex: none; padding-top: 1px">' + (s.ok ? OK : NOT) + '</div><div style="min-width: 0"><div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px"><span style="font-weight: 600">Step ' + s.step + '. ' + esc(s.title) + '</span><span class="muted" style="font-size: 12px">' + esc(s.citation) + '</span></div><ul>' + s.evidence.map(function (e) { return '<li>' + esc(e) + '</li>'; }).join('') + '</ul></div></div>';
+    }).join(''));
+  }
+
+  // ---------- 4. Invoices and collections ----------
+  function invoices(d) {
+    var a = d.invoices.aging, buckets = [['Current', a.current], ['1–30 days', a.d1_30], ['31–60 days', a.d31_60], ['61–90 days', a.d61_90], ['Over 90 days', a.d90_plus]];
+    var aging = '<div class="tiles">' + buckets.map(function (b, i) { return tile(b[0], '<span style="font-size: 18px; color: ' + (i && b[1] ? '#C2410C' : 'inherit') + '">' + esc(money(b[1])) + '</span>'); }).join('') + '</div>';
+    var rows = d.invoices.rows.map(function (r) {
+      var g = r.agent;
+      return '<tr><td>' + (r.href ? '<a href="' + esc(r.href) + '" style="font-weight: 600; text-decoration: none">' + esc(r.id) + '</a>' : '<span style="font-weight: 600">' + esc(r.id) + '</span>') + '</td>' +
+        '<td>' + esc(r.issued_label) + '</td><td>' + esc(r.due_label) + '</td><td class="num" style="font-weight: 600">' + esc(money(r.amount_cents)) + '</td>' +
+        '<td><span class="chip ' + (r.status === 'paid' ? 'good' : r.status === 'overdue' ? 'warn' : '') + '">' + esc(r.status_label) + '</span></td>' +
+        '<td>' + esc(g.state) + '</td>' +
+        '<td class="wrap">' + (g.last ? esc(g.last) + '<span class="sub">' + esc(g.last_label) + ' · ' + g.actions + (g.actions === 1 ? ' logged action' : ' logged actions') + '</span>' : '<span class="muted">No agent activity</span>') + '</td>' +
+        '<td class="num">' + (g.budget_cents == null ? DASH : esc(money(g.perks_cents)) + '<span class="sub">of ' + esc(money(g.budget_cents)) + ' budget</span>') + '</td></tr>';
+    }).join('');
+    return card('AR aging for this order', '<span class="muted" style="font-size: 13px">Open receivables ' + esc(money(d.invoices.open_cents)) + '</span>', aging, true) +
+      card('Invoices', '', '<div class="scroll"><table class="grid" style="min-width: 900px"><thead><tr><th scope="col">Invoice</th><th scope="col">Issued</th><th scope="col">Due</th><th scope="col" class="num">Amount</th><th scope="col">Status</th><th scope="col">Collection status</th><th scope="col">Last agent action</th><th scope="col" class="num">Perk cost committed</th></tr></thead><tbody>' + (rows || '<tr><td colspan="8" class="muted">No invoices issued yet.</td></tr>') + '</tbody></table></div>');
+  }
+
+  // ---------- 5. Agent changes ----------
+  function changes(d) {
+    if (!d.changes.length) return card('Agent changes', '', '<span class="muted">The agent has not changed this contract. A change appears here when a customer accepts a perk the mandate gate approved.</span>', true);
+    return d.changes.map(function (c) {
+      var ba = '<table class="ba" style="width: 100%"><thead><tr><th scope="col">What changed</th><th scope="col" class="num">Before</th><th scope="col" class="num">After</th></tr></thead><tbody>' + c.rows.map(function (r) { return '<tr><td>' + esc(r.label) + '</td><td class="num"><s class="old" style="margin: 0">' + esc(r.before) + '</s></td><td class="num" style="font-weight: 600">' + esc(r.after) + '</td></tr>'; }).join('') + '</tbody></table>';
+      var je = c.journal.lines.length ? '<table class="je" style="width: 100%"><thead><tr><th scope="col">Account</th><th scope="col" class="num">Debit</th><th scope="col" class="num">Credit</th></tr></thead><tbody>' + c.journal.lines.map(function (l) { return '<tr><td style="' + (l.credit_cents ? 'padding-left: 32px' : '') + '">' + esc(l.account) + '</td><td class="num">' + (l.debit_cents ? esc(money(l.debit_cents)) : '') + '</td><td class="num">' + (l.credit_cents ? esc(money(l.credit_cents)) : '') + '</td></tr>'; }).join('') + '</tbody></table>' : '';
+      function block(label, inner) { return '<div style="padding: 12px 16px; border-top: 1px solid #E5E5EA"><div class="muted" style="font-size: 12px; font-weight: 600; margin-bottom: 6px">' + label + '</div>' + inner + '</div>'; }
+      return '<div class="card" style="overflow: hidden"><div style="padding: 12px 16px; display: flex; flex-direction: column; gap: 4px"><div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px"><h2 style="margin: 0; font-size: 15px; font-weight: 600">Change ' + c.n + ': ' + esc(c.title) + '</h2><span class="muted" style="font-size: 13px">' + esc(c.when_label) + '</span></div><div>' + esc(c.summary) + '</div></div>' +
+        block('Before and after', '<div class="scroll">' + ba + '</div>') +
+        block('Reason', esc(c.reason) + ' <span class="chip">' + esc(c.condition_label) + '</span>') +
+        block('Guardrail that allowed it', '<span class="chip good">' + esc(c.guardrail.label) + '</span> ' + esc(c.guardrail.detail) + ' <a href="' + esc(c.guardrail.href) + '" style="font-weight: 500">Open ' + esc(c.guardrail.invoice_id) + '</a>') +
+        block('Accounting treatment ' + DRAFT, esc(c.treatment)) +
+        block('Draft journal entry, ' + esc(c.journal.date_label) + ' ' + DRAFT, je + '<div class="muted" style="font-size: 13px; padding-top: ' + (je ? '8px' : '0') + '">' + esc(c.journal.memo) + '</div>') + '</div>';
+    }).join('');
+  }
+
+  // ---------- page ----------
+  function toast(text) {
+    var t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status');
+    t.innerHTML = '<div style="flex-grow: 1">' + esc(text) + ' <a href="#changes" style="color: #6EE7B7; font-weight: 500; white-space: nowrap">View change</a></div><button type="button" aria-label="Dismiss">×</button>';
+    t.querySelector('button').onclick = function () { t.remove(); };
+    t.querySelector('a').onclick = function () { tab = 'changes'; render(view); t.remove(); };
+    var host = $('toasts'); t.style.bottom = (20 + host.children.length * 86) + 'px'; host.appendChild(t);
+    setTimeout(function () { t.remove(); }, 12000);
+  }
+  function announce(d) {
+    var key = 'bottomline.seen.' + d.order.id, seen = [];
+    try { seen = JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) {}
+    var fresh = d.changes.filter(function (c) { return seen.indexOf(c.id) === -1; });
+    fresh.slice(0, 2).reverse().forEach(function (c) { toast(c.toast); });
+    if (fresh.length) try { localStorage.setItem(key, JSON.stringify(d.changes.map(function (c) { return c.id; }))); } catch (e) {}
+  }
+  function render(d) {
+    view = d; shellData(d);
+    var o = d.order, s = d.summary;
+    document.title = 'Bottomline: ' + o.id + ', ' + o.customer.name;
+    $('crumb-customer').textContent = o.customer.name; $('crumb-customer').href = o.customer.href; $('crumb').textContent = o.id;
+    $('title').textContent = o.id + ' · ' + o.title; $('type').textContent = o.type_label; $('status').textContent = o.status === 'active' ? 'Active' : o.status;
+    setHTML($('tiles'),
+      tile('Transaction price', esc(money(s.tp_cents)), o.tp_was_cents != null ? '<s>' + esc(money(o.tp_was_cents)) + '</s> before agent changes' : 'Fixed consideration') +
+      tile('Billed to date', esc(money(s.billed_cents)), esc(money(s.unbilled_cents)) + ' still to bill') +
+      tile('Revenue recognized', esc(money(s.recognized_cents)), Math.round(s.tp_cents ? s.recognized_cents / s.tp_cents * 100 : 0) + '% of the transaction price') +
+      tile(s.deferred_cents < 0 ? 'Contract asset' : 'Deferred revenue', esc(money(Math.abs(s.deferred_cents))), s.deferred_cents < 0 ? 'Recognized ahead of billing' : 'Contract liability') +
+      tile('Open AR', '<span style="color: ' + (s.overdue_cents ? '#C2410C' : 'inherit') + '">' + esc(money(s.open_ar_cents)) + '</span>', s.overdue_cents ? esc(money(s.overdue_cents)) + ' overdue' : 'Nothing overdue'));
+    setHTML($('facts'),
+      fact('Customer', '<a href="' + esc(o.customer.href) + '" style="text-decoration: none; font-weight: 600">' + esc(o.customer.name) + '</a>' + (o.customer.tier ? ' <span class="tier" style="width: 18px; height: 18px; font-size: 11px">' + esc(o.customer.tier) + '</span>' : '')) +
+      fact('Supplier', esc(o.seller)) +
+      fact('Signed', esc(o.signed_label) + '<span class="sub">' + esc(o.customer_signatory || '') + '</span><span class="sub">' + esc(o.seller_signatory || '') + '</span>') +
+      fact('Effective date', esc(o.effective_label)) +
+      fact('Term', esc(o.term_label) + '<span class="sub">ends ' + esc(o.end_label) + '</span>') +
+      fact('Contract type', esc(o.type_label)) +
+      fact('Billing frequency', esc(o.billing_label)) +
+      fact('Payment terms', (o.payment_terms_now ? '<s class="old">' + esc(o.payment_terms) + '</s>' + esc(o.payment_terms_now) : esc(o.payment_terms))) +
+      fact('Transaction price', was(o.tp_was_cents) + esc(money(o.tp_cents))) +
+      fact('Variable consideration', '<span style="font-weight: 400">' + esc(o.variable_consideration || 'None') + '</span>', true));
+    var counts = { changes: d.changes.length, invoices: d.invoices.rows.length, pobs: d.pobs.rows.length };
+    setHTML($('tabs'), TABS.map(function (t) { return '<button type="button" role="tab" data-tab="' + t[0] + '" aria-selected="' + (t[0] === tab) + '">' + t[1] + (counts[t[0]] ? '<span class="n">' + counts[t[0]] + '</span>' : '') + '</button>'; }).join(''));
+    setHTML($('panel'), { pobs: pobs, schedule: schedule, checklist: checklist, invoices: invoices, changes: changes }[tab](d));
+    if ($('pdf-frame').getAttribute('src') !== o.pdf_url) { $('pdf-frame').setAttribute('src', o.pdf_url); $('pdf-link').href = o.pdf_url; }
+    announce(d);
+  }
+  $('tabs').addEventListener('click', function (e) { var b = e.target.closest('button[data-tab]'); if (!b) return; tab = b.getAttribute('data-tab'); history.replaceState(null, '', '#' + tab); render(view); });
+  $('panel').addEventListener('mousemove', function (e) { var host = e.target.closest && e.target.closest('[data-chart]'); if (host) tipFor(host, e); });
+  $('panel').addEventListener('mouseleave', function () { Array.prototype.forEach.call(document.querySelectorAll('.tip'), function (t) { t.remove(); }); }, true);
+  $('toggle-pdf').addEventListener('click', function () { var p = $('pdf'); p.hidden = !p.hidden; p.style.display = p.hidden ? 'none' : 'flex'; this.textContent = p.hidden ? 'Show contract' : 'Hide contract'; });
+  function load() { fetch('/api/view/sales-order?id=' + encodeURIComponent(id), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) { if (d.error) throw new Error(d.error); render(d); }).catch(function (e) { $('title').textContent = e.message; }); }
+  load(); setInterval(load, 4000);
+})();
+</script>
+</body>
+</html>

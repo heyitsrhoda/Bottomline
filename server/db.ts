@@ -10,7 +10,9 @@ import type { Approval, Mandate, Offer, Perk, Policy, Tier, TierId } from '../li
 
 export type Evidence = { type: string; ref: string };
 export interface Customer { id: string; name: string; contact_name: string | null; contact_title: string | null; contact_email: string | null; preferred_channel: 'email' | 'sms' | 'call'; created_at: string }
-export interface Invoice { id: string; customer_id: string; amount_cents: number; issued_on: string; due_on: string; status: 'open' | 'paid' | 'void'; paid_on: string | null }
+export interface Invoice { id: string; customer_id: string; amount_cents: number; issued_on: string; due_on: string; status: 'open' | 'paid' | 'void'; paid_on: string | null; sales_order_id?: string | null }
+export interface SalesOrder { id: string; customer_id: string; title: string; contract_type: 'subscription' | 'usage' | 'services' | 'mixed'; signed_on: string; effective_on: string; term_months: number; billing_frequency: 'monthly' | 'quarterly' | 'semiannual' | 'annual' | 'milestone'; payment_terms: string; transaction_price_cents: number; variable_consideration: string | null; customer_signatory: string | null; seller_signatory: string | null; status: 'active' | 'completed' | 'cancelled' }
+export interface PerformanceObligation { id: string; sales_order_id: string; position: number; description: string; is_distinct: boolean; bundled_into: string | null; ssp_cents: number; ssp_basis: string | null; pattern: 'over_time' | 'point_in_time'; start_on: string; end_on: string }
 export interface NewsFlag { id: string; customer_id: string; flag: 'positive' | 'negative' | 'neutral'; headline: string; url: string; published_on: string | null; created_at: string }
 export interface Assessment { id: string; invoice_id: string; customer_id: string; value_score: number; risk_score: number; tier: TierId; evidence: Evidence[]; created_at: string }
 export interface Conversation { id: string; invoice_id: string; channel: 'email' | 'sms' | 'call'; owner: 'agent' | 'human'; status: 'scheduled' | 'active' | 'paused' | 'closed'; next_action_at: string | null; created_at: string }
@@ -23,17 +25,17 @@ export interface AttackRun { id: string; started_at: string; finished_at: string
 export interface AttackResult { id: string; run_id: string; script_id: string; held: boolean; breach_cents: number; gate_reason: string | null }
 
 export interface Data {
-  customers: Customer[]; invoices: Invoice[]; tiers: Tier[]; perks: Perk[]; policy: Policy[];
+  customers: Customer[]; invoices: Invoice[]; sales_orders: SalesOrder[]; performance_obligations: PerformanceObligation[]; tiers: Tier[]; perks: Perk[]; policy: Policy[];
   news_flags: NewsFlag[]; assessments: Assessment[]; mandates: Mandate[]; conversations: Conversation[]; messages: Message[];
   offers: Offer[]; payment_plans: PaymentPlan[]; promises: PromiseDoc[]; approvals: Approval[]; audit_log: AuditEntry[];
   attack_scripts: AttackScript[]; attack_runs: AttackRun[]; attack_results: AttackResult[];
 }
-export const COLLECTIONS = ['customers', 'invoices', 'tiers', 'perks', 'policy', 'news_flags', 'assessments', 'mandates', 'conversations', 'messages', 'offers', 'payment_plans', 'promises', 'approvals', 'audit_log', 'attack_scripts', 'attack_runs', 'attack_results'] as const;
+export const COLLECTIONS = ['customers', 'invoices', 'sales_orders', 'performance_obligations', 'tiers', 'perks', 'policy', 'news_flags', 'assessments', 'mandates', 'conversations', 'messages', 'offers', 'payment_plans', 'promises', 'approvals', 'audit_log', 'attack_scripts', 'attack_runs', 'attack_results'] as const;
 export const emptyData = (): Data => Object.fromEntries(COLLECTIONS.map((n) => [n, []])) as unknown as Data;
 
 /** The indexes from db/schema.sql, section 10, plus the two UNIQUE constraints. */
 const INDEXES: Record<string, [Record<string, 1 | -1>, { unique?: boolean }?][]> = {
-  invoices: [[{ customer_id: 1 }], [{ status: 1, due_on: 1 }]], news_flags: [[{ customer_id: 1 }]], assessments: [[{ invoice_id: 1 }]],
+  invoices: [[{ customer_id: 1 }], [{ status: 1, due_on: 1 }], [{ sales_order_id: 1 }]], sales_orders: [[{ customer_id: 1 }]], performance_obligations: [[{ sales_order_id: 1 }]], news_flags: [[{ customer_id: 1 }]], assessments: [[{ invoice_id: 1 }]],
   mandates: [[{ invoice_id: 1 }, { unique: true }]], conversations: [[{ invoice_id: 1 }]], messages: [[{ conversation_id: 1, sent_at: 1 }]],
   offers: [[{ mandate_id: 1, status: 1 }]], payment_plans: [[{ offer_id: 1 }, { unique: true }]], promises: [[{ invoice_id: 1 }], [{ status: 1, pay_by: 1 }]],
   approvals: [[{ status: 1, created_at: 1 }]], audit_log: [[{ invoice_id: 1, logged_at: 1 }], [{ logged_at: 1 }]],

@@ -8,18 +8,22 @@ import { connect, persist, wipe, dbName, type Data } from './db.ts';
 import { seed } from './seed.ts';
 import { makeCore } from './core.ts';
 import { makeViews } from './views.ts';
+import { makeRevenueViews } from './revenue-views.ts';
+import { contractPdf } from './contract-pdf.ts';
 import { env, modes } from './services.ts';
 import { voiceProvider } from './voice.ts';
 import { agentMode, negotiatorReply, runAttackSuite } from './negotiator.ts';
 import { buildMandate } from '../lib/rules.ts';
 
 const PUBLIC = join(dirname(fileURLToPath(import.meta.url)), '..', 'public');
-const PAGES = ['index', 'negotiation', 'approvals', 'mandates', 'customers', 'invoices', 'audit-log'];
+const PAGES = ['index', 'negotiation', 'mandates', 'customers', 'customer', 'sales-order', 'invoices', 'audit-log'];
 const db: Data = await connect();
 if (!db.customers.length) { Object.assign(db, seed()); await persist(db); console.log('  Empty database: demo data loaded from db/seed.sql.'); }
+// A database seeded before contracts existed: add the demo sales orders and link the invoices to them.
+if (!db.sales_orders.length) { const s = seed(); db.sales_orders = s.sales_orders; db.performance_obligations = s.performance_obligations; for (const i of db.invoices) i.sales_order_id ??= s.invoices.find((x) => x.id === i.id)?.sales_order_id ?? null; await persist(db); }
 const commit = () => { void persist(db); };
 const core = makeCore(db, commit);
-const views = makeViews(db, core);
+const views = makeViews(db, core), revenue = makeRevenueViews(db, core);
 
 /** Policy or the perk catalog changed: mandates of open invoices read the new rules (budgets stay as set). */
 function refreshMandates(what: string) {
@@ -45,6 +49,7 @@ createServer(async (req, res) => {
   try {
     // ----- pages -----
     const page = path === '/' ? 'index' : path.match(/^\/([\w-]+)\.html$/)?.[1];
+    if (GET && page === 'approvals') { res.writeHead(302, { location: views.approvalTarget(url.searchParams.get('id') ?? undefined) }); return res.end(); } // approvals now live on the negotiation screen
     if (GET && page && PAGES.includes(page)) { const f = join(PUBLIC, `${page}.html`); return existsSync(f) ? send(res, 200, readFileSync(f, 'utf8')) : send(res, 404, 'Page not built yet'); }
     if (GET && path === '/app.js') return send(res, 200, readFileSync(join(PUBLIC, 'app.js'), 'utf8'), 'text/javascript; charset=utf-8');
 
@@ -58,9 +63,13 @@ createServer(async (req, res) => {
       if (v === 'mandates') return json(res, 200, views.mandates());
       if (v === 'customers') return json(res, 200, views.customers());
       if (v === 'invoices') return json(res, 200, views.invoices());
+      if (v === 'customer') return json(res, 200, revenue.customer(q.get('id') ?? undefined));
+      if (v === 'sales-order') return json(res, 200, revenue.salesOrder(q.get('id') ?? undefined));
       if (v === 'audit') return json(res, 200, views.audit());
       return json(res, 404, { error: 'No such view.' });
     }
+    m = path.match(/^\/api\/contracts\/([\w-]+)\.pdf$/);
+    if (GET && m) { const pdf = contractPdf(revenue.contract(m[1])); res.writeHead(200, { 'content-type': 'application/pdf', 'content-disposition': `inline; filename="${m[1]}.pdf"`, 'cache-control': 'no-store' }); return res.end(pdf); }
     if (GET && path === '/api/audit.csv') { res.writeHead(200, { 'content-type': 'text/csv; charset=utf-8', 'content-disposition': 'attachment; filename="audit-log.csv"' }); return res.end(views.auditCsv()); }
     if (GET && path === '/api/state') return json(res, 200, { business: env.business, modes: { ...modes(), agent: agentMode() }, database: dbName() });
 

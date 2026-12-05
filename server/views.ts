@@ -27,7 +27,7 @@ export function makeViews(db: Data, core: Core) {
     const approval = m ? openApprovals().find((a) => a.mandate_id === m.id) : undefined;
     const promise = db.promises.filter((p) => p.invoice_id === inv.id && p.status === 'open').sort((a, b) => b.recorded_at.localeCompare(a.recorded_at))[0];
     const lastMsg = c ? db.messages.filter((x) => x.conversation_id === c.id).sort((a, b) => a.sent_at.localeCompare(b.sent_at)).at(-1) : undefined;
-    const href = approval ? `approvals.html?id=${approval.id}` : `negotiation.html?invoice=${inv.id}`;
+    const href = `negotiation.html?invoice=${inv.id}`;
     const owner = approval || c?.owner === 'human' ? 'You' : 'Bottomline';
     const last_contact = lastMsg ? lastMsg.sent_at : c && c.status !== 'scheduled' ? c.created_at : null;
     if (inv.status === 'paid') return { status: 'Paid', next: `Paid ${dayLabel(inv.paid_on!)}`, owner, href, promise, approval, last_contact };
@@ -52,7 +52,7 @@ export function makeViews(db: Data, core: Core) {
       ...base(),
       stats: { overdue_cents: sum(overdue()), overdue_count: rows.length, promised_cents: sum(promises), promises_count: promises.length, perks_committed_cents: budgets.reduce((s, b) => s + b.committed_cents, 0), perks_budget_cents: budgets.reduce((s, b) => s + b.budget_cents, 0), waiting_count: openApprovals().length },
       aging: [{ label: '1–30 days', cents: bucket(1, 30) }, { label: '31–60 days', cents: bucket(31, 60) }, { label: '61–90 days', cents: bucket(61, 90) }, { label: '90+ days', cents: bucket(91, 1e9) }],
-      waiting: openApprovals().map((a) => { const m = db.mandates.find((x) => x.id === a.mandate_id)!; return { approval_id: a.id, customer: core.customer(core.invoice(m.invoice_id).customer_id).name, reason_label: approvalLabel(a), href: `approvals.html?id=${a.id}` }; }),
+      waiting: openApprovals().map((a) => { const m = db.mandates.find((x) => x.id === a.mandate_id)!; return { approval_id: a.id, customer: core.customer(core.invoice(m.invoice_id).customer_id).name, reason_label: approvalLabel(a), href: `negotiation.html?invoice=${m.invoice_id}` }; }),
       counts: { all: rows.length, needs_human: count('Needs human'), promised: count('Promised'), negotiating: count('Negotiating'), scheduled: count('Scheduled'), paused: count('Paused') },
       rows,
     };
@@ -157,7 +157,7 @@ export function makeViews(db: Data, core: Core) {
       const ps = db.promises.filter((p) => invs.some((i) => i.id === p.invoice_id)), kept = ps.filter((p) => p.status === 'kept').length, broken = ps.filter((p) => p.status === 'broken').length;
       const st = od.map(standing), top = st.find((s) => s.status === 'Needs human') ?? st[0];
       const last = st.map((s) => s.last_contact).filter(Boolean).sort().at(-1);
-      return { id: c.id, name: c.name, tier: a?.tier ?? null, value_score: a?.value_score ?? null, risk_score: a?.risk_score ?? null, overdue_cents: sum(od), promises_label: kept + broken ? [kept ? `${kept} kept` : '', broken ? `${broken} broken` : ''].filter(Boolean).join(', ') : 'None', last_contact: last ? relDay(last) : 'None yet', status: top?.status ?? 'Up to date', href: top?.href ?? '#' };
+      return { id: c.id, name: c.name, tier: a?.tier ?? null, value_score: a?.value_score ?? null, risk_score: a?.risk_score ?? null, overdue_cents: sum(od), promises_label: kept + broken ? [kept ? `${kept} kept` : '', broken ? `${broken} broken` : ''].filter(Boolean).join(', ') : 'None', last_contact: last ? relDay(last) : 'None yet', status: top?.status ?? 'Up to date', href: `customer.html?id=${encodeURIComponent(c.id)}` };
     }).sort((a, b) => (a.tier ?? 'Z').localeCompare(b.tier ?? 'Z') || (b.value_score ?? 0) - (a.value_score ?? 0));
     const tier = (t: string) => rows.filter((r) => r.tier === t).length;
     return { ...base(), counts: { all: rows.length, A: tier('A'), B: tier('B'), C: tier('C'), D: tier('D') }, rows };
@@ -177,7 +177,7 @@ export function makeViews(db: Data, core: Core) {
   function audit() {
     const rows = [...db.audit_log].sort((a, b) => b.logged_at.localeCompare(a.logged_at)).slice(0, 500).map((e) => {
       const inv = e.invoice_id ? db.invoices.find((i) => i.id === e.invoice_id) : undefined;
-      const evidence = e.evidence.filter((x) => x.type !== 'offer' && x.type !== 'promises').map((x) => x.type === 'approval' ? { label: 'Approval', href: `approvals.html?id=${x.ref}` } : x.type === 'mandate' ? { label: 'mandate.json', href: `negotiation.html?invoice=${e.invoice_id}` } : x.type === 'message' ? { label: 'Message', href: `negotiation.html?invoice=${e.invoice_id}` } : x.type === 'tier' ? { label: 'Tier rates', href: 'mandates.html' } : x.type === 'news' ? { label: 'News', href: db.news_flags.find((n) => n.id === x.ref)?.url ?? '#' } : { label: x.ref, href: e.invoice_id ? `negotiation.html?invoice=${e.invoice_id}` : '#' });
+      const evidence = e.evidence.filter((x) => x.type !== 'offer' && x.type !== 'promises').map((x) => x.type === 'approval' ? { label: 'Approval', href: `negotiation.html?invoice=${e.invoice_id}` } : x.type === 'mandate' ? { label: 'mandate.json', href: `negotiation.html?invoice=${e.invoice_id}` } : x.type === 'message' ? { label: 'Message', href: `negotiation.html?invoice=${e.invoice_id}` } : x.type === 'tier' ? { label: 'Tier rates', href: 'mandates.html' } : x.type === 'news' ? { label: 'News', href: db.news_flags.find((n) => n.id === x.ref)?.url ?? '#' } : { label: x.ref, href: e.invoice_id ? `negotiation.html?invoice=${e.invoice_id}` : '#' });
       const tags = [e.source === 'gate' ? 'gate' : '', e.result === 'rejected' ? 'rejected' : '', /promise/.test(e.action) ? 'promises' : '', e.result === 'handed_off' || e.action === 'decide_approval' ? 'handoffs' : ''].filter(Boolean);
       return { id: e.id, logged_at: e.logged_at, time_label: timeLabel(e.logged_at), customer: inv ? core.customer(inv.customer_id).name : '—', invoice_id: e.invoice_id, source: e.source, source_label: words(e.source), action_label: gateCall(e, false), result: e.result, result_label: resultLabel(e.result), detail: dot(e.reason), evidence, tags };
     });
@@ -188,5 +188,12 @@ export function makeViews(db: Data, core: Core) {
     return ['logged_at,invoice_id,source,action,args,result,reason,evidence', ...[...db.audit_log].sort((a, b) => a.logged_at.localeCompare(b.logged_at)).map((e) => [e.logged_at, e.invoice_id, e.source, e.action, JSON.stringify(e.args), e.result, e.reason, JSON.stringify(e.evidence)].map(q).join(','))].join('\n');
   }
 
-  return { worklist, negotiation, approvals, mandates, customers, invoices, audit, auditCsv };
+  /** The negotiation screen also carries the decision that is waiting on a person for this invoice, if there is one. */
+  function negotiationWithApproval(invoiceId?: string) {
+    const v: any = negotiation(invoiceId), m = v?.invoice?.id ? core.mandateOf(v.invoice.id) : undefined, a = m ? openApprovals().find((x) => x.mandate_id === m.id) : undefined;
+    return { ...v, approval: a ? approvals(a.id).selected : null };
+  }
+  /** Old approvals links land on the negotiation that is waiting. */
+  const approvalTarget = (id?: string) => { const a = openApprovals().find((x) => x.id === id) ?? db.approvals.find((x) => x.id === id) ?? openApprovals()[0], m = a ? db.mandates.find((x) => x.id === a.mandate_id) : undefined; return m ? `/negotiation.html?invoice=${encodeURIComponent(m.invoice_id)}` : '/'; };
+  return { worklist, negotiation: negotiationWithApproval, approvalTarget, approvals, mandates, customers, invoices, audit, auditCsv };
 }

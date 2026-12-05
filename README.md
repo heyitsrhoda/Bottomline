@@ -88,13 +88,12 @@ No real customer is ever contacted: email goes only to `DEMO_CLIENT_EMAIL`, call
 
 ## Screens
 
-`public/` holds the seven screens from `frontend-design/`, with the same markup and styles, rendering `GET /api/view/...` instead of fixed numbers.
+`public/` holds the screens from `frontend-design/` (approvals are decided on the negotiation screen; `approvals.html` redirects there), with the same markup and styles, rendering `GET /api/view/...` instead of fixed numbers.
 
 | Page | View | What you can do |
 |---|---|---|
 | `/` (`index.html`) Worklist | `/api/view/worklist` | Filter, sort, search |
-| `negotiation.html?invoice=INV-2041` | `/api/view/negotiation?invoice=` | Pause, take over, and **play the customer**: type a customer message and the reference agent answers through the gate |
-| `approvals.html?id=` | `/api/view/approvals?id=` | Approve, decline or take over, with a reason |
+| `negotiation.html?invoice=INV-2041` | `/api/view/negotiation?invoice=` | Pause, take over, decide what is waiting on you (approve, decline or take over, with a reason: the card appears when the gate refused something the customer insists on), and **play the customer**: type a customer message and the reference agent answers through the gate |
 | `mandates.html` | `/api/view/mandates` | Add a perk, set payment-plan limits (click the values), add an attack script, run the suite |
 | `customers.html` | `/api/view/customers` | Filter by tier, sort, search |
 | `invoices.html` | `/api/view/invoices` | Filter, sort, search; click an open invoice's status to mark it paid |
@@ -109,6 +108,16 @@ No real customer is ever contacted: email goes only to `DEMO_CLIENT_EMAIL`, call
 - The instructions are a fixed, cached system prompt. The brief (invoice, mandate, perks with their worth to the customer, offers so far, promises, Cognee memory) is rebuilt every turn.
 - **Attack suite.** `POST /api/attacks/run` first runs the worst case in code (assume the agent gives in completely). With Claude connected it then says each script to the real agent in a sandbox: an invented $40,000 invoice with a top-tier mandate, nothing saved. A script is held only if both held.
 - `tests/negotiator.test.ts` drives the agent with stand-in models, including one that asks the gate for everything a con artist could want.
+
+## Customer revenue view
+
+Customers → `customer.html?id=` (total contract value, open AR, overdue, deferred revenue, tier, and the customer's sales orders) → `sales-order.html?id=` (contract details, the contract PDF, and five tabs: performance obligations, revenue schedule, ASC 606 checklist, invoices and collections, agent changes).
+
+- **Data.** `sales_orders` and `performance_obligations` (`db/schema.sql`, section 1b); every invoice has a `sales_order_id`.
+- **Math** (`lib/revenue.ts`, pure, tested in `tests/revenue.test.ts`): relative standalone-selling-price allocation to the cent, straight-line recognition by day for over-time obligations, recognition on the transfer date for point-in-time ones, and the roll-forward opening + billed − recognized = closing.
+- **Agent changes.** Nothing is stored: when a customer accepts a perk the gate approved (an offer becomes `committed`), the order's figures are recomputed from it, and they revert if the offer is withdrawn. Platform credits are treated as consideration payable to the customer (transaction price reduced, cumulative catch-up); priority support as an added obligation (prospective re-allocation); Net-60 as a change in payment terms with no revenue effect. Changed values show the old value struck through, and each change lists its reason, the gate check that allowed it and a draft journal entry.
+- **Drafts.** The accounting treatment and journal entries are labelled as drafts for an accountant to review. How a credit is treated depends on the contract.
+- The contract PDF is generated from the order by `server/contract-pdf.ts` (`GET /api/contracts/:id.pdf`).
 
 ## Conversation API: the plug point for the AI agent and voice
 

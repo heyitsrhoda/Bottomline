@@ -13,6 +13,7 @@ const JSON_COLUMNS = new Set(['required_conditions', 'banned_actions', 'evidence
 const DEFAULTS: Record<string, Record<string, unknown>> = {
   customers: { preferred_channel: 'email', created_at: '2026-09-01 09:00:00' },
   perks: { active: true },
+  sales_orders: { status: 'active' },
   policy: { updated_at: '2026-12-01 09:00:00' },
   news_flags: { created_at: '2026-12-05 10:00:00' },
   promises: { resolved_at: null, memory_synced_at: null },

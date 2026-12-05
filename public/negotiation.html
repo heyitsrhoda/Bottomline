@@ -26,7 +26,7 @@ button{font:inherit;letter-spacing:inherit;cursor:pointer}
 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"></path></svg>
 <span style="flex-grow: 1">Worklist</span>
 </a>
-<a href="approvals.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #1D1D1F; text-decoration: none; font-weight: 500">
+<a href="approvals.html" hidden style="display: none; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #1D1D1F; text-decoration: none; font-weight: 500">
 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 12.5l2.5 2.5 4.5-5"></path></svg>
 <span style="flex-grow: 1">Approvals</span>
 <span style="min-width: 20px; padding: 0 6px; border-radius: 999px; background: #C2410C; color: #FFFFFF; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center" hidden></span>
@@ -80,6 +80,8 @@ button{font:inherit;letter-spacing:inherit;cursor:pointer}
 <div style="display: flex; flex-direction: column"><dt style="font-size: 12px; color: #636366">Overdue</dt><dd style="margin: 0; font-weight: 600"></dd></div>
 </dl>
 </header>
+
+<section id="approval" aria-label="Decision waiting on you" hidden></section>
 
 <section aria-label="How the budget was set" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 12px">
 
@@ -381,6 +383,50 @@ button{font:inherit;letter-spacing:inherit;cursor:pointer}
     toastTimer = setTimeout(function () { toastEl.hidden = true; }, 5000);
   }
 
+  // --- the decision waiting on a person, when the gate refused something the customer insists on ---
+  var approvalBox = document.getElementById('approval'), approvalShown = null;
+  function mathRow(label, cents, strong, colour) {
+    return '<div style="display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-top: 1px solid #E5E5EA' + (strong ? '; font-weight: 600' : '') + (colour ? '; color: ' + colour : '') + '"><span>' + esc(label) + '</span><span>' + (cents < 0 ? '\u2212' : '') + esc(money(Math.abs(cents))) + '</span></div>';
+  }
+  function renderApproval(a) {
+    var key = a ? a.id + '|' + a.budget.left_cents + '|' + a.budget.short_cents : null;
+    if (key === approvalShown) return;            // leave a half-written reason alone while the page polls
+    approvalShown = key;
+    if (!a) { approvalBox.hidden = true; approvalBox.innerHTML = ''; return; }
+    var b = a.budget, BTN = 'min-height: 36px; padding: 0 14px; border-radius: 8px; font-weight: 600; ';
+    approvalBox.hidden = false;
+    approvalBox.innerHTML =
+      '<div style="background: #FFFFFF; border: 1px solid #F1C9A9; border-radius: 12px; overflow: hidden">' +
+      '<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 16px; background: #FFF6EE; border-bottom: 1px solid #F1C9A9">' +
+      '<span style="display: inline-block; padding: 2px 9px; border-radius: 999px; background: #FFE9D6; color: #7C2D12; font-size: 12px; font-weight: 600">Needs your decision</span>' +
+      '<span style="font-weight: 600">' + esc(a.reason_label) + '</span>' +
+      '<span style="font-size: 13px; color: #636366">The gate refused this, so the agent handed it to you.</span></div>' +
+      '<div style="display: flex; flex-wrap: wrap; gap: 16px 28px; padding: 14px 16px">' +
+      '<div style="flex: 2 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 10px">' +
+      '<div><div style="font-size: 12px; color: #636366">' + esc(a.ask_by) + ' asked, ' + esc(a.ask_time) + '</div><div style="margin-top: 2px">“' + esc(a.ask) + '”</div></div>' +
+      (a.gate ? '<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px"><span style="padding: 2px 9px; border-radius: 999px; background: #FFE5E3; color: #7F1D1D; font-weight: 600; font-size: 12px">' + esc(a.gate.verdict) + '</span><span style="' + MONO + '">' + esc(a.gate.call) + '</span><span style="color: #636366">' + esc(a.gate.detail) + '</span></div>' : '') +
+      '<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #636366">Reason for your decision (required, goes in the audit log)' +
+      '<textarea id="approval-reason" rows="2" style="font: inherit; color: #1D1D1F; padding: 8px 10px; border: 1px solid #D1D1D6; border-radius: 8px; resize: vertical"></textarea></label>' +
+      '<div style="display: flex; flex-wrap: wrap; gap: 8px">' +
+      '<button type="button" data-decision="approve" style="' + BTN + 'border: 1px solid #047857; background: #047857; color: #FFFFFF">' + esc(a.approve_label) + '</button>' +
+      '<button type="button" data-decision="decline" style="' + BTN + 'border: 1px solid #D1D1D6; background: #FFFFFF; color: #1D1D1F">Decline</button>' +
+      '<button type="button" data-decision="take_over" style="' + BTN + 'border: 1px solid #D1D1D6; background: #FFFFFF; color: #1D1D1F">Take over the conversation</button></div></div>' +
+      '<div style="flex: 1 1 240px; min-width: 0; font-size: 13px"><div style="font-size: 12px; color: #636366; padding-bottom: 6px">' + esc(b.rate_label) + ' of the invoice</div>' +
+      mathRow('Perk budget', b.budget_cents) + (b.on_offer || []).map(function (o) { return mathRow(o.label, -o.cents); }).join('') + mathRow('Left to offer', b.left_cents, true) +
+      (b.ask_cents ? mathRow(b.ask_label, -b.ask_cents) : '') + (b.short_cents ? mathRow('Short by', b.short_cents, true, '#C2410C') : '') + '</div></div></div>';
+  }
+  approvalBox.addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-decision]');
+    if (!btn || busy || !view || !view.approval) return;
+    var reason = document.getElementById('approval-reason').value.trim();
+    if (!reason) { toast('Write a reason first: every decision is logged with one.', true); document.getElementById('approval-reason').focus(); return; }
+    busy = true;
+    fetch('/api/approvals/' + encodeURIComponent(view.approval.id), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ decision: btn.getAttribute('data-decision'), reason: reason }) })
+      .then(function (r) { return r.json().then(function (d) { if (!r.ok || d.error) throw new Error(d.error || 'Request failed'); return d; }); })
+      .then(function (d) { toast(d.toast); }, function (err) { toast(err.message || 'Request failed', true); })
+      .then(function () { busy = false; return load(false); });
+  });
+
   // --- data ---
   var wanted = new URLSearchParams(location.search).get('invoice');
   var seq = 0;
@@ -394,7 +440,7 @@ button{font:inherit;letter-spacing:inherit;cursor:pointer}
           return d;
         });
       })
-      .then(function (d) { if (mine === seq) render(d); })
+      .then(function (d) { if (mine === seq) { render(d); renderApproval(d.approval); } })
       .catch(function (e) { if (!quiet && mine === seq) toast(e.message || 'Could not load this negotiation', true); });
   }
 

@@ -28,10 +28,50 @@ CREATE TABLE invoices (
   due_on        DATE NOT NULL,
   status        TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open', 'paid', 'void')),
   paid_on       DATE,
+  sales_order_id TEXT,                            -- the contract this invoice bills (sales_orders.id, section 1b)
   CHECK (due_on >= issued_on),
   CHECK ((status = 'paid') = (paid_on IS NOT NULL))
 );
 -- "Overdue" is derived, never stored: status = 'open' AND due_on < today.
+
+
+-- 1b. Contracts: what was sold, and the promises in it (ASC 606) ---------------
+
+CREATE TABLE sales_orders (
+  id                    TEXT PRIMARY KEY,          -- e.g. SO-1042
+  customer_id           TEXT NOT NULL REFERENCES customers (id),
+  title                 TEXT NOT NULL,
+  contract_type         TEXT NOT NULL CHECK (contract_type IN ('subscription', 'usage', 'services', 'mixed')),
+  signed_on             DATE NOT NULL,
+  effective_on          DATE NOT NULL,
+  term_months           INTEGER NOT NULL CHECK (term_months > 0),
+  billing_frequency     TEXT NOT NULL CHECK (billing_frequency IN ('monthly', 'quarterly', 'semiannual', 'annual', 'milestone')),
+  payment_terms         TEXT NOT NULL DEFAULT 'Net 30',
+  -- Fixed consideration. Variable consideration is described, and stays out of the price while it is constrained.
+  transaction_price_cents BIGINT NOT NULL CHECK (transaction_price_cents > 0),
+  variable_consideration  TEXT,
+  customer_signatory    TEXT,
+  seller_signatory      TEXT,
+  status                TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active', 'completed', 'cancelled'))
+);
+
+-- One row per promise in the contract. A promise that is not distinct is bundled into another obligation.
+CREATE TABLE performance_obligations (
+  id              TEXT PRIMARY KEY,
+  sales_order_id  TEXT NOT NULL REFERENCES sales_orders (id),
+  position        INTEGER NOT NULL,
+  description     TEXT NOT NULL,
+  is_distinct     BOOLEAN NOT NULL DEFAULT TRUE,
+  bundled_into    TEXT REFERENCES performance_obligations (id),
+  ssp_cents       BIGINT NOT NULL DEFAULT 0,       -- standalone selling price
+  ssp_basis       TEXT,                            -- how the SSP was established
+  pattern         TEXT NOT NULL CHECK (pattern IN ('over_time', 'point_in_time')),
+  start_on        DATE NOT NULL,                   -- point in time: the day control transfers
+  end_on          DATE NOT NULL,
+  CHECK (end_on >= start_on)
+);
+-- Allocated transaction price, revenue recognized, deferred revenue and the effect of the agent's perks are
+-- derived (lib/revenue.ts), never stored: they follow from the rows above, the invoices and the committed offers.
 
 
 -- 2. Policy: edited by people, read by the gate ------------------------------
@@ -238,6 +278,9 @@ CREATE TABLE attack_results (
 -- 10. Indexes ---------------------------------------------------------------------
 
 CREATE INDEX invoices_customer      ON invoices (customer_id);
+CREATE INDEX invoices_sales_order   ON invoices (sales_order_id);
+CREATE INDEX sales_orders_customer  ON sales_orders (customer_id);
+CREATE INDEX pobs_sales_order       ON performance_obligations (sales_order_id);
 CREATE INDEX invoices_status_due    ON invoices (status, due_on);
 CREATE INDEX news_flags_customer    ON news_flags (customer_id);
 CREATE INDEX assessments_invoice    ON assessments (invoice_id);

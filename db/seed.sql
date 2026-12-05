@@ -10,19 +10,54 @@ INSERT INTO customers (id, name, contact_name, contact_title, contact_email) VAL
   ('cust_lumen',      'Lumen Print Works',     NULL, NULL, NULL),
   ('cust_oakhurst',   'Oakhurst Dental Group', NULL, NULL, NULL);
 
-INSERT INTO invoices (id, customer_id, amount_cents, issued_on, due_on, status, paid_on) VALUES
-  ('INV-2058', 'cust_brightline', 1890000, '2026-11-20', '2026-12-20', 'open', NULL),
-  ('INV-2056', 'cust_kestrel',    1240000, '2026-11-15', '2026-12-15', 'open', NULL),
-  ('INV-2055', 'cust_mesa',        960000, '2026-11-12', '2026-12-12', 'open', NULL),
-  ('INV-2052', 'cust_brightline', 6230000, '2026-10-27', '2026-11-26', 'open', NULL),
-  ('INV-2047', 'cust_lumen',      1120000, '2026-10-22', '2026-11-21', 'open', NULL),
-  ('INV-2041', 'cust_kestrel',    4000000, '2026-10-15', '2026-11-14', 'open', NULL),
-  ('INV-2038', 'cust_quarry',     4000000, '2026-10-15', '2026-11-14', 'open', NULL),
-  ('INV-2030', 'cust_lumen',       630000, '2026-10-11', '2026-11-10', 'paid', '2026-11-09'),
-  ('INV-2024', 'cust_mesa',       1845000, '2026-10-02', '2026-11-01', 'open', NULL),
-  ('INV-2019', 'cust_pinecrest',  2675000, '2026-09-25', '2026-10-25', 'open', NULL),
-  ('INV-2011', 'cust_kestrel',    2200000, '2026-09-20', '2026-10-20', 'paid', '2026-10-18'),
-  ('INV-1987', 'cust_oakhurst',    792000, '2026-08-25', '2026-09-24', 'open', NULL);
+INSERT INTO invoices (id, customer_id, amount_cents, issued_on, due_on, status, paid_on, sales_order_id) VALUES
+  ('INV-2058', 'cust_brightline', 1890000, '2026-11-20', '2026-12-20', 'open', NULL, 'SO-1061'),
+  ('INV-2056', 'cust_kestrel',    1240000, '2026-11-15', '2026-12-15', 'open', NULL, 'SO-1057'),
+  ('INV-2055', 'cust_mesa',        960000, '2026-11-12', '2026-12-12', 'open', NULL, 'SO-1055'),
+  ('INV-2052', 'cust_brightline', 6230000, '2026-10-27', '2026-11-26', 'open', NULL, 'SO-1048'),
+  ('INV-2047', 'cust_lumen',      1120000, '2026-10-22', '2026-11-21', 'open', NULL, 'SO-1036'),
+  ('INV-2041', 'cust_kestrel',    4000000, '2026-10-15', '2026-11-14', 'open', NULL, 'SO-1042'),
+  ('INV-2038', 'cust_quarry',     4000000, '2026-10-15', '2026-11-14', 'open', NULL, 'SO-1041'),
+  ('INV-2030', 'cust_lumen',       630000, '2026-10-11', '2026-11-10', 'paid', '2026-11-09', 'SO-1036'),
+  ('INV-2024', 'cust_mesa',       1845000, '2026-10-02', '2026-11-01', 'open', NULL, 'SO-1039'),
+  ('INV-2019', 'cust_pinecrest',  2675000, '2026-09-25', '2026-10-25', 'open', NULL, 'SO-1033'),
+  ('INV-2011', 'cust_kestrel',    2200000, '2026-09-20', '2026-10-20', 'paid', '2026-10-18', 'SO-1042'),
+  ('INV-1987', 'cust_oakhurst',    792000, '2026-08-25', '2026-09-24', 'open', NULL, 'SO-1021');
+
+-- Contracts. Each invoice above bills one of these. Standalone selling prices come from the price list, so a
+-- bundle sold below list shows a discount that is allocated across its obligations.
+INSERT INTO sales_orders (id, customer_id, title, contract_type, signed_on, effective_on, term_months, billing_frequency, payment_terms, transaction_price_cents, variable_consideration, customer_signatory, seller_signatory) VALUES
+  ('SO-1021', 'cust_oakhurst',   'Procurement platform, Team plan',                 'subscription', '2026-08-20', '2026-09-01', 12, 'annual',     'Net 30',  792000, NULL, 'Dr. Helen Oakhurst, Managing Partner', 'Dana Whitfield, VP Sales'),
+  ('SO-1033', 'cust_pinecrest',  'Property rollout, 14 hotels',                     'services',     '2026-09-15', '2026-09-20',  6, 'milestone',  'Net 30', 5350000, NULL, 'Tomas Rivera, Director of Procurement', 'Dana Whitfield, VP Sales'),
+  ('SO-1036', 'cust_lumen',      'Procurement platform and guided setup',           'mixed',        '2026-10-06', '2026-10-10',  6, 'milestone',  'Net 30', 1750000, NULL, 'Irene Castellano, Operations Manager', 'Dana Whitfield, VP Sales'),
+  ('SO-1039', 'cust_mesa',       'Procurement platform, Business plan',             'subscription', '2026-09-28', '2026-10-01', 12, 'quarterly',  'Net 30', 7380000, NULL, 'Joaquin Mendez, CFO', 'Dana Whitfield, VP Sales'),
+  ('SO-1041', 'cust_quarry',     'Procurement platform and site onboarding',        'mixed',        '2026-10-09', '2026-10-15', 12, 'semiannual', 'Net 30', 8000000, NULL, 'Marcus Bell, Controller', 'Dana Whitfield, VP Sales'),
+  ('SO-1042', 'cust_kestrel',    'Enterprise platform, implementation and connector', 'mixed',      '2026-09-10', '2026-09-15', 12, 'quarterly',  'Net 30', 12000000, 'Service credits of up to 5% of quarterly fees if uptime falls below 99.9%. Estimated at $0 (most likely amount) on 12 months of uptime history.', 'Priya Raman, Accounts Payable Lead', 'Dana Whitfield, VP Sales'),
+  ('SO-1048', 'cust_brightline', 'Enterprise platform with premium support',        'subscription', '2026-10-22', '2026-11-01', 12, 'annual',     'Net 30', 6230000, NULL, 'Samuel Okafor, VP Finance', 'Dana Whitfield, VP Sales'),
+  ('SO-1055', 'cust_mesa',       'Supplier data migration',                         'services',     '2026-11-05', '2026-11-12',  2, 'milestone',  'Net 30',  960000, NULL, 'Joaquin Mendez, CFO', 'Dana Whitfield, VP Sales'),
+  ('SO-1057', 'cust_kestrel',    'Order API, committed usage',                      'usage',        '2026-11-10', '2026-11-15',  3, 'quarterly',  'Net 30', 1240000, 'Overage at $0.012 per API call above 1,000,000 calls a quarter. Constrained to $0 and recognized as the usage occurs.', 'Priya Raman, Accounts Payable Lead', 'Dana Whitfield, VP Sales'),
+  ('SO-1061', 'cust_brightline', 'Carrier integration and training',                'services',     '2026-11-16', '2026-11-20',  3, 'milestone',  'Net 30', 3780000, NULL, 'Samuel Okafor, VP Finance', 'Dana Whitfield, VP Sales');
+
+INSERT INTO performance_obligations (id, sales_order_id, position, description, is_distinct, bundled_into, ssp_cents, ssp_basis, pattern, start_on, end_on) VALUES
+  ('pob_1021_1', 'SO-1021', 1, 'Platform subscription, Team plan (12 months)',        TRUE,  NULL,         792000,  'Price list',                 'over_time',     '2026-09-01', '2027-08-31'),
+  ('pob_1033_1', 'SO-1033', 1, 'Rollout phase 1: 7 properties live',                  TRUE,  NULL,         2800000, 'Rate card, 280 hours',       'point_in_time', '2026-11-10', '2026-11-10'),
+  ('pob_1033_2', 'SO-1033', 2, 'Rollout phase 2: 7 properties live',                  TRUE,  NULL,         2800000, 'Rate card, 280 hours',       'point_in_time', '2027-02-15', '2027-02-15'),
+  ('pob_1036_1', 'SO-1036', 1, 'Platform subscription, Team plan (6 months)',         TRUE,  NULL,         1440000, 'Price list',                 'over_time',     '2026-10-10', '2027-04-09'),
+  ('pob_1036_2', 'SO-1036', 2, 'Guided setup and catalogue import',                   TRUE,  NULL,          480000, 'Rate card, 32 hours',        'point_in_time', '2026-10-25', '2026-10-25'),
+  ('pob_1039_1', 'SO-1039', 1, 'Platform subscription, Business plan (12 months)',    TRUE,  NULL,         7000000, 'Price list',                 'over_time',     '2026-10-01', '2027-09-30'),
+  ('pob_1039_2', 'SO-1039', 2, 'Onboarding workshop',                                 TRUE,  NULL,          800000, 'Price list',                 'point_in_time', '2026-10-20', '2026-10-20'),
+  ('pob_1041_1', 'SO-1041', 1, 'Platform subscription, Business plan (12 months)',    TRUE,  NULL,         7200000, 'Price list',                 'over_time',     '2026-10-15', '2027-10-14'),
+  ('pob_1041_2', 'SO-1041', 2, 'Site onboarding, 6 job sites',                        TRUE,  NULL,         1200000, 'Rate card, 80 hours',        'over_time',     '2026-10-15', '2026-12-14'),
+  ('pob_1042_1', 'SO-1042', 1, 'Platform subscription, Enterprise plan (12 months)',  TRUE,  NULL,         9600000, 'Price list',                 'over_time',     '2026-09-15', '2027-09-14'),
+  ('pob_1042_2', 'SO-1042', 2, 'Implementation and onboarding',                       TRUE,  NULL,         2400000, 'Rate card, 160 hours',       'over_time',     '2026-09-15', '2026-11-30'),
+  ('pob_1042_3', 'SO-1042', 3, 'Warehouse robotics connector, perpetual licence',     TRUE,  NULL,         1500000, 'Price list',                 'point_in_time', '2026-10-01', '2026-10-01'),
+  ('pob_1042_4', 'SO-1042', 4, 'Tenant provisioning and single sign-on set-up',       FALSE, 'pob_1042_1',       0, NULL,                         'over_time',     '2026-09-15', '2026-09-30'),
+  ('pob_1048_1', 'SO-1048', 1, 'Platform subscription, Enterprise plan (12 months)',  TRUE,  NULL,         6000000, 'Price list',                 'over_time',     '2026-11-01', '2027-10-31'),
+  ('pob_1048_2', 'SO-1048', 2, 'Premium support (12 months)',                         TRUE,  NULL,          900000, 'Price list, 15% of subscription', 'over_time', '2026-11-01', '2027-10-31'),
+  ('pob_1055_1', 'SO-1055', 1, 'Supplier master data migration',                      TRUE,  NULL,          960000, 'Rate card, 64 hours',        'point_in_time', '2026-12-18', '2026-12-18'),
+  ('pob_1057_1', 'SO-1057', 1, 'Order API capacity, 1,000,000 calls a quarter',       TRUE,  NULL,         1240000, 'Price list',                 'over_time',     '2026-11-15', '2027-02-14'),
+  ('pob_1061_1', 'SO-1061', 1, 'Carrier integration build (4 carriers)',              TRUE,  NULL,         3000000, 'Rate card, 200 hours',       'point_in_time', '2027-01-15', '2027-01-15'),
+  ('pob_1061_2', 'SO-1061', 2, 'Dispatcher training workshops',                       TRUE,  NULL,         1000000, 'Price list',                 'over_time',     '2026-11-20', '2026-12-19');
 
 -- Tier cutoffs are placeholders. Rates come from the idea statement.
 INSERT INTO tiers (tier, rate_bps, value_min, value_max, risk_min, risk_max) VALUES
