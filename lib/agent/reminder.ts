@@ -39,7 +39,7 @@ export function buildReminderPrompt(r: ReminderInput): { system: string; user: s
     `Client: ${r.client.name}, contact ${r.client.contactName ?? 'there'}`,
     `Invoice: ${r.invoice.id}, amount due ${s.amountDue}, due ${s.dueDate}`,
     r.daysLate > 0 ? `It is ${r.daysLate} days overdue. Reminders already sent: ${r.remindersSent}.` : 'It is not overdue yet; this is a friendly heads-up.',
-    `Payment link (must appear once): ${s.payLink}`,
+    `Link to the invoice page with the balance and how to pay (must appear once): ${s.payLink}`,
     offerText,
   ].join('\n');
   return { system, user };
@@ -83,5 +83,5 @@ export function templateReminder(r: ReminderInput): string {
     : r.offer.type === 'next_invoice_credit'
       ? `\n\nAs a thank-you for working with us again: pay the full ${s.amountDue} by ${s.deadline} and we'll take ${s.percent} off your next invoice.`
       : `\n\nIf you pay by ${s.deadline}, it's just ${s.payNow} (${s.percent} off).`;
-  return `Subject: ${r.invoice.id} from ${r.businessName}\n\nHi ${r.client.contactName ?? 'there'},\n\nA friendly reminder that ${r.invoice.id} for ${s.amountDue} ${late}. You can pay securely here: ${s.payLink}${offer}\n\nThank you!\n${r.ownerName}`;
+  return `Subject: ${r.invoice.id} from ${r.businessName}\n\nHi ${r.client.contactName ?? 'there'},\n\nA friendly reminder that ${r.invoice.id} for ${s.amountDue} ${late}. The balance and how to pay are here: ${s.payLink}${offer}\n\nThank you!\n${r.ownerName}`;
 }

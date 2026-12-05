@@ -121,7 +121,7 @@ form.ask:focus-within{border-color:var(--green)}
   <div class="sugs" id="sugs">
     <button class="sug">Who still owes me?</button>
     <button class="sug">How’s payroll looking?</button>
-    <button class="sug">Send me Brightside’s payment link</button>
+    <button class="sug">Send me Brightside’s invoice link</button>
   </div>
   <form class="ask" id="ask"><input id="q" autocomplete="off" placeholder="Ask the agent, e.g. “chase Brightside”" aria-label="Ask the agent"><button class="btn go" id="send">Send</button></form>
   <div class="note" id="modeNote"></div>
@@ -140,7 +140,7 @@ async function api(path,body){const r=await fetch(path,{method:'POST',headers:{'
 /* ---------- messages ---------- */
 function say(kind,text,by){const d=document.createElement('div');d.className='msg '+kind;d.textContent=text;if(by){const b=document.createElement('span');b.className='by';b.textContent=by;d.append(b)}$('#msgs').append(d);d.scrollIntoView({block:'nearest',behavior:'smooth'});return d}
 function typing(on){let t=$('#typing');if(on&&!t){t=document.createElement('div');t.id='typing';t.className='typing';t.innerHTML='<span class="spin"></span>Agent is working…';$('#msgs').append(t);t.scrollIntoView({block:'nearest'})}if(!on&&t)t.remove()}
-function linkCard(c){const d=document.createElement('div');d.className='card';d.innerHTML=`<div class="linkcard"><code>${esc(c.url)}</code><a class="btn go" href="${esc(c.url)}" target="_blank" rel="noopener">Open pay page</a><button class="btn" type="button">Copy</button></div>`;
+function linkCard(c){const d=document.createElement('div');d.className='card';d.innerHTML=`<div class="linkcard"><code>${esc(c.url)}</code><a class="btn go" href="${esc(c.url)}" target="_blank" rel="noopener">Open invoice page</a><button class="btn" type="button">Copy</button></div>`;
   d.querySelector('button').onclick=async e=>{try{await navigator.clipboard.writeText(c.url);e.target.textContent='Copied'}catch{e.target.textContent='Select and copy'}};$('#msgs').append(d);d.scrollIntoView({block:'nearest'})}
 function approvalCard(id){const a=S.approvals.find(x=>x.id===id);if(!a)return;const d=document.createElement('div');d.className='card';d.innerHTML=approvalHTML(a);bindApproval(d,a);$('#msgs').append(d);d.scrollIntoView({block:'nearest'})}
 
@@ -176,11 +176,11 @@ function render(s){
     :`<div class="caught">You’re all caught up. I’ll tell you when something needs you.</div>`;
   if(openReview){const box=$(`#actions [data-appr="${CSS.escape(openReview)}"]`);const a=s.approvals.find(x=>x.id===openReview);if(box&&a){if(draft!=null)box.querySelector('textarea').value=draft;bindApproval(box.parentElement,a)}else openReview=null}
   const m=s.modes,on=(v,ok)=>`<span class="chip${v===ok?' on':''}"><i></i>`;
-  $('#modes').innerHTML=`${on(m.claude,'live')}Claude ${m.claude==='live'?'on':'off'}</span> ${on(m.stripe,'test mode')}Stripe ${m.stripe==='test mode'?'test':'simulated'}</span> ${on(m.email,'Resend')}Email ${m.email==='Resend'?'on':'off'}</span>`;
-  $('#modeNote').textContent=m.claude==='live'&&m.stripe==='test mode'&&m.email==='Resend'?'Stripe test mode: no real money moves.':'Practice mode: add your keys to send real emails and take Stripe test payments.';
+  $('#modes').innerHTML=`${on(m.claude,'live')}Claude ${m.claude==='live'?'on':'off'}</span> ${on(m.email,'Resend')}Email ${m.email==='Resend'?'on':'off'}</span>`;
+  $('#modeNote').textContent=(m.claude==='live'&&m.email==='Resend'?'':'Practice mode: add your keys to send real emails. ')+'Record incoming payments on the Details page.';
   // live events: payments show up in the conversation
   const pay=s.log.find(l=>l.label==='Payment');
-  if(seenPay!==null&&pay&&pay.time+pay.feed!==seenPay)say('event',pay.feed,'Just now · Stripe');
+  if(seenPay!==null&&pay&&pay.time+pay.feed!==seenPay)say('event',pay.feed,'Just now');
   seenPay=pay?pay.time+pay.feed:'';
 }
 

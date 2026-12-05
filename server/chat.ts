@@ -48,7 +48,7 @@ export async function chat(deps: ChatDeps, history: ChatTurn[], message: string)
     }),
     betaTool({
       name: 'get_payment_link',
-      description: 'Get the payment page link for an invoice, to share with the owner.',
+      description: 'Get the link to an invoice\'s client page (balance, current offer and how to pay), to share with the owner.',
       inputSchema: { type: 'object', properties: { invoice_id: { type: 'string' } }, required: ['invoice_id'], additionalProperties: false },
       run: async ({ invoice_id }) => {
         const url = deps.payLink(String(invoice_id));
@@ -116,11 +116,11 @@ async function rules(deps: ChatDeps, message: string, cards: Card[]): Promise<{ 
     if (!inv) return { reply: 'Which client should I pause or resume?' };
     try { return { reply: deps.setPaused(inv.client, !/\b(resume|unpause|start)\b/.test(m)).toast }; } catch (e) { return { reply: (e as Error).message }; }
   }
-  if (/\b(link|pay page|payment page)\b/.test(m)) {
+  if (/\b(link|pay page|payment page|invoice page)\b/.test(m)) {
     const inv = find();
-    if (!inv) return { reply: 'Which client’s payment link do you need?' };
+    if (!inv) return { reply: 'Which client’s invoice link do you need?' };
     const url = deps.payLink(inv.id)!; cards.push({ type: 'link', invoiceId: inv.id, url });
-    return { reply: `Here’s the payment link for ${inv.client} (${inv.id}).` };
+    return { reply: `Here’s the invoice page for ${inv.client} (${inv.id}).` };
   }
   if (/\b(approv|discount|20%|request|harbor)\b/.test(m) && o.approvals.length) {
     o.approvals.forEach((a: any) => cards.push({ type: 'approval', id: a.id }));
@@ -136,5 +136,5 @@ async function rules(deps: ChatDeps, message: string, cards: Card[]): Promise<{ 
     const late = o.invoices.filter((i: any) => i.balance > 0).sort((a: any, b: any) => b.balance - a.balance);
     return { reply: `You’re owed ${money(o.owed)} in total. ` + late.map((i: any) => `${i.client} ${money(i.balance)}${i.days_late > 0 ? ` (${i.days_late} day${i.days_late === 1 ? '' : 's'} late)` : ' (not due yet)'}`).join(', ') + '.' };
   }
-  return { reply: 'I can tell you who owes what, chase a client (“chase Oakline”), share a payment link, or show requests waiting for you. Connect Claude for free-form questions.' };
+  return { reply: 'I can tell you who owes what, chase a client (“chase Oakline”), share an invoice link, or show requests waiting for you. Connect Claude for free-form questions.' };
 }

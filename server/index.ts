@@ -1,11 +1,11 @@
 // Live server for the Bottomline app. Serves the briefing (public/briefing.html) and details (public/details.html)
-// with real data: Chase → offer rules → Claude email → Stripe test payment → invoice updates live.
+// with real data: Chase → offer rules → Claude email → payment recorded by the owner → invoice updates live.
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import { readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { load, save, seed, type DB, type StoredInvoice, type StoredClient, type Act } from './store.ts';
-import { env, modes, stripe, writeWithClaude, sendEmail } from './services.ts';
+import { env, modes, writeWithClaude, sendEmail } from './services.ts';
 import { chooseOffer } from '../lib/agent/offers.ts';
 import { decide } from '../lib/agent/policy.ts';
 import { newCredit, settleCredit } from '../lib/agent/credits.ts';
@@ -50,7 +50,7 @@ const clearWaiting = (clientId: string) => { db.threads[clientId] = (db.threads[
 function statusOf(i: StoredInvoice, c: StoredClient) {
   if (i.status === 'paid') {
     const last = db.payments.find((p) => p.invoiceId === i.id);
-    return { status: `Paid ${last ? fmtDay(last.paidAt) : ''}`.trim(), st: 'paid' };
+    return { status: `Paid ${last ? dueFmt(last.receivedOn) : ''}`.trim(), st: 'paid' };
   }
   if (i.paidCents > 0) return { status: `Partly paid — ${formatMoney(balance(i))} left`, st: '' };
   const o = i.pendingOffer;
@@ -253,15 +253,16 @@ async function resolveApproval(id: string, action: string, reply: string) {
 }
 
 // ---------- payments ----------
-function applyPayment(p: { sessionId: string; invoiceId: string; amountCents: number; via: 'stripe' | 'simulated' }) {
-  if (db.payments.some((x) => x.sessionId === p.sessionId)) return false; // webhook + return page can both report one payment
+const ymd = (d: Date) => d.toLocaleDateString('en-CA', { timeZone: tz }); // YYYY-MM-DD in the owner's time zone
+function applyPayment(p: { invoiceId: string; amountCents: number; via: 'manual' | 'simulated'; receivedOn?: string }) {
   const inv = db.invoices.find((i) => i.id === p.invoiceId);
   if (!inv) return false;
-  const c = clientOf(inv), paidAt = now();
-  db.payments.unshift({ ...p, paidAt });
+  const c = clientOf(inv), receivedOn = p.receivedOn ?? ymd(new Date()), how = p.via === 'manual' ? `recorded by ${db.owner.name}` : 'simulated';
+  db.payments.unshift({ invoiceId: p.invoiceId, amountCents: p.amountCents, via: p.via, receivedOn, recordedAt: now() });
   inv.paidCents += p.amountCents;
 
-  const o = inv.pendingOffer, inTime = o && Date.parse(paidAt) <= Date.parse(o.deadline);
+  const byDay = (deadline: string) => receivedOn <= ymd(new Date(deadline)); // statements give a day, not an hour
+  const o = inv.pendingOffer, inTime = o && byDay(o.deadline);
   if (o?.type === 'early_pay_discount' && inTime && inv.paidCents >= o.payNowCents) {
     inv.paidCents = inv.amountCents;
     inv.adjustments = (inv.adjustments ?? []).map((a) => a.kind === 'early_pay_discount' ? { ...a, status: 'applied' } : a);
@@ -269,17 +270,32 @@ function applyPayment(p: { sessionId: string; invoiceId: string; amountCents: nu
   }
   const full = inv.paidCents >= inv.amountCents;
   if (full) { inv.status = 'paid'; inv.pendingOffer = null; }
-  say(c.id, { k: 'sys', ok: true, t: `Payment of ${formatMoney(p.amountCents)} received${p.via === 'stripe' ? ' via Stripe (test mode)' : ' (simulated)'}${full ? ' · paid in full' : ` · ${formatMoney(balance(inv))} left`}` });
-  act({ label: 'Payment', action: full ? 'Paid in full' : 'Partial payment', client: c.name, reason: `${inv.id}: ${formatMoney(p.amountCents)}${p.via === 'stripe' ? ' via Stripe test mode' : ' (simulated)'}${full ? '' : `, ${formatMoney(balance(inv))} left`}`, dec: 'Auto',
+  say(c.id, { k: 'sys', ok: true, t: `Payment of ${formatMoney(p.amountCents)} received (${how})${full ? ' · paid in full' : ` · ${formatMoney(balance(inv))} left`}` });
+  act({ label: 'Payment', action: full ? 'Paid in full' : 'Partial payment', client: c.name, reason: `${inv.id}: ${formatMoney(p.amountCents)} (${how})${full ? '' : `, ${formatMoney(balance(inv))} left`}`, dec: 'Auto',
     feed: `${c.name} paid ${formatMoney(p.amountCents)} on ${inv.id}. ${full ? 'Paid in full.' : `${formatMoney(balance(inv))} left.`}` });
 
   const credit = db.credits.find((x) => x.sourceInvoiceId === inv.id && x.status === 'offered');
   if (credit) {
-    const r = settleCredit(credit, { amountCents: inv.amountCents, paidTotalCents: inv.paidCents, paidAt });
+    const r = settleCredit(credit, { amountCents: inv.amountCents, paidTotalCents: inv.paidCents, paidAt: byDay(credit.deadline) ? credit.deadline : now() });
     if (r.earned) { Object.assign(credit, r.credit); act({ label: 'Payment', action: 'Credit earned', client: c.name, reason: `Paid ${inv.id} in full by the deadline: ${credit.percent}% off their next invoice`, dec: 'Auto', feed: `${c.name} earned ${credit.percent}% off their next invoice.` }); }
   }
   commit();
   return true;
+}
+
+/** The owner records money that arrived by bank transfer or cheque. */
+function recordPayment(invoiceId: string, amount: unknown, receivedOn: unknown) {
+  const inv = db.invoices.find((i) => i.id === invoiceId);
+  if (!inv) throw new Error('No such invoice.');
+  if (inv.status !== 'open') throw new Error(`${inv.id} is already paid.`);
+  const cents = Math.round(Number(String(amount ?? '').replace(/[$,\s]/g, '')) * 100);
+  if (!Number.isFinite(cents) || cents < 1) throw new Error('Enter the amount received.');
+  if (cents > balance(inv)) throw new Error(`That’s more than the ${formatMoney(balance(inv))} balance.`);
+  const today = ymd(new Date()), day = receivedOn == null || receivedOn === '' ? today : String(receivedOn);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || Number.isNaN(Date.parse(day))) throw new Error('Enter the date the money arrived.');
+  if (day > today) throw new Error('The date received can’t be in the future.');
+  applyPayment({ invoiceId: inv.id, amountCents: cents, via: 'manual', receivedOn: day });
+  return { toast: `Recorded ${formatMoney(cents)} from ${clientOf(inv).name}.` };
 }
 
 // ---------- client simulator ----------
@@ -330,28 +346,24 @@ async function simulate(kind: string) {
   if (kind === 'pay') {
     const inv = db.invoices.find((i) => i.id === 'INV-1045')!;
     if (inv.status !== 'open') throw new Error('Oakline’s invoice is already paid.');
-    applyPayment({ sessionId: `sim_${Date.now()}`, invoiceId: inv.id, amountCents: balance(inv), via: 'simulated' });
+    applyPayment({ invoiceId: inv.id, amountCents: balance(inv), via: 'simulated' });
     return { toast: `Oakline Fitness paid ${formatMoney(inv.amountCents)}.` };
   }
   throw new Error('Unknown simulation.');
 }
 
-// ---------- pay page (what the client sees) ----------
+// ---------- invoice page (what the client sees; read-only) ----------
 const esc = (s: string) => s.replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]!));
-function payPage(inv: StoredInvoice, msg = '', thanks = false) {
+function invoicePage(inv: StoredInvoice) {
   const c = clientOf(inv), due = balance(inv), o = inv.pendingOffer, live = o && Date.parse(o.deadline) > Date.now();
   const offerHtml = !live ? '' : o!.type === 'next_invoice_credit'
     ? `<div class="offer">Pay the full ${formatMoney(due)} by ${esc(formatDeadline(o!.deadline, tz))} and get <b>${o!.percent}% off your next invoice</b>.</div>`
     : `<div class="offer">Pay <b>${formatMoney(o!.payNowCents - inv.paidCents)}</b> by ${esc(formatDeadline(o!.deadline, tz))} (${o!.percent}% early-payment discount).</div>`;
-  const suggested = live && o!.type === 'early_pay_discount' ? o!.payNowCents - inv.paidCents : due;
-  return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pay ${inv.id} · ${esc(db.owner.business)}</title>
-<style>body{margin:0;background:#F6F8FA;font:16px/1.55 -apple-system,Segoe UI,Arial,sans-serif;color:#1A1A1A;display:grid;place-items:center;min-height:100vh;padding:16px;box-sizing:border-box}.c{background:#fff;border:1px solid #E5E7EB;border-radius:14px;padding:28px;max-width:420px;width:100%;box-shadow:0 8px 24px rgba(16,24,40,.08)}h1{color:#1F3A5F;font-size:20px;margin:0 0 4px}.m{color:#6B7280;font-size:14px}.big{font-size:40px;font-weight:700;color:#1F3A5F;margin:16px 0 4px;letter-spacing:-.02em}.offer{background:#E8F7EF;color:#1E7A4A;border-radius:10px;padding:12px 14px;margin:14px 0;font-size:14.5px}label{display:block;font-weight:600;font-size:14px;margin:16px 0 6px}input{width:100%;box-sizing:border-box;height:48px;border:1px solid #E5E7EB;border-radius:10px;padding:0 14px;font-size:18px}button{width:100%;height:50px;margin-top:14px;border:0;border-radius:10px;background:#2EAD6B;color:#fff;font-weight:600;font-size:16px;cursor:pointer}.err{color:#B42318;font-size:14px}.t{font-size:12.5px;color:#6B7280;margin-top:12px;text-align:center}.paid{color:#1E7A4A;font-weight:700;font-size:18px;margin:0 0 12px}</style></head><body><div class="c">
-${thanks ? '<p class="paid">Payment received. Thank you!</p>' : ''}
+  return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${inv.id} · ${esc(db.owner.business)}</title>
+<style>body{margin:0;background:#F6F8FA;font:16px/1.55 -apple-system,Segoe UI,Arial,sans-serif;color:#1A1A1A;display:grid;place-items:center;min-height:100vh;padding:16px;box-sizing:border-box}.c{background:#fff;border:1px solid #E5E7EB;border-radius:14px;padding:28px;max-width:420px;width:100%;box-shadow:0 8px 24px rgba(16,24,40,.08)}h1{color:#1F3A5F;font-size:20px;margin:0 0 4px}.m{color:#6B7280;font-size:14px}.big{font-size:40px;font-weight:700;color:#1F3A5F;margin:16px 0 4px;letter-spacing:-.02em}.offer{background:#E8F7EF;color:#1E7A4A;border-radius:10px;padding:12px 14px;margin:14px 0;font-size:14.5px}.t{font-size:12.5px;color:#6B7280;margin-top:12px;text-align:center}.paid{color:#1E7A4A;font-weight:700;font-size:18px;margin:0 0 12px}</style></head><body><div class="c">
 <h1>${esc(db.owner.business)}</h1><div class="m">${inv.id} · ${esc(c.name)}</div>
 ${inv.status === 'paid' ? `<p class="paid" style="margin-top:16px">Paid in full. Thank you!</p>` : `<div class="big">${formatMoney(due)}</div><div class="m">Balance due${inv.paidCents ? ` (${formatMoney(inv.paidCents)} already paid)` : ''}</div>${offerHtml}
-<form method="post" action="/pay/${inv.id}"><label for="amt">Amount to pay (USD)</label><input id="amt" name="amount" inputmode="decimal" value="${(suggested / 100).toFixed(2)}">
-${msg ? `<p class="err">${esc(msg)}</p>` : ''}<button>${stripe ? 'Pay with Stripe' : 'Simulate payment'}</button></form>
-<div class="t">${stripe ? 'Stripe test mode: card 4242 4242 4242 4242, any future date, any CVC.' : 'Stripe is not connected yet, so this payment is simulated.'}</div>`}
+<div class="t">Please pay by bank transfer using the details on your invoice. This page updates once your payment arrives.</div>`}
 </div></body></html>`;
 }
 
@@ -376,6 +388,8 @@ createServer(async (req, res) => {
     }
     let m = path.match(/^\/api\/invoices\/([\w-]+)\/chase$/);
     if (req.method === 'POST' && m) return json(res, 200, await chase(m[1]));
+    m = path.match(/^\/api\/invoices\/([\w-]+)\/payments$/);
+    if (req.method === 'POST' && m) { const b = await readJson(req); return json(res, 200, recordPayment(m[1], b.amount, b.receivedOn)); }
     m = path.match(/^\/api\/approvals\/([\w-]+)$/);
     if (req.method === 'POST' && m) { const b = await readJson(req); return json(res, 200, await resolveApproval(m[1], b.action, b.reply)); }
     m = path.match(/^\/api\/clients\/([\w-]+)\/pause$/);
@@ -405,46 +419,9 @@ createServer(async (req, res) => {
     if (req.method === 'POST' && path === '/api/reset') { db = seed(env.demoEmail, env.publicUrl); commit(); return json(res, 200, { toast: 'Demo reset.' }); }
 
     m = path.match(/^\/pay\/([\w-]+)$/);
-    if (m) {
+    if (req.method === 'GET' && m) {
       const inv = db.invoices.find((i) => i.id === m![1]);
-      if (!inv) return send(res, 404, 'Invoice not found');
-      if (req.method === 'GET') return send(res, 200, payPage(inv));
-      const form = new URLSearchParams((await readBody(req)).toString());
-      const cents = Math.round(Number(String(form.get('amount') ?? '').replace(/[$,\s]/g, '')) * 100);
-      if (!Number.isFinite(cents) || cents < 50) return send(res, 400, payPage(inv, 'Enter an amount of at least $0.50.'));
-      if (cents > balance(inv)) return send(res, 400, payPage(inv, `That’s more than the ${formatMoney(balance(inv))} balance.`));
-      if (!stripe) { applyPayment({ sessionId: `sim_${Date.now()}`, invoiceId: inv.id, amountCents: cents, via: 'simulated' }); res.writeHead(303, { location: `/paid?inv=${inv.id}` }); return res.end(); }
-      const c = clientOf(inv);
-      const session = await stripe.checkout.sessions.create({
-        mode: 'payment',
-        line_items: [{ quantity: 1, price_data: { currency: 'usd', unit_amount: cents, product_data: { name: `${inv.id} · ${db.owner.business}`, description: `Payment from ${c.name}` } } }],
-        metadata: { invoiceId: inv.id },
-        payment_intent_data: { metadata: { invoiceId: inv.id } },
-        success_url: `${env.publicUrl}/paid?inv=${inv.id}&session_id={CHECKOUT_SESSION_ID}`,
-        cancel_url: `${env.publicUrl}/pay/${inv.id}`,
-      });
-      res.writeHead(303, { location: session.url! }); return res.end();
-    }
-    if (req.method === 'GET' && path === '/paid') {
-      const sid = url.searchParams.get('session_id');
-      if (stripe && sid) { // confirm with Stripe directly in case the webhook isn't forwarding
-        const s = await stripe.checkout.sessions.retrieve(sid);
-        if (s.payment_status === 'paid' && s.metadata?.invoiceId) applyPayment({ sessionId: s.id, invoiceId: s.metadata.invoiceId, amountCents: s.amount_total ?? 0, via: 'stripe' });
-      }
-      const inv = db.invoices.find((i) => i.id === url.searchParams.get('inv'));
-      return send(res, 200, inv ? payPage(inv, '', true) : 'Thank you!');
-    }
-    if (req.method === 'POST' && path === '/webhooks/stripe') {
-      if (!stripe || !env.stripeWebhookSecret) return send(res, 400, 'Webhook not configured');
-      const raw = await readBody(req);
-      let event;
-      try { event = stripe.webhooks.constructEvent(raw, String(req.headers['stripe-signature'] ?? ''), env.stripeWebhookSecret); }
-      catch { return send(res, 400, 'Bad signature'); }
-      if (event.type === 'checkout.session.completed') {
-        const s = event.data.object as any;
-        if (s.payment_status === 'paid' && s.metadata?.invoiceId) applyPayment({ sessionId: s.id, invoiceId: s.metadata.invoiceId, amountCents: s.amount_total ?? 0, via: 'stripe' });
-      }
-      return json(res, 200, { received: true });
+      return inv ? send(res, 200, invoicePage(inv)) : send(res, 404, 'Invoice not found');
     }
     send(res, 404, 'Not found');
   } catch (err) {

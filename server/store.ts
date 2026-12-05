@@ -34,7 +34,8 @@ export interface Approval {
   offer: { type: OfferType; percent: number; deadline: string | null; reason: string; payNowCents: number | null };
 }
 export interface OutboxEmail { at: string; to: string; subject: string; body: string; invoiceId: string; delivered: 'resend' | 'outbox-only'; writtenBy: 'claude' | 'template' | 'maya'; note?: string }
-export interface Payment { sessionId: string; invoiceId: string; amountCents: number; paidAt: string; via: 'stripe' | 'simulated' }
+/** receivedOn is the day the money arrived (YYYY-MM-DD); recordedAt is when the owner entered it. */
+export interface Payment { invoiceId: string; amountCents: number; receivedOn: string; recordedAt: string; via: 'manual' | 'simulated' }
 export type StoredCredit = Credit & { label?: string };
 export interface DB {
   owner: { name: string; business: string };

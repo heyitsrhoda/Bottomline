@@ -2,7 +2,7 @@
 
 **Get paid without chasing.** An AI collections agent for small businesses: it warns the owner before cash runs short, chases the right clients first, and negotiates within limits the owner sets. Anything outside those limits goes to the owner for one-tap approval.
 
-The app opens on the agent's **daily briefing**: what's at stake (for example "You'll be $3,800 short for payroll"), the three things to do today with one button each, and a chat with the agent. Clients pay through Stripe (test mode), and every payment updates the app live.
+The app opens on the agent's **daily briefing**: what's at stake (for example "You'll be $3,800 short for payroll"), the three things to do today with one button each, and a chat with the agent. Clients pay by bank transfer; the owner records each payment, and the app updates live.
 
 ```
 npm install
@@ -12,22 +12,22 @@ npm start       # the app at http://localhost:3000
 
 Demo business: Fieldnote Studio, a 3-person design studio (all clients and amounts are sample data).
 
-## Live demo (Stripe test mode)
+## Live demo
 
-1. `cp .env.example .env` and fill in what you have. Anything left blank runs in a safe local mode (template emails, simulated payments, outbox instead of real email), shown in the header chips.
+1. `cp .env.example .env` and fill in what you have. Anything left blank runs in a safe local mode (template emails, outbox instead of real email), shown in the header chips.
 2. `npm start`, open http://localhost:3000. It opens on the agent's **daily briefing** (`public/briefing.html`): the payroll headline, the top 3 actions with **Do it** / **Review** buttons, and a chat with the agent (Claude with tools via the SDK tool runner in `server/chat.ts`; without a key, simple commands like “chase Oakline” still work). The full screens are at **/details** (`public/details.html`), fed with the same live data. Opened by double-click instead, `public/details.html` runs on built-in demo data, which is handy as an offline backup for a presentation.
 3. Click **Chase** on Oakline Fitness → the agent chooses the offer (`chooseOffer` + `decide`), Claude writes the email (numbers and link filled in by code), Resend sends it, and it appears in the client's conversation under **Clients**.
-4. Open the email's link (or **Pay page ↗** under the invoice number), pay any amount with test card 4242 4242 4242 4242. Totals, the cash forecast, the payroll warning and the activity feed update live; paying in full by the deadline turns the credit to **Earned** (Clients → Next-invoice credits).
+4. The email's link (or **Invoice page ↗** under the invoice number) opens a read-only page for the client: balance, current offer and how to pay. When the money arrives, click **Record payment** on the invoice's row under **/details** and enter the amount and the date it arrived (part payments work). Totals, the cash forecast, the payroll warning and the activity feed update live; paying in full by the deadline turns the credit to **Earned** (Clients → Next-invoice credits).
 5. **Approvals** → **Approve & send** emails the (editable) reply. The **Client simulator** runs the real rules: “Can we get 20% off?” creates an approval with the in-limit counteroffer from `decide()`.
 
-Payments are confirmed two ways, so a missed webhook never loses one: the Stripe webhook (`stripe listen --forward-to localhost:3000/webhooks/stripe`, put the `whsec_...` in `.env`) and a direct check with Stripe when the client returns to the success page. Each Checkout Session is applied once.
+An offer deadline counts as met when the money arrived on or before the deadline's day: bank statements give a day, not an hour.
 
-To pay from your phone, set `PUBLIC_URL` to your laptop's network address (System Settings → Wi-Fi → Details → IP address, e.g. `http://192.168.1.20:3000`) or an ngrok URL, and restart. **Reset demo** reloads the starting data. Live Stripe keys are refused.
+To open invoice links from your phone, set `PUBLIC_URL` to your laptop's network address (System Settings → Wi-Fi → Details → IP address, e.g. `http://192.168.1.20:3000`) or an ngrok URL, and restart. **Reset demo** reloads the starting data.
 
 | Server file | What it does |
 |---|---|
-| `server/index.ts` | Serves the app page with live data (server-sent events); Chase, approvals, pause, limits, simulator, pay page, Stripe return page and webhook |
-| `server/services.ts` | Claude (`claude-opus-5-5`, low effort, refusal fallback), Stripe, Resend, each with a local fallback |
+| `server/index.ts` | Serves the app page with live data (server-sent events); Chase, approvals, pause, limits, simulator, recording payments and the client's read-only invoice page |
+| `server/services.ts` | Claude (`claude-opus-5-5`, low effort, refusal fallback) and Resend, each with a local fallback |
 | `server/store.ts` | JSON-file store (`data/db.json`) seeded with Fieldnote Studio's clients, conversations, approvals and history |
 | `lib/agent/reminder.ts` | Reminder prompt, placeholders, safety checks and the template fallback |
 
