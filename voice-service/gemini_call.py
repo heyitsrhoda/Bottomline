@@ -52,6 +52,8 @@ BOUNCE_FAILSAFE_S = 6.0  # after a bounced end_call, end the call anyway if the 
 VOICE_RMS = 300            # 16-bit RMS above this counts as someone making sound
 UTT_QUIET_S = 1.0          # this much quiet ends the other end's utterance...
 TEXT_SETTLE_S = 0.7        # ...once the transcript has stopped growing for this long
+TEXT_ONLY_SETTLE_S = 1.5   # on a noisy line (never quiet), the transcript alone settling this long ends the utterance
+TEXT_MAX_S = 6.0           # a callee who never pauses: act on what has been heard after this long
 SILENT_PERSON_S = 6.0      # nothing at all heard for this long: assume a quiet person and greet
 NO_TEXT_PERSON_S = 3.0     # sound but no transcript for this long: assume a person
 SCREENING_PENDING_QUIET_S = 2.5   # screener went quiet without clearly asking for a name: say our intro anyway
@@ -60,6 +62,12 @@ VOICEMAIL_QUIET_S = 2.0    # after the greeting and the beep, wait this long bef
 VOICEMAIL_FALLBACK_S = 25.0
 LATE_VOICEMAIL_S = 15.0    # a "person" is re-checked for being a recording during this long
 CUE_RETRY_S = 8.0          # a cue that produced no speech is re-sent after this long
+OPENER_FOLLOWUP_S = 6.0    # the opener is done and nothing at all was said back for this long: carry on
+HOLD_RELEASE_S = 0.4       # the model has started replying and the transcript so far is not a screener/voicemail: let it through
+HOLD_MAX_BYTES = 24000 * 2 * 12  # never hold more than ~12 s of model audio
+DEAD_AIR_REPLY_S = 4.0     # the person spoke and we have not answered for this long: prod the model
+DEAD_AIR_QUIET_S = 8.0     # nobody has said anything for this long: check the person is still there
+DEAD_AIR_MAX_NUDGES = 3    # after this many unanswered nudges, give up and end the call
 LOOP_S = 0.1
 KEY_ENV_NAMES = ("GOOGLE_API_KEY", "GEMINI_API_KEY", "google_api_key", "google_token")
 _DTMF = re.compile(r"^[0-9*#wW]{1,20}$")
@@ -154,7 +162,7 @@ class GeminiCall:
         # line detection state (see _line_loop)
         self._speak_ok = False        # model audio is dropped while False
         self._last_voice_at = 0.0
-        self._utt_text, self._text_at = "", 0.0
+        self._utt_text, self._text_at, self._text_first_at = "", 0.0, 0.0
         self._person_at = 0.0
         self._screen_at = 0.0
         self._intro_state = "pending"  # pending -> speaking -> waiting
@@ -166,6 +174,11 @@ class GeminiCall:
         self._window_audio = False
         self._cue_tries = 0
         self._opened = False          # the opening sentence has been spoken
+        self._opener_done_at = 0.0
+        self._held: list[bytes] = []   # model reply generated while we are still working out who answered
+        self._held_out, self._held_bytes, self._held_since = "", 0, 0.0
+        self._play_end = 0.0          # when the audio we queued to the carrier finishes playing (estimate)
+        self._nudges, self._last_nudge_at = 0, 0.0
 
     # ---- setup -----------------------------------------------------------
 
@@ -275,20 +288,30 @@ class GeminiCall:
         if sc.interrupted:
             self._flush_transcript()
             await _call(self._on_interrupt)
+            self._play_end = time.monotonic()
+            self._held, self._held_out, self._held_bytes = [], "", 0  # the callee kept talking: that reply is stale
             if self._window and self._window_audio and self._line != "person":
                 await self._close_window()  # the other end talked over our scripted line; say no more
-        if msg.data and self._speak_ok:
-            self._last_audio_at = time.monotonic()
-            if self._window:
-                self._window_audio = True
-            await _call(self._on_audio, msg.data)
+        if msg.data:
+            if self._speak_ok:
+                await self._forward_audio(msg.data)
+            elif self._line == "unknown" and self._opener_done_at and self._held_bytes < HOLD_MAX_BYTES:
+                if not self._held:
+                    self._held_since = time.monotonic()
+                self._held.append(msg.data)
+                self._held_bytes += len(msg.data)
         if sc.input_transcription and sc.input_transcription.text:
             self._callee_spoke = True
             self._add_text("callee", sc.input_transcription.text)
+            if not self._utt_text:
+                self._text_first_at = time.monotonic()
             self._utt_text += sc.input_transcription.text
             self._text_at = time.monotonic()
-        if sc.output_transcription and sc.output_transcription.text and self._speak_ok:
-            self._add_text("agent", sc.output_transcription.text)
+        if sc.output_transcription and sc.output_transcription.text:
+            if self._speak_ok:
+                self._add_text("agent", sc.output_transcription.text)
+            elif self._held:
+                self._held_out += sc.output_transcription.text
         idle = sc.interaction_status == types.InteractionStatus.IDLE
         if sc.turn_complete or idle:
             self._flush_transcript()
@@ -296,6 +319,29 @@ class GeminiCall:
                 await self._close_window()
             if self._ending:
                 await self._finish(*self._ending)
+
+    async def _forward_audio(self, data: bytes) -> None:
+        now = time.monotonic()
+        self._last_audio_at = now
+        self._play_end = max(self._play_end, now) + len(data) / 48000  # 24 kHz, 16-bit mono
+        if self._window:
+            self._window_audio = True
+        await _call(self._on_audio, data)
+
+    async def _release_held(self) -> bool:
+        """The line is a person: play the reply the model already prepared, with no extra round trip."""
+        chunks, out = self._held, self._held_out
+        self._held, self._held_out, self._held_bytes = [], "", 0
+        if out:
+            self._add_text("agent", out)
+        for c in chunks:
+            await self._forward_audio(c)
+        if chunks:
+            log.info("released held reply (%.2fs after it started)", time.monotonic() - self._held_since)
+        return bool(chunks)
+
+    def _drop_held(self) -> None:
+        self._held, self._held_out, self._held_bytes = [], "", 0
 
     # ---- tools -----------------------------------------------------------
 
@@ -408,7 +454,8 @@ class GeminiCall:
         self._window = None
         self._speak_ok = True
         self._utt_text = ""
-        await self._cue(cue)
+        if not await self._release_held():
+            await self._cue(cue)
 
     async def _open_window(self, kind: str, cue: str, *, retry: bool = False) -> None:
         """Let the model speak ONE scripted utterance. The window closes when its turn completes."""
@@ -420,8 +467,11 @@ class GeminiCall:
 
     async def _close_window(self) -> None:
         kind = (self._window or ("", ""))[0]
+        if kind == "opener":
+            self._opener_done_at = time.monotonic()
         self._window, self._speak_ok = None, self._line == "person"
-        self._utt_text = ""
+        if kind != "opener":  # whatever the callee said over the opener still has to be answered
+            self._utt_text = ""
         if kind == "intro":
             self._intro_state = "waiting"
         elif kind == "voicemail":
@@ -439,11 +489,17 @@ class GeminiCall:
         self._set_line("voicemail", "recording heard")
         self._vm_at, self._vm_state = time.monotonic(), "waiting"
         self._window, self._speak_ok, self._utt_text = None, False, ""
+        self._drop_held()
         if was_person or speaking:
             await _call(self._on_interrupt)
 
     async def _enter_screening(self) -> None:
+        was_person = self._line == "person"
         self._set_line("call_screening", "screening assistant heard")
+        self._drop_held()
+        if was_person:
+            self._speak_ok, self._window = False, None
+            await _call(self._on_interrupt)
         self._screen_at = time.monotonic()
         # Our opening sentence already told the screener who we are; just wait for the person.
         self._intro_state, self._intro_tries = ("waiting", 1) if self._opened else ("pending", 0)
@@ -462,7 +518,7 @@ class GeminiCall:
         if not self._opened:
             return base
         return (
-            "[PERSON: a live person answered and you have already introduced yourself. Respond naturally to what they just said, "
+            "[PERSON: a live person answered and has heard your introduction. Respond naturally to what they just said, "
             "confirm you are speaking with the right person if that is not yet clear, and carry on with the call. Do not repeat your introduction.]"
         )
 
@@ -476,11 +532,18 @@ class GeminiCall:
             now = time.monotonic()
             quiet = now - (self._last_voice_at or t0)
             text = self._utt_text.strip()
-            ended = bool(text) and quiet >= UTT_QUIET_S and now - self._text_at >= TEXT_SETTLE_S
+            since_text = now - self._text_at
+            ended = bool(text) and (
+                (quiet >= UTT_QUIET_S and since_text >= TEXT_SETTLE_S)
+                or since_text >= TEXT_ONLY_SETTLE_S  # background noise keeps the line "loud": trust the transcript
+                or now - self._text_first_at >= TEXT_MAX_S
+            )
             line = self._line
 
             if line == "unknown":
-                if ended:
+                if self._held and text and since_text >= HOLD_RELEASE_S and not ended and classify_line(text) == "person":
+                    await self._become_person("said: " + text[:80], "")  # the model is already answering: let it through
+                elif ended:
                     kind = classify_line(text)
                     log.info("first utterance classified %s: %r", kind, text[:160])
                     if kind == "voicemail":
@@ -489,9 +552,15 @@ class GeminiCall:
                         await self._enter_screening()
                     else:
                         await self._become_person("said: " + text[:80], self._person_cue("[PERSON: a live person has answered. Greet them now and begin the call.]"))
+                elif self._opener_done_at and self._opened and not text and now - max(self._opener_done_at, self._text_at) >= OPENER_FOLLOWUP_S and (quiet >= 1.5 or now - self._opener_done_at >= 2 * OPENER_FOLLOWUP_S):
+                    who = self.brief.callee_name or "the person"
+                    await self._become_person("no reply after the opening", (
+                        f"[PERSON: someone is on the line and has heard your introduction but has not said anything yet. "
+                        f"Carry on now: ask whether you are speaking with {who}, then continue with the call. Do not repeat your introduction.]"
+                    ))
                 elif self._last_voice_at and not text and quiet >= NO_TEXT_PERSON_S:
                     await self._become_person("sound without words", self._person_cue("[PERSON: someone answered. Greet them now and begin the call.]"))
-                elif not self._last_voice_at and not text and now - t0 >= SILENT_PERSON_S:
+                elif not self._last_voice_at and not text and now - t0 >= (15.0 if self._opened else SILENT_PERSON_S):
                     await self._become_person("silent line", "[PERSON: the line is connected but quiet. Say a short hello and begin the call.]")
 
             elif line == "call_screening":
@@ -506,17 +575,53 @@ class GeminiCall:
                     await self._retry_cue(now)
 
             elif line == "person":
+                if await self._dead_air_check(now):
+                    continue
                 if self._report and not self._ending and self._last_agent_said_goodbye() and now - self._last_audio_at >= 8.0 and quiet >= 4.0:
                     await self._finish("agent", "goodbye said and outcome reported, but the agent never ended the call")
                     continue
                 if now - self._person_at <= LATE_VOICEMAIL_S:
                     if ended:
                         self._utt_text = ""
-                        if classify_line(text) == "voicemail":
+                        kind = classify_line(text)
+                        if kind == "voicemail":
                             log.info("late voicemail detection: %r", text[:160])
                             await self._enter_voicemail()
+                        elif kind == "call_screening":
+                            log.info("late screening detection: %r", text[:160])
+                            await self._enter_screening()
                 else:
                     self._utt_text = ""
+
+    async def _dead_air_check(self, now: float) -> bool:
+        """The conversation must never just stop. If nobody is talking, prod the model; if that never helps, end the call."""
+        if self._ending or self._done.is_set() or (self._report and self._last_agent_said_goodbye()):
+            return False
+        if self._text_at > self._last_nudge_at:
+            self._nudges = 0  # the other person said something since we last prodded
+        callee_waiting = self._text_at > self._last_audio_at
+        anchor = max(self._play_end, self._text_at, self._person_at, self._last_nudge_at)
+        if now - anchor < (DEAD_AIR_REPLY_S if callee_waiting else DEAD_AIR_QUIET_S):
+            return False
+        if self._nudges >= DEAD_AIR_MAX_NUDGES:
+            spoke = any(t.speaker == "callee" for t in self._transcript) or bool(self._utt_text)
+            if not self._report:
+                self._report = {
+                    "outcome": "needs_follow_up" if spoke else "no_conversation",
+                    "summary": "The conversation stalled: " + ("the call went silent before the objective was reached." if spoke else "nobody spoke after the call connected."),
+                    "commitments": [],
+                    "follow_up": ["Review the transcript and call again if needed."] if spoke else [],
+                }
+            await self._finish("agent", "dead air: no one was speaking")
+            return True
+        self._nudges += 1
+        self._last_nudge_at = now
+        log.info("dead air: nudge %d (callee_waiting=%s)", self._nudges, callee_waiting)
+        if callee_waiting:
+            await self._cue("[The person has spoken and is waiting for your reply. Answer what they said now, briefly.]")
+        else:
+            await self._cue("[It has been quiet for a few seconds. Say one short sentence: check they are still there, or move on to your next point.]")
+        return True
 
     async def _retry_cue(self, now: float) -> None:
         if self._window and not self._window_audio and now - self._window_at >= CUE_RETRY_S and self._cue_tries < 2:
