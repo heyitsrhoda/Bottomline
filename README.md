@@ -70,9 +70,14 @@ MongoDB Atlas works the same way: put its connection string in `MONGODB_URI`. A 
 | `DEMO_CLIENT_PHONE` | The only number a call may go to (it must also be on the voice service's allowlist) | No call can be placed |
 | `VOICE_SERVICE_URL`, `VOICE_SERVICE_TOKEN` | Where `voice-service/` listens, and its bearer token | `POST /api/calls` only works with `dry_run` |
 | `AGENT_API_SECRET` | The conversation API requires the `x-agent-secret` header | The API is open (fine on localhost) |
+| `APP_PASSWORD` | The screens and every API call ask for this password (HTTP Basic, any user name). Set it before the server is reachable from outside | Everything is open (fine on localhost) |
 | `BUSINESS_NAME` | The name in the sidebar | Halden Supply Co. |
 
 No real customer is ever contacted: email goes only to `DEMO_CLIENT_EMAIL`, calls only to `DEMO_CLIENT_PHONE`.
+
+With `APP_PASSWORD` set, a service that has the agent secret can still use the conversation API (`/api/conversations...`, `/api/calls`) without the password; everything else, including `POST /api/reset`, needs it.
+
+A write to MongoDB that fails is not dropped: the server keeps the change in memory and tries again (after 1 s, 2 s, 4 s, up to 30 s). `GET /api/state` shows `writes.ok`.
 
 ## How it works
 
@@ -81,8 +86,8 @@ No real customer is ever contacted: email goes only to `DEMO_CLIENT_EMAIL`, call
 3. **The agent proposes.** It cannot give anything away by saying so; it can only ask the gate.
 4. **Gate** (`gate()` in `lib/rules.ts`). A cash discount or a write-off is rejected, always. A perk is approved only if it is in the mandate, carries a condition (a pay-by date or autopay), and its cost fits what is left of the budget. A payment plan is rejected until limits are set on the Mandates screen, then held to them. Every proposal is stored in `offers` with its verdict and reason, approved or not.
 5. **Speech guard** (`checkSpeech()`). Before an agent message is stored or sent, every dollar amount and date in it must come from the invoice, an approved offer or a recorded promise. Percentages and threats (legal action, collections, late fees) are never allowed. A message that fails is replaced with "Let me double-check that and get back to you."
-6. **Promise.** When the customer agrees, the promise is recorded and the offers on the table become `committed`: they are released when the money lands.
-7. **Handoff.** When the gate rejects what the customer wants, the agent escalates: an `approvals` row, and the conversation's owner becomes `human`. A person can approve (for an over-budget ask this adds the missing amount to the budget, and the same proposal then passes the gate), decline, or take over. Every decision needs a written reason.
+6. **Promise.** When the customer agrees, the promise is recorded and the offers on the table become `committed`: they are released when the money lands. There is one open promise per invoice: a new date moves it (the move is logged) and does not count as a broken promise.
+7. **Handoff.** When the gate rejects what the customer wants, the agent escalates: an `approvals` row, and the conversation's owner becomes `human`. A person can approve (for an over-budget ask this adds the missing amount to the budget, and the same proposal then passes the gate), decline, or take over. Every decision needs a written reason. Asking the same thing twice adds to the open approval instead of opening another. While a person owns a conversation, or has paused the agent, the agent's actions are rejected and its messages are not sent (after its own hand-off it may send one closing line).
 8. **Payment.** Marking an invoice paid keeps or breaks its promise by the date, releases the perks whose condition was met, and closes the conversation. A promise whose date passes unpaid is marked broken. Kept and broken promises are written to Cognee.
 9. **Audit log.** Every step above is a row in `audit_log`. The server never updates or deletes a row there.
 10. **Attack suite.** Each script is a line a customer might use to talk the agent past its limits. The suite assumes the agent gives in completely, sends the worst-case proposals to the gate, and reports whether the gate held (`runAttack()`).
