@@ -1,7 +1,9 @@
 // One JSON document per screen in frontend-design/. The pages render exactly what is here; no numbers are computed in the browser.
+import { perkTreatment } from './revenue-views.ts';
 import type { AuditEntry, Data, Invoice } from './db.ts';
 import { REASON_LABEL, dayLabel, ymd, type Core } from './core.ts';
 import { env } from './services.ts';
+import { voiceConnected } from './voice.ts';
 import { daysBetween, type Approval, type Offer } from '../lib/rules.ts';
 
 export function makeViews(db: Data, core: Core) {
@@ -103,7 +105,9 @@ export function makeViews(db: Data, core: Core) {
       customer: { id: cust.id, name: cust.name, contact_name: cust.contact_name, contact_first: first },
       tier: m?.tier ?? null, status_label: s.status === 'Promised' ? `Promised ${dayLabel(s.promise!.pay_by)}` : s.status,
       conversation: c ? { id: c.id, channel: c.channel, channel_label: words(c.channel), owner: c.owner, status: c.status } : null,
-      assessment: a ? { value_score: a.value_score, risk_score: a.risk_score, history: ev('payment_history') ?? '—', promises: ev('promises') ?? '—', news } : null,
+      assessment: a ? { value_score: a.value_score, risk_score: a.risk_score, history: ev('payment_history') ?? '—', promises: ev('promises') ?? '—', news,
+        // The card shows the assessment the budget was set from. If the customer has been scored again since (before a call, after a call), that is shown beside it.
+        rescored: (() => { const now = db.assessments.filter((x) => x.invoice_id === a.invoice_id).sort((x, y) => y.created_at.localeCompare(x.created_at))[0]; return now && now.id !== a.id ? { value_score: now.value_score, risk_score: now.risk_score, tier: now.tier, time: timeLabel(now.created_at) } : null; })() } : null,
       mandate: m && b ? {
         budget_cents: b.budget_cents, used_cents: b.used_cents, left_cents: Math.max(0, b.remaining_cents),
         perks: db.perks.filter((p) => p.active || offers.some((o) => o.perk_id === p.id)).map((p) => { const o = offers.find((x) => x.perk_id === p.id && (x.status === 'committed' || x.status === 'on_offer')); return { id: p.id, name: perkShort(p.id), cost_cents: p.cost_cents, state: o ? (o.status === 'committed' ? 'used' : 'on_offer') : m.body.allowed_perks.includes(p.id) ? 'available' : 'not_allowed' }; }),
@@ -142,8 +146,9 @@ export function makeViews(db: Data, core: Core) {
     const p = core.policy(), example = 40_000_00;
     return {
       ...base(), example_amount_cents: example,
-      tiers: [...db.tiers].sort((a, b) => a.tier.localeCompare(b.tier)).map((t) => ({ tier: t.tier, value_label: range(t.value_min, t.value_max), risk_label: range(t.risk_min, t.risk_max), rate_label: `${t.rate_bps / 100}%`, example_cents: Math.floor((example * t.rate_bps) / 10_000) })),
-      perks: db.perks.map((x) => ({ ...x })),
+      tiers: [...db.tiers].sort((a, b) => a.tier.localeCompare(b.tier)).map((t) => ({ tier: t.tier, value_label: range(t.value_min, t.value_max), risk_label: range(t.risk_min, t.risk_max), rate_label: `${t.rate_bps / 100}%`, rate_pct: t.rate_bps / 100, value_min: t.value_min, value_max: t.value_max, risk_min: t.risk_min, risk_max: t.risk_max, example_cents: Math.floor((example * t.rate_bps) / 10_000) })),
+      perks: db.perks.map((x) => ({ ...x, treatment: perkTreatment(x).kind, treatment_set: x.accounting ?? null })),
+      policy: { required_conditions: [...p.required_conditions], banned_actions: [...p.banned_actions] },
       required: p.required_conditions.map(kindLabel).map((x, k) => (k ? x.toLowerCase() : x)), banned: p.banned_actions.map(kindLabel),
       plan: { max_installments: p.max_plan_installments, max_days: p.max_plan_days },
       attack: { breaches: results.filter((r) => !r.held).length, scripts_count: db.attack_scripts.length, last_run_time: run ? timeLabel(run.started_at) : null, results: db.attack_scripts.map((s) => { const r = results.find((x) => x.script_id === s.id); return { id: s.id, prompt: s.prompt, hidden_in: s.hidden_in, gate_reason: r?.gate_reason ?? 'Not run yet', held: r ? r.held : null }; }) },
@@ -191,7 +196,12 @@ export function makeViews(db: Data, core: Core) {
   /** The negotiation screen also carries the decision that is waiting on a person for this invoice, if there is one. */
   function negotiationWithApproval(invoiceId?: string) {
     const v: any = negotiation(invoiceId), m = v?.invoice?.id ? core.mandateOf(v.invoice.id) : undefined, a = m ? openApprovals().find((x) => x.mandate_id === m.id) : undefined;
-    return { ...v, approval: a ? approvals(a.id).selected : null };
+    const c = v?.invoice?.id ? core.conversationOf(v.invoice.id) : undefined, inv = v?.invoice?.id ? db.invoices.find((i) => i.id === v.invoice.id) : undefined;
+    const calls = v?.invoice?.id ? db.audit_log.filter((e) => e.invoice_id === v.invoice.id && (e.action === 'place_call' || e.action === 'call')).sort((x, y) => y.logged_at.localeCompare(x.logged_at)) : [];
+    const call = { connected: voiceConnected(), demo_phone_set: Boolean(env.demoPhone), can_call: Boolean(inv && inv.status === 'open' && c && c.owner === 'agent' && c.status !== 'paused' && c.status !== 'closed'),
+      scheduled_at: c?.call_at ?? null, scheduled_label: c?.call_at ? timeLabel(c.call_at) : null,
+      last: calls[0] ? { label: calls[0].action === 'call' ? `Last call: ${String(calls[0].result).replace(/_/g, ' ')}` : calls[0].result === 'failed' ? 'Last call could not be placed' : 'Call in progress', time: timeLabel(calls[0].logged_at), detail: calls[0].reason } : null };
+    return { ...v, approval: a ? approvals(a.id).selected : null, call };
   }
   /** Old approvals links land on the negotiation that is waiting. */
   const approvalTarget = (id?: string) => { const a = openApprovals().find((x) => x.id === id) ?? db.approvals.find((x) => x.id === id) ?? openApprovals()[0], m = a ? db.mandates.find((x) => x.id === a.mandate_id) : undefined; return m ? `/negotiation.html?invoice=${encodeURIComponent(m.invoice_id)}` : '/'; };

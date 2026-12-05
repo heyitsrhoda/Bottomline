@@ -71,6 +71,8 @@ button{font:inherit;letter-spacing:inherit;cursor:pointer}
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
 <button type="button" style="min-height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid #D1D1D6; background: #FFFFFF; color: #1D1D1F; font-weight: 500">Pause</button>
 <button type="button" style="min-height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid #047857; background: #047857; color: #FFFFFF; font-weight: 600">Take over</button>
+<button type="button" id="call-now" style="min-height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid #D1D1D6; background: #FFFFFF; color: #1D1D1F; font-weight: 500">Call now</button>
+<button type="button" id="call-schedule" style="min-height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid #D1D1D6; background: #FFFFFF; color: #1D1D1F; font-weight: 500">Schedule call</button>
 </div>
 </div>
 <dl style="margin: 0; display: flex; flex-wrap: wrap; gap: 6px 28px">
@@ -80,6 +82,8 @@ button{font:inherit;letter-spacing:inherit;cursor:pointer}
 <div style="display: flex; flex-direction: column"><dt style="font-size: 12px; color: #636366">Overdue</dt><dd style="margin: 0; font-weight: 600"></dd></div>
 </dl>
 </header>
+
+<section id="call-row" aria-label="Phone call" hidden style="display: none; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 14px; background: #FFFFFF; border: 1px solid #E5E5EA; border-radius: 12px; font-size: 13px"></section>
 
 <section id="approval" aria-label="Decision waiting on you" hidden></section>
 
@@ -221,7 +225,7 @@ button{font:inherit;letter-spacing:inherit;cursor:pointer}
     var newsHtml = news.length === 0 ? factText(null)
       : news.length === 1 ? news[0]
       : '<span style="font-weight: 500; text-align: right">' + news.join(', ') + '</span>';
-    setHTML(el.facts, '\n' + factRow('History', factText(a.history)) + '\n' + factRow('Promises', factText(a.promises)) + '\n' + factRow('News', newsHtml) + '\n');
+    setHTML(el.facts, '\n' + factRow('History', factText(a.history)) + '\n' + factRow('Promises', factText(a.promises)) + '\n' + factRow('News', newsHtml) + '\n' + (a.rescored ? factRow('Scored again', factText('Value ' + a.rescored.value_score + ', risk ' + a.rescored.risk_score + ', tier ' + a.rescored.tier + ' \u00b7 ' + a.rescored.time)) + '\n' : ''));
   }
 
   function perkRow(p) {
@@ -427,6 +431,52 @@ button{font:inherit;letter-spacing:inherit;cursor:pointer}
       .then(function () { busy = false; return load(false); });
   });
 
+  // --- phone call: now, scheduled, or cancelled. The server scores the customer and picks the perk before it dials. ---
+  var callRow = document.getElementById('call-row'), callNowBtn = document.getElementById('call-now'), callSchedBtn = document.getElementById('call-schedule'), picking = false, callKey = null;
+  function invoiceCall(body, after) {
+    if (busy || !view || !view.invoice) return;
+    busy = true; syncControls();
+    fetch('/api/invoices/' + encodeURIComponent(view.invoice.id) + '/call', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().then(function (d) { if (!r.ok || d.error) throw new Error(d.error || 'Request failed'); return d; }); })
+      .then(function (d) { toast(d.toast); if (after) after(d); }, function (e) { toast(e.message || 'Request failed', true); })
+      .then(function () { busy = false; syncControls(); return load(false); });
+  }
+  function renderCall(c) {
+    c = c || {};
+    callNowBtn.disabled = callSchedBtn.disabled = !c.can_call;
+    callNowBtn.title = !c.can_call ? 'The agent cannot call: the conversation is paused, closed or owned by a person' : !c.connected ? 'The voice service is not connected: this prepares the brief without dialling' : 'Score the customer, pick a perk through the gate, then dial';
+    var key = JSON.stringify([c.scheduled_at, c.last, c.connected, picking]);
+    if (key === callKey) return;
+    callKey = key;
+    var parts = [];
+    if (picking) {
+      var soon = new Date(Date.now() + 3600000), pad = function (n) { return ('0' + n).slice(-2); };
+      var local = soon.getFullYear() + '-' + pad(soon.getMonth() + 1) + '-' + pad(soon.getDate()) + 'T' + pad(soon.getHours()) + ':' + pad(soon.getMinutes());
+      parts.push('<label style="display: flex; align-items: center; gap: 8px">Call at <input type="datetime-local" id="call-when" value="' + local + '" style="font: inherit; padding: 4px 8px; border: 1px solid #D1D1D6; border-radius: 8px"></label>' +
+        '<button type="button" data-call="save" style="min-height: 30px; padding: 0 12px; border-radius: 8px; border: 1px solid #047857; background: #047857; color: #FFFFFF; font-weight: 600">Schedule</button>' +
+        '<button type="button" data-call="close" style="min-height: 30px; padding: 0 12px; border-radius: 8px; border: 1px solid #D1D1D6; background: #FFFFFF">Cancel</button>');
+    }
+    if (c.scheduled_at) parts.push('<span><span style="font-weight: 600">Call scheduled</span> for ' + esc(c.scheduled_label) + '</span><button type="button" data-call="cancel" style="border: 0; background: transparent; color: #047857; font-weight: 600; padding: 0">Cancel it</button>');
+    if (c.last) parts.push('<span style="color: #636366"><span style="font-weight: 600; color: #1D1D1F">' + esc(c.last.label) + '</span> · ' + esc(c.last.time) + (c.last.detail ? ' · ' + esc(c.last.detail) : '') + '</span>');
+    if (!c.connected && (picking || c.scheduled_at)) parts.push('<span style="color: #C2410C">The voice service is not connected, so a scheduled call will wait until it is.</span>');
+    callRow.hidden = !parts.length; callRow.style.display = parts.length ? 'flex' : 'none';
+    callRow.innerHTML = parts.join('');
+  }
+  callNowBtn.addEventListener('click', function () {
+    var connected = view && view.call && view.call.connected;
+    invoiceCall({ when: 'now', dry_run: !connected }, function (d) {
+      if (d.dry_run) toast('Voice service not connected. Brief prepared: ' + (d.plan.perks.length ? d.plan.perks.length + ' perk approved for the call' : 'no perk') + ', risk ' + d.plan.assessment.risk_score + '.');
+    });
+  });
+  callSchedBtn.addEventListener('click', function () { picking = !picking; renderCall(view && view.call); });
+  callRow.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-call]'); if (!b) return;
+    var what = b.getAttribute('data-call');
+    if (what === 'close') { picking = false; renderCall(view && view.call); }
+    else if (what === 'cancel') invoiceCall({ when: null });
+    else { var v = document.getElementById('call-when').value; if (!v) return; picking = false; invoiceCall({ when: new Date(v).toISOString() }); }
+  });
+
   // --- data ---
   var wanted = new URLSearchParams(location.search).get('invoice');
   var seq = 0;
@@ -440,7 +490,7 @@ button{font:inherit;letter-spacing:inherit;cursor:pointer}
           return d;
         });
       })
-      .then(function (d) { if (mine === seq) { render(d); renderApproval(d.approval); } })
+      .then(function (d) { if (mine === seq) { render(d); renderApproval(d.approval); renderCall(d.call); } })
       .catch(function (e) { if (!quiet && mine === seq) toast(e.message || 'Could not load this negotiation', true); });
   }
 

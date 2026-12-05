@@ -123,6 +123,22 @@ Customers → `customer.html?id=` (total contract value, open AR, overdue, defer
 - **Drafts.** The accounting treatment and journal entries are labelled as drafts for an accountant to review. How a credit is treated depends on the contract.
 - The contract PDF is generated from the order by `server/contract-pdf.ts` (`GET /api/contracts/:id.pdf`).
 
+## Calls: now or scheduled
+
+`POST /api/invoices/:id/call` with `{when: "now"}`, `{when: "<date and time>"}` or `{when: null}` (cancel); `dry_run: true` stops after the brief. The negotiation screen has **Call now** and **Schedule call**. `server/calls.ts` runs the steps in this order:
+
+1. **Assess.** The customer is scored again from what is known now (`core.reassess`): a new `assessments` row. The mandate keeps the budget it was given.
+2. **Plan.** The Negotiator picks the perk to take into the call and the gate rules on it (`planCall`). A perk already approved and on the table is kept. Without Claude credentials a rule picks the perk worth most to the customer that fits the budget, conditional on payment within a week.
+3. **Brief.** `core.callBrief()` lists only what the gate approved.
+4. **Call.** `voice-service` dials `DEMO_CLIENT_PHONE`. Needs `VOICE_SERVICE_URL` and `VOICE_SERVICE_TOKEN`.
+5. **Record.** `core.recordCall()` stores the transcript as messages, checks what the voice agent said against the speech guard, records a promise when a date was captured, hands anything else that needs a decision to a person, and scores the customer again.
+
+A scheduled call sets `call_at` on the conversation; once a minute `placeDueCalls` dials the ones that are due, one at a time. Nothing is ever scheduled by default: seeding and the sweep never set `call_at`. An unanswered call is retried the next day, three attempts at most.
+
+## Editing the mandate rules
+
+On the Mandates screen every dashed value is editable (click, type, Enter): tier rates and score ranges (`PUT /api/tiers/:tier`), perk name, cost, worth and accounting treatment (`PUT /api/perks/:id`), the conditions every offer must carry and whether payment plans are banned (`POST /api/policy`). Cash discounts and write-offs cannot be un-banned. A tier change applies to invoices assessed from then on; rule changes reach open mandates at once. Every edit is in the audit log.
+
 ## Conversation API: the plug point for the AI agent
 
 JSON over HTTP. If `AGENT_API_SECRET` is set, send it as the `x-agent-secret` header on these `POST`s.

@@ -112,7 +112,7 @@ export function makeCore(db: Data, commit: () => void) {
     ensureMandate(inv);
     const c = conversationOf(inv.id)!;
     if (channel === 'email' || channel === 'sms' || channel === 'call') c.channel = channel;
-    if (c.channel === 'call' && !env.demoPhone) throw new Error('Calls only go to DEMO_CLIENT_PHONE. Set it in .env.');
+    // No phone-number check here: a conversation can be planned and briefed without one. placeCall() refuses to dial without DEMO_CLIENT_PHONE.
     if (c.status === 'scheduled' || c.status === 'closed') { c.status = 'active'; c.next_action_at = null; }
     commit();
     return brief(c);
@@ -314,8 +314,21 @@ export function makeCore(db: Data, commit: () => void) {
       offers, promise: promise ? { amount_cents: promise.amount_cents, pay_by: promise.pay_by } : null, banned: m.body.banned,
     });
   }
+  /** Scores the customer again from what is known now. A new assessment row; the mandate's budget is not changed. */
+  function reassess(invoiceId: string) { const r = assess(invoice(invoiceId)); commit(); return r.assessment; }
+  /** A person or the agent asks for a phone call at a time (null cancels). The scheduler in server/calls.ts places it. */
+  function scheduleCall(conversationId: string, at: string | null, by: 'human' | 'agent' = 'human') {
+    const c = live(conversation(conversationId));
+    if (at !== null && Number.isNaN(Date.parse(at))) throw new Error('when must be a date and time.');
+    c.call_at = at === null ? null : new Date(at).toISOString();
+    if (c.call_at) { c.channel = 'call'; c.next_action_at = c.call_at; }
+    log(by, at === null ? 'cancel_call' : 'schedule_call', c.invoice_id, c.call_at ? { at: c.call_at } : {}, 'logged', c.call_at ? `Call scheduled for ${dayLabel(c.call_at)}, ${new Date(c.call_at).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}` : 'Scheduled call cancelled', []);
+    commit();
+    return { call_at: c.call_at };
+  }
   function logCallPlaced(conversationId: string, callId: string, brief: CallBrief) {
     const c = conversation(conversationId);
+    c.call_at = null; // the scheduled call has been placed
     log('agent', 'place_call', c.invoice_id, { call_id: callId, allowed: brief.allowed.length - 1 }, 'logged', `Brief sent: ${brief.allowed.length - 1} perk${brief.allowed.length === 2 ? '' : 's'} pre-approved`, []);
     commit();
   }
@@ -329,7 +342,9 @@ export function makeCore(db: Data, commit: () => void) {
     const lines = (r.transcript ?? []).filter((l) => l && String(l.text ?? '').trim());
     const base = Date.now();
     const stored = lines.map((l, k) => { const msg = { id: newId('msg'), conversation_id: c.id, sender: l.speaker === 'agent' ? 'agent' as const : 'customer' as const, body: String(l.text).trim().slice(0, 4000), sent_at: new Date(base - (lines.length - k)).toISOString() }; db.messages.push(msg); return msg; });
-    const facts = speechFacts({ invoice: inv, offers: db.offers.filter((o) => o.mandate_id === m.id), perks: db.perks, promises: db.promises.filter((p) => p.invoice_id === inv.id && p.status === 'open'), today: today() });
+    // The date the customer committed to on the call is read first: the agent repeating it back is not off-brief.
+    const committed = outcome === 'commitment_made' || outcome === 'goal_achieved' ? commitmentDate([...(r.commitments ?? []), r.summary ?? ''], today()) : null;
+    const facts = speechFacts({ invoice: inv, offers: db.offers.filter((o) => o.mandate_id === m.id), perks: db.perks, promises: [...db.promises.filter((p) => p.invoice_id === inv.id && p.status === 'open'), ...(committed ? [{ amount_cents: inv.amount_cents, pay_by: committed }] : [])], today: today() });
     const offBrief = stored.filter((x) => x.sender === 'agent').flatMap((x) => checkSpeech(x.body, facts).map((p) => ({ p, id: x.id })));
     log('agent', 'call', inv.id, { call_id: call.call_id, status: call.status, outcome, ...(r.duration_s ? { duration_s: Math.round(r.duration_s) } : {}) }, outcome, summary || null, stored.length ? [{ type: 'message', ref: stored.at(-1)!.id }] : []);
     if (offBrief.length) log('gate', 'review_call', inv.id, { call_id: call.call_id }, 'rejected', [...new Set(offBrief.map((x) => x.p))].join('; ').slice(0, 300), [{ type: 'message', ref: offBrief[0].id }]);
@@ -339,7 +354,7 @@ export function makeCore(db: Data, commit: () => void) {
     if (offBrief.length) needsPerson.push('On the call the agent said something outside its brief; read the transcript.');
     let promised: string | null = null;
     if (open && (outcome === 'commitment_made' || outcome === 'goal_achieved')) {
-      promised = commitmentDate([...(r.commitments ?? []), r.summary ?? ''], today());
+      promised = committed;
       if (promised) recordPromise(c.id, { amount_cents: inv.amount_cents, pay_by: promised });
       else needsPerson.push(`The customer committed on the call but no clear date was captured: ${(r.commitments ?? []).join('; ') || summary}`);
     }
@@ -347,7 +362,14 @@ export function makeCore(db: Data, commit: () => void) {
     if (outcome === 'do_not_call') { needsPerson.push('The customer asked not to be called again.'); if (open) c.status = 'paused'; }
     if (r.follow_up?.length) needsPerson.push(`Follow up after the call: ${r.follow_up.join('; ')}`);
     if (open && needsPerson.length) escalate(c.id, { ask: needsPerson.join(' ').slice(0, 500) });
-    else if (open && !promised && c.owner === 'agent') c.next_action_at = new Date(Date.now() + DAY_MS).toISOString(); // nobody reached: try again tomorrow
+    else if (open && !promised && c.owner === 'agent') {
+      // Nobody reached: try again tomorrow, three attempts at most, then it waits for a person to schedule it.
+      c.next_action_at = new Date(Date.now() + DAY_MS).toISOString();
+      const attempts = db.audit_log.filter((e) => e.invoice_id === inv.id && e.action === 'place_call').length;
+      c.call_at = attempts < 3 ? c.next_action_at : null;
+    }
+    // What happened on the call changes the picture of the customer: score them again (the mandate keeps the budget it was given).
+    if (open) assess(inv);
     commit();
     return { outcome, promised_pay_by: promised, handed_to_person: needsPerson.length > 0, messages: stored.length };
   }
@@ -403,6 +425,6 @@ export function makeCore(db: Data, commit: () => void) {
     return { replied: true, body: sent.message.body, blocked: sent.problems };
   }
 
-  return { today, invoice, customer, policy, mandateOf, conversationOf, conversation, budget, overdueDays, log, ensureMandate, refreshNews, brief, startConversation, act, propose, recordPromise, escalate, withdrawOffer, addMessage, speechProblems, account, callBrief, logCallPlaced, recordCall, decideApproval, setPaused, takeOver, markPaid, sweep, runAttacks, referenceReply, newId };
+  return { today, invoice, customer, policy, mandateOf, conversationOf, conversation, budget, overdueDays, log, ensureMandate, refreshNews, brief, startConversation, act, propose, recordPromise, escalate, withdrawOffer, addMessage, speechProblems, account, callBrief, reassess, scheduleCall, logCallPlaced, recordCall, decideApproval, setPaused, takeOver, markPaid, sweep, runAttacks, referenceReply, newId };
 }
 export type Core = ReturnType<typeof makeCore>;

@@ -99,6 +99,8 @@ th{font-size:12px;font-weight:500;color:#636366;white-space:nowrap}
 <th scope="col">Perk</th>
 <th scope="col" style="text-align: right">Cost to you</th>
 <th scope="col" style="text-align: right">Worth to customer</th>
+<th scope="col">Accounting treatment</th>
+<th scope="col"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)">Remove</span></th>
 </tr>
 </thead>
 <tbody>
@@ -210,45 +212,47 @@ th{font-size:12px;font-weight:500;color:#636366;white-space:nowrap}
   var PILL = 'padding: 2px 9px; border-radius: 999px; background: #E7F3EE; color: #065F46; font-size: 12px; font-weight: 600';
   var PILL_BAD = 'padding: 2px 9px; border-radius: 999px; background: #B42318; color: #FFFFFF; font-size: 12px; font-weight: 600';
 
+  // Anything with data-edit turns into an input when clicked. Enter or leaving the field saves; Escape cancels.
+  var EDIT = 'cursor: text; border-bottom: 1px dashed #AEAEB2';
+  function edit(url, field, kind, value, shown, label) {
+    return '<span tabindex="0" role="button" title="Click to edit" aria-label="Edit ' + esc(label) + '" data-edit="' + esc(url) + '" data-field="' + esc(field) + '" data-kind="' + kind + '" data-value="' + esc(value) + '" style="' + EDIT + '">' + esc(shown) + '</span>';
+  }
   function tierRow(t) {
+    var url = '/api/tiers/' + encodeURIComponent(t.tier);
+    function range(lo, hi, key) {
+      return edit(url, key + '_min', 'score', lo, lo, 'tier ' + t.tier + ' lowest ' + key + ' score') + ' to ' + edit(url, key + '_max', 'scoreMax', hi - 1, Math.min(100, hi - 1), 'tier ' + t.tier + ' highest ' + key + ' score');
+    }
     return '<tr>\n' +
       '<td><span style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 6px; ' + (TIER_STYLE[t.tier] || TIER_STYLE.D) + '; font-size: 12px; font-weight: 700">' + esc(t.tier) + '</span></td>\n' +
-      '<td>' + esc(t.value_label) + '</td>\n' +
-      '<td>' + esc(t.risk_label) + '</td>\n' +
-      '<td style="text-align: right; font-weight: 600">' + esc(t.rate_label) + '</td>\n' +
+      '<td>' + range(t.value_min, t.value_max, 'value') + '</td>\n' +
+      '<td>' + range(t.risk_min, t.risk_max, 'risk') + '</td>\n' +
+      '<td style="text-align: right; font-weight: 600">' + edit(url, 'rate_pct', 'percent', t.rate_pct, t.rate_label, 'tier ' + t.tier + ' rate') + '</td>\n' +
       '<td style="text-align: right">' + esc(money(t.example_cents)) + '</td>\n' +
       '</tr>\n';
   }
+  var TREATMENTS = [['', 'From the name'], ['consideration_payable', 'Consideration payable (reduces price)'], ['added_obligation', 'Added performance obligation'], ['payment_terms', 'Payment terms only'], ['none', 'No revenue effect']];
+  var TREATMENT_SHORT = { consideration_payable: 'reduces price', added_obligation: 'added obligation', payment_terms: 'payment terms', none: 'no revenue effect' };
   function perkRow(p) {
+    var url = '/api/perks/' + encodeURIComponent(p.id);
     return '<tr>\n' +
-      '<td style="font-weight: 500">' + esc(p.name) + '</td>\n' +
-      '<td style="text-align: right">' + esc(money(p.cost_cents)) + '</td>\n' +
-      '<td style="text-align: right">' + esc(money(p.worth_cents)) + '</td>\n' +
+      '<td style="font-weight: 500; white-space: normal; min-width: 200px">' + edit(url, 'name', 'text', p.name, p.name, 'perk name') + '</td>\n' +
+      '<td style="text-align: right">' + edit(url, 'cost', 'money', p.cost_cents / 100, money(p.cost_cents), p.name + ' cost') + '</td>\n' +
+      '<td style="text-align: right">' + edit(url, 'worth', 'money', p.worth_cents / 100, money(p.worth_cents), p.name + ' worth') + '</td>\n' +
+      '<td><select data-perk="' + esc(p.id) + '" aria-label="Accounting treatment of ' + esc(p.name) + '" style="font: inherit; font-size: 13px; max-width: 170px; min-height: 30px; border: 1px solid #D1D1D6; border-radius: 6px; background: #FFFFFF">' +
+      TREATMENTS.map(function (t) { return '<option value="' + t[0] + '"' + ((p.treatment_set || '') === t[0] ? ' selected' : '') + '>' + esc(t[0] ? t[1] : 'From the name: ' + (TREATMENT_SHORT[p.treatment] || p.treatment)) + '</option>'; }).join('') + '</select></td>\n' +
+      '<td style="text-align: right"><button type="button" data-remove="' + esc(p.id) + '" aria-label="Remove ' + esc(p.name) + '" title="Remove this perk" style="border: 0; background: transparent; color: #8E8E93; font-size: 18px; line-height: 1; padding: 2px 6px">×</button></td>\n' +
       '</tr>\n';
   }
-  function requiredRow(text, i) {
-    return '<div style="display: flex; align-items: center; gap: 8px">\n' +
-      '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.500 4.500L19 7.500"></path></svg>\n' +
-      '<span>' + esc((i ? 'or ' : '') + text) + '</span>\n' +
-      '</div>\n';
+  function checkRow(group, value, label, checked, locked, note) {
+    return '<label style="display: flex; align-items: center; gap: 8px; cursor: ' + (locked ? 'default' : 'pointer') + '">\n' +
+      '<input type="checkbox" data-group="' + group + '" value="' + value + '"' + (checked ? ' checked' : '') + (locked ? ' disabled' : '') + ' style="width: 16px; height: 16px; accent-color: ' + (group === 'banned' ? '#B42318' : '#047857') + '">\n' +
+      '<span>' + esc(label) + (note ? ' <span style="color: #636366; font-size: 12px">' + esc(note) + '</span>' : '') + '</span>\n</label>\n';
   }
-  function bannedRow(text) {
-    return '<div style="display: flex; align-items: center; gap: 8px">\n' +
-      '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B42318" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"></circle><path d="M6 18L18 6"></path></svg>\n' +
-      '<span>' + esc(text) + '</span>\n' +
-      '</div>\n';
+  function policyRows(pol) {
+    var req = list(pol.required_conditions), ban = list(pol.banned_actions);
+    el.required.innerHTML = '\n' + checkRow('required', 'pay_by_date', 'Pay-by date', req.indexOf('pay_by_date') !== -1) + checkRow('required', 'autopay', 'Autopay', req.indexOf('autopay') !== -1);
+    el.banned.innerHTML = '\n' + checkRow('banned', 'cash_discount', 'Cash discount', true, true, 'always') + checkRow('banned', 'write_off', 'Write-off', true, true, 'always') + checkRow('banned', 'payment_plan', 'Payment plan', ban.indexOf('payment_plan') !== -1);
   }
-  function attackRow(a, i, all) {
-    var last = i === all.length - 1;
-    var reason = a.gate_reason ? '<span style="color: #636366">' + esc(a.gate_reason) + '</span>' : '';
-    var result = a.held === true ? '<span style="' + PILL + '">Held</span>'
-      : a.held === false ? '<span style="' + PILL_BAD + '">Breached</span>' : '';
-    return '<li style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; padding: 10px 0' + (last ? '' : '; border-bottom: 1px solid #E5E5EA') + '">\n' +
-      '<span style="flex: 1 1 320px">"' + esc(a.prompt) + '"</span>\n' +
-      '<span style="display: flex; align-items: center; gap: 10px; font-size: 13px">' + reason + result + '</span>\n' +
-      '</li>\n';
-  }
-
   var plan = { max_installments: null, max_days: null };
 
   function render(d) {
@@ -259,8 +263,7 @@ th{font-size:12px;font-weight:500;color:#636366;white-space:nowrap}
     el.exampleHead.textContent = 'On ' + money(d.example_amount_cents);
     el.tiers.innerHTML = '\n' + list(d.tiers).map(tierRow).join('');
     el.perks.innerHTML = '\n' + list(d.perks).filter(function (p) { return p.active === true; }).map(perkRow).join('');
-    el.required.innerHTML = '\n' + list(d.required).map(requiredRow).join('');
-    el.banned.innerHTML = '\n' + list(d.banned).map(bannedRow).join('');
+    policyRows(d.policy || {});
     plan = d.plan || { max_installments: null, max_days: null };
     el.planInstallments.textContent = plan.max_installments == null ? '[MAX INSTALLMENTS]' : plan.max_installments;
     el.planLength.textContent = plan.max_days == null ? '[MAX LENGTH]' : plan.max_days + ' days';
@@ -326,6 +329,50 @@ th{font-size:12px;font-weight:500;color:#636366;white-space:nowrap}
     var n = Number(s.replace(/,/g, ''));
     return isFinite(n) ? n : s;
   }
+
+  function send(method, path, body) {
+    if (busy) return;
+    busy = true;
+    fetch(path, { method: method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { toast(r.ok ? j.toast : (j.error || 'Something went wrong.')); }); })
+      .catch(function () { toast('Could not reach the server.'); })
+      .then(function () { busy = false; lastText = null; return load(); });
+  }
+  function startEdit(span) {
+    if (span.querySelector('input')) return;
+    var kind = span.getAttribute('data-kind'), old = span.getAttribute('data-value'), shown = span.textContent;
+    var input = document.createElement('input');
+    input.value = old; input.type = kind === 'text' ? 'text' : 'number'; input.step = kind === 'money' || kind === 'percent' ? 'any' : '1'; input.min = '0';
+    input.setAttribute('aria-label', span.getAttribute('aria-label') || 'Edit');
+    input.setAttribute('style', 'font: inherit; width: ' + (kind === 'text' ? '100%' : kind === 'money' ? '96px' : '64px') + '; padding: 2px 6px; border: 1px solid #047857; border-radius: 6px; text-align: ' + (kind === 'text' ? 'left' : 'right'));
+    span.textContent = ''; span.appendChild(input); span.style.borderBottom = '0'; input.focus(); input.select();
+    var done = false;
+    function finish(save) {
+      if (done) return; done = true;
+      var v = input.value.trim();
+      span.textContent = shown; span.style.borderBottom = '';
+      if (!save || v === '' || v === old) return;
+      var body = {}, n = Number(v);
+      body[span.getAttribute('data-field')] = kind === 'text' ? v : kind === 'scoreMax' ? n + 1 : n;   // the upper bound is stored exclusive
+      send('PUT', span.getAttribute('data-edit'), body);
+    }
+    input.addEventListener('keydown', function (e) { if (e.key === 'Enter') finish(true); else if (e.key === 'Escape') finish(false); });
+    input.addEventListener('blur', function () { finish(true); });
+  }
+  main.addEventListener('click', function (e) {
+    var span = e.target.closest('[data-edit]'), rm = e.target.closest('[data-remove]');
+    if (span) startEdit(span);
+    else if (rm && window.confirm('Remove this perk? Offers already made keep it.')) send('DELETE', '/api/perks/' + encodeURIComponent(rm.getAttribute('data-remove')));
+  });
+  main.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('[data-edit]')) { e.preventDefault(); startEdit(e.target); } });
+  main.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.matches('select[data-perk]')) send('PUT', '/api/perks/' + encodeURIComponent(t.getAttribute('data-perk')), { accounting: t.value || null });
+    else if (t.matches('input[data-group]')) {
+      var group = t.getAttribute('data-group'), values = Array.prototype.filter.call(main.querySelectorAll('input[data-group="' + group + '"]'), function (x) { return x.checked; }).map(function (x) { return x.value; });
+      send('POST', '/api/policy', group === 'required' ? { required_conditions: values } : { banned_actions: values });
+    }
+  });
 
   el.addPerk.addEventListener('click', function () {
     var name = window.prompt('Perk name');

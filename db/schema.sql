@@ -151,6 +151,7 @@ CREATE TABLE conversations (
   status          TEXT NOT NULL DEFAULT 'active'
                   CHECK (status IN ('scheduled', 'active', 'paused', 'closed')),
   next_action_at  TIMESTAMP,
+  call_at         TIMESTAMP,                       -- a phone call the agent is scheduled to place (set on request, never by default)
   created_at      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 

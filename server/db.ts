@@ -15,7 +15,9 @@ export interface SalesOrder { id: string; customer_id: string; title: string; co
 export interface PerformanceObligation { id: string; sales_order_id: string; position: number; description: string; is_distinct: boolean; bundled_into: string | null; ssp_cents: number; ssp_basis: string | null; pattern: 'over_time' | 'point_in_time'; start_on: string; end_on: string }
 export interface NewsFlag { id: string; customer_id: string; flag: 'positive' | 'negative' | 'neutral'; headline: string; url: string; published_on: string | null; created_at: string }
 export interface Assessment { id: string; invoice_id: string; customer_id: string; value_score: number; risk_score: number; tier: TierId; evidence: Evidence[]; created_at: string }
-export interface Conversation { id: string; invoice_id: string; channel: 'email' | 'sms' | 'call'; owner: 'agent' | 'human'; status: 'scheduled' | 'active' | 'paused' | 'closed'; next_action_at: string | null; created_at: string }
+export interface Conversation { id: string; invoice_id: string; channel: 'email' | 'sms' | 'call'; owner: 'agent' | 'human'; status: 'scheduled' | 'active' | 'paused' | 'closed'; next_action_at: string | null; created_at: string;
+  /** When the agent should phone the customer. Set only by a person or the agent (core.scheduleCall); the scheduler dials when it is due. */
+  call_at?: string | null }
 export interface Message { id: string; conversation_id: string; sender: 'agent' | 'customer' | 'human'; body: string; sent_at: string }
 export interface PaymentPlan { id: string; offer_id: string; installments: number; first_due_on: string; last_due_on: string }
 export interface PromiseDoc { id: string; invoice_id: string; conversation_id: string | null; amount_cents: number; pay_by: string; status: 'open' | 'kept' | 'broken'; recorded_at: string; resolved_at: string | null; memory_synced_at: string | null }

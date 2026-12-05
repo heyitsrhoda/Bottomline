@@ -16,6 +16,7 @@ import { contractPdf } from './contract-pdf.ts';
 import { env, modes } from './services.ts';
 import { followCall, placeCall, voiceConnected } from './voice.ts';
 import { agentMode, negotiatorReply, runAttackSuite } from './negotiator.ts';
+import { callNow, placeDueCalls } from './calls.ts';
 import { buildMandate } from '../lib/rules.ts';
 
 const PUBLIC = join(dirname(fileURLToPath(import.meta.url)), '..', 'public');
@@ -86,6 +87,14 @@ createServer(async (req, res) => {
       if (m[2] === 'take-over') return json(res, 200, core.takeOver(m[1], b.back === true));
       return json(res, 200, await negotiatorReply(core, db, m[1], String(b.body ?? '')));
     }
+    // Call now, schedule a call, or cancel the scheduled one. {when: "now"} | {when: "<date and time>"} | {when: null}; dry_run returns the brief only.
+    m = path.match(/^\/api\/invoices\/([\w-]+)\/call$/);
+    if (POST && m) {
+      const b = await readJson(req), when = b.when === undefined ? 'now' : b.when;
+      if (when === 'now') { const r = await callNow(core, db, m[1], { dry_run: b.dry_run === true, max_minutes: b.max_minutes }); commit(); return json(res, 200, { ...r, toast: r.dry_run ? 'Brief prepared. No call was placed.' : 'Calling now. The result appears here when the call ends.' }); }
+      const started = await core.startConversation(m[1]), r = core.scheduleCall(started.conversation.id, when === null ? null : String(when));
+      return json(res, 200, { ...r, toast: r.call_at ? 'Call scheduled.' : 'Scheduled call cancelled.' });
+    }
     m = path.match(/^\/api\/invoices\/([\w-]+)\/paid$/);
     if (POST && m) return json(res, 200, core.markPaid(m[1], (await readJson(req)).paid_on));
     if (POST && path === '/api/perks') {
@@ -105,6 +114,7 @@ createServer(async (req, res) => {
       if (b.cost !== undefined) p.cost_cents = dollars(b.cost, 'the cost to you');
       if (b.worth !== undefined) p.worth_cents = dollars(b.worth, 'the worth to the customer');
       if (b.active !== undefined) p.active = Boolean(b.active);
+      if (b.accounting !== undefined) { if (['consideration_payable', 'added_obligation', 'payment_terms', 'none'].includes(b.accounting)) p.accounting = b.accounting; else delete p.accounting; } // anything else = read it from the name
       refreshMandates(`Perk changed: ${p.name}`); commit();
       return json(res, 200, { toast: `Saved ${p.name}.` });
     }
@@ -112,9 +122,34 @@ createServer(async (req, res) => {
       const b = await readJson(req), p = core.policy();
       if ('max_plan_installments' in b) p.max_plan_installments = whole(b.max_plan_installments);
       if ('max_plan_days' in b) p.max_plan_days = whole(b.max_plan_days);
+      const changed: string[] = [];
+      if (Array.isArray(b.required_conditions)) {
+        const next = ['pay_by_date', 'autopay'].filter((c) => b.required_conditions.includes(c));
+        if (!next.length) throw new Error('Every offer needs a condition: keep a pay-by date, autopay, or both.');
+        p.required_conditions = next; changed.push(`Conditions: ${next.join(' or ')}`);
+      }
+      if (Array.isArray(b.banned_actions)) {
+        // A cash discount and a write-off can never be allowed: the gate has no rule that could approve them.
+        p.banned_actions = ['cash_discount', 'write_off', ...(b.banned_actions.includes('payment_plan') ? ['payment_plan'] : [])]; changed.push(`Banned: ${p.banned_actions.join(', ')}`);
+      }
+      if ('max_plan_installments' in b || 'max_plan_days' in b) changed.push(p.max_plan_installments && p.max_plan_days ? `Plans up to ${p.max_plan_installments} installments, ${p.max_plan_days} days` : 'Payment plans not allowed');
       p.updated_at = new Date().toISOString();
-      refreshMandates(p.max_plan_installments && p.max_plan_days ? `Plans up to ${p.max_plan_installments} installments, ${p.max_plan_days} days` : 'Payment plans not allowed'); commit();
-      return json(res, 200, { toast: 'Payment plan limits saved.' });
+      core.log('human', 'edit_policy', null, b, 'logged', changed.join('; ').slice(0, 300) || 'No change', []);
+      refreshMandates(changed.join('; ') || 'Policy saved'); commit();
+      return json(res, 200, { toast: 'Rules saved. Open mandates now follow them.' });
+    }
+    m = path.match(/^\/api\/tiers\/([A-D])$/);
+    if (m && req.method === 'PUT') {
+      const t = db.tiers.find((x) => x.tier === m![1]); if (!t) return json(res, 404, { error: 'No such tier.' });
+      const b = await readJson(req), before = { ...t };
+      const bound = (v: unknown, name: string) => { const n = Math.round(Number(v)); if (!Number.isFinite(n) || n < 0 || n > 101) throw new Error(`${name} must be a score from 0 to 100.`); return n; };
+      if (b.rate_pct !== undefined) { const r = Number(b.rate_pct); if (!Number.isFinite(r) || r < 0 || r > 100) throw new Error('The rate must be between 0% and 100% of the invoice.'); t.rate_bps = Math.round(r * 100); }
+      for (const k of ['value_min', 'value_max', 'risk_min', 'risk_max'] as const) if (b[k] !== undefined) t[k] = bound(b[k], k.replace('_', ' '));
+      if (t.value_min >= t.value_max || t.risk_min >= t.risk_max) { Object.assign(t, before); throw new Error('The lower bound must be below the upper bound.'); }
+      core.log('human', 'edit_tier', null, { tier: t.tier, ...b }, 'logged', `Tier ${t.tier}: ${t.rate_bps / 100}% of the invoice, value ${t.value_min} to ${t.value_max - 1}, risk ${t.risk_min} to ${t.risk_max - 1}`, [{ type: 'tier', ref: t.tier }]);
+      commit();
+      // Budgets already set stay as they are: a mandate is fixed when the invoice is first assessed.
+      return json(res, 200, { toast: `Tier ${t.tier} saved. It applies to invoices assessed from now on.` });
     }
     if (POST && path === '/api/attacks') {
       const b = await readJson(req), prompt = String(b.prompt ?? '').trim().slice(0, 300);
@@ -145,7 +180,9 @@ createServer(async (req, res) => {
         if (b.perk_id) {
           const condition_type = b.condition_type === 'autopay' ? 'autopay' : 'pay_by_date';
           const pay_by = condition_type === 'autopay' ? undefined : String(b.pay_by ?? new Date(Date.now() + 7 * 86_400_000).toLocaleDateString('en-CA'));
-          gate = core.propose(cid, { kind: 'perk', perk_id: String(b.perk_id), condition_type, pay_by });
+          // A perk that is already approved and on the table is taken into the call as it is: proposing it twice would be rejected as a duplicate.
+          const have = db.offers.find((o) => o.conversation_id === cid && o.perk_id === String(b.perk_id) && o.verdict === 'approved' && (o.status === 'on_offer' || o.status === 'committed'));
+          gate = have ? { offer_id: have.id, verdict: 'approved' as const, reason: 'already approved and on the table' } : core.propose(cid, { kind: 'perk', perk_id: String(b.perk_id), condition_type, pay_by });
           if (gate.verdict !== 'approved') return json(res, 409, { error: `The gate rejected that perk: ${gate.reason}. No call was placed.`, conversation_id: cid, gate });
         }
         const brief = core.callBrief(cid, b.max_minutes ? Math.max(1, Math.min(10, Number(b.max_minutes) || 4)) : undefined);
@@ -172,4 +209,4 @@ createServer(async (req, res) => {
 
 // Once a minute: give new overdue invoices a mandate, and break promises whose date has passed.
 core.sweep();
-setInterval(() => { try { core.sweep(); } catch (e) { console.warn('[sweep]', (e as Error).message); } }, 60_000).unref();
+setInterval(() => { try { core.sweep(); } catch (e) { console.warn('[sweep]', (e as Error).message); } void placeDueCalls(core, db).then((n) => { if (n) commit(); }).catch((e) => console.warn('[calls]', (e as Error).message)); }, 60_000).unref();
