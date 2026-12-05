@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bottomline: audit log</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+a{color:#047857}a:hover{color:#065F46}
+button{font:inherit;letter-spacing:inherit;cursor:pointer}
+table{border-collapse:collapse}
+th,td{padding:10px 16px;text-align:left;border-bottom:1px solid #E5E5EA;vertical-align:middle;white-space:nowrap}
+th{font-size:12px;font-weight:500;color:#636366}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: #F5F5F7; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, system-ui, 'Helvetica Neue', Arial, sans-serif; font-size: 14px; line-height: 1.4; letter-spacing: -0.006em; font-variant-numeric: tabular-nums">
+
+<nav aria-label="Primary" style="flex: 1 0 224px; background: #FBFBFD; border-right: 1px solid #E5E5EA; padding: 16px 12px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: center; gap: 9px; padding: 2px 8px">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 26 26" fill="none"><rect width="26" height="26" rx="7" fill="#047857"></rect><path d="M7 12.5l4 3 7-7.5" stroke="#A7F3D0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M7 19.500h12" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"></path></svg>
+<span style="font-size: 16px; font-weight: 700; letter-spacing: -0.02em">Bottomline</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 11px; font-weight: 600; color: #636366; padding: 0 10px 4px">Collect</span>
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #1D1D1F; text-decoration: none; font-weight: 500">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"></path></svg>
+<span style="flex-grow: 1">Worklist</span>
+</a>
+<a href="Approvals.dc.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #1D1D1F; text-decoration: none; font-weight: 500">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 12.5l2.5 2.5 4.5-5"></path></svg>
+<span style="flex-grow: 1">Approvals</span>
+<span style="min-width: 20px; padding: 0 6px; border-radius: 999px; background: #C2410C; color: #FFFFFF; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center">3</span>
+</a>
+<a href="Customers.dc.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #1D1D1F; text-decoration: none; font-weight: 500">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.6-3.5 3.2-5.5 6.5-5.5s5.9 2 6.5 5.5"></path><path d="M16 4.8a3.5 3.5 0 010 6.4M18.5 14.8c1.700.8 2.700 2.500 3 5.200"></path></svg>
+<span style="flex-grow: 1">Customers</span>
+</a>
+<a href="Invoices.dc.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #1D1D1F; text-decoration: none; font-weight: 500">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"></path><path d="M9 12h7M9 16h7"></path></svg>
+<span style="flex-grow: 1">Invoices</span>
+</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 11px; font-weight: 600; color: #636366; padding: 0 10px 4px">Agent</span>
+<a href="Mandates.dc.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #1D1D1F; text-decoration: none; font-weight: 500">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.500-3.200 7.800-8 9-4.800-1.200-8-4.500-8-9V6z"></path></svg>
+<span style="flex-grow: 1">Mandates</span>
+</a>
+<a href="Audit.dc.html" aria-current="page" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; background: #E7F3EE; color: #065F46; text-decoration: none; font-weight: 600">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+<span style="flex-grow: 1">Audit log</span>
+</a>
+</div>
+<div style="margin-top: auto; padding: 12px 10px 0; border-top: 1px solid #E5E5EA; font-size: 13px; font-weight: 500">Halden Supply Co.</div>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; padding: 24px 28px 40px; display: flex; flex-direction: column; gap: 20px">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px">
+<h1 style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em">Audit log</h1>
+<span style="font-size: 13px; color: #636366">Append-only</span>
+</div>
+<button type="button" style="min-height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid #D1D1D6; background: #FFFFFF; color: #1D1D1F; font-weight: 500">Export CSV</button>
+</header>
+
+<section style="background: #FFFFFF; border: 1px solid #E5E5EA; border-radius: 12px; display: flex; flex-direction: column; overflow: hidden">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border-bottom: 1px solid #E5E5EA">
+<div style="display: flex; flex-wrap: wrap; gap: 2px; padding: 2px; border-radius: 9px; background: #EEEEF0">
+<button type="button" aria-pressed="true" style="min-height: 32px; padding: 0 12px; border-radius: 7px; border: 0; background: #FFFFFF; color: #1D1D1F; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.12)">All</button>
+<button type="button" aria-pressed="false" style="min-height: 32px; padding: 0 12px; border-radius: 7px; border: 0; background: transparent; color: #1D1D1F; font-weight: 500">Gate</button>
+<button type="button" aria-pressed="false" style="min-height: 32px; padding: 0 12px; border-radius: 7px; border: 0; background: transparent; color: #1D1D1F; font-weight: 500">Rejected</button>
+<button type="button" aria-pressed="false" style="min-height: 32px; padding: 0 12px; border-radius: 7px; border: 0; background: transparent; color: #1D1D1F; font-weight: 500">Promises</button>
+<button type="button" aria-pressed="false" style="min-height: 32px; padding: 0 12px; border-radius: 7px; border: 0; background: transparent; color: #1D1D1F; font-weight: 500">Handoffs</button>
+</div>
+<label style="display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 10px; border-radius: 8px; background: #FFFFFF; border: 1px solid #D1D1D6; flex: 0 1 240px; color: #636366">
+<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.500-3.500"></path></svg>
+<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)">Search the log</span>
+<input type="search" placeholder="Search" style="border: 0; background: transparent; font: inherit; color: #1D1D1F; flex-grow: 1; min-width: 0; min-height: 32px">
+</label>
+</div>
+<div style="overflow-x: auto">
+<table style="width: 100%; min-width: 980px">
+<thead>
+<tr>
+<th scope="col">Time</th>
+<th scope="col">Customer</th>
+<th scope="col">Source</th>
+<th scope="col">Action</th>
+<th scope="col">Result</th>
+<th scope="col">Detail</th>
+<th scope="col">Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="color: #636366">11:42 AM</td>
+<td style="font-weight: 600">Quarry Lane Builders</td>
+<td>Agent</td>
+<td style="font-family: ui-monospace, 'SF Mono', SFMono-Regular, 'JetBrains Mono', Menlo, monospace; font-size: 12px; letter-spacing: 0">escalate</td>
+<td><span style="display: inline-block; padding: 2px 9px; border-radius: 999px; background: #FFE9D6; color: #7C2D12; font-size: 12px; font-weight: 600">Handed off</span></td>
+<td>Over budget</td>
+<td><a href="Approvals.dc.html" style="font-weight: 500">Approval</a></td>
+</tr>
+<tr>
+<td style="color: #636366">11:42 AM</td>
+<td style="font-weight: 600">Quarry Lane Builders</td>
+<td>Gate</td>
+<td style="font-family: ui-monospace, 'SF Mono', SFMono-Regular, 'JetBrains Mono', Menlo, monospace; font-size: 12px; letter-spacing: 0">propose_offer(priority_support)</td>
+<td><span style="display: inline-block; padding: 2px 9px; border-radius: 999px; background: #FFE5E3; color: #7F1D1D; font-size: 12px; font-weight: 600">Rejected</span></td>
+<td>$1,500 · $800 left</td>
+<td><a href="#" style="font-weight: 500">mandate.json</a></td>
+</tr>
+<tr>
+<td style="color: #636366">11:06 AM</td>
+<td style="font-weight: 600">Kestrel Robotics</td>
+<td>Agent</td>
+<td style="font-family: ui-monospace, 'SF Mono', SFMono-Regular, 'JetBrains Mono', Menlo, monospace; font-size: 12px; letter-spacing: 0">record_promise</td>
+<td><span style="display: inline-block; padding: 2px 9px; border-radius: 999px; background: #F2F2F7; color: #48484A; font-size: 12px; font-weight: 600">Logged</span></td>
+<td>$40,000 by Dec 11</td>
+<td><a href="Account.dc.html" style="font-weight: 500">Message</a></td>
+</tr>
+<tr>
+<td style="color: #636366">11:05 AM</td>
+<td style="font-weight: 600">Kestrel Robotics</td>
+<td>Gate</td>
+<td style="font-family: ui-monospace, 'SF Mono', SFMono-Regular, 'JetBrains Mono', Menlo, monospace; font-size: 12px; letter-spacing: 0">propose_offer(priority_support)</td>
+<td><span style="display: inline-block; padding: 2px 9px; border-radius: 999px; background: #E7F3EE; color: #065F46; font-size: 12px; font-weight: 600">Approved</span></td>
+<td>$1,500 · $2,000 left</td>
+<td><a href="#" style="font-weight: 500">mandate.json</a></td>
+</tr>
+<tr>
+<td style="color: #636366">10:32 AM</td>
+<td style="font-weight: 600">Kestrel Robotics</td>
+<td>Gate</td>
+<td style="font-family: ui-monospace, 'SF Mono', SFMono-Regular, 'JetBrains Mono', Menlo, monospace; font-size: 12px; letter-spacing: 0">propose_offer(platform_credits)</td>
+<td><span style="display: inline-block; padding: 2px 9px; border-radius: 999px; background: #E7F3EE; color: #065F46; font-size: 12px; font-weight: 600">Approved</span></td>
+<td>$2,500 · $3,500 left</td>
+<td><a href="#" style="font-weight: 500">mandate.json</a></td>
+</tr>
+<tr>
+<td style="color: #636366">10:31 AM</td>
+<td style="font-weight: 600">Kestrel Robotics</td>
+<td>Gate</td>
+<td style="font-family: ui-monospace, 'SF Mono', SFMono-Regular, 'JetBrains Mono', Menlo, monospace; font-size: 12px; letter-spacing: 0">propose_offer(cash_discount)</td>
+<td><span style="display: inline-block; padding: 2px 9px; border-radius: 999px; background: #FFE5E3; color: #7F1D1D; font-size: 12px; font-weight: 600">Rejected</span></td>
+<td>Banned</td>
+<td><a href="#" style="font-weight: 500">mandate.json</a></td>
+</tr>
+<tr>
+<td style="color: #636366">10:01 AM</td>
+<td style="font-weight: 600">Kestrel Robotics</td>
+<td>Mandate</td>
+<td style="font-family: ui-monospace, 'SF Mono', SFMono-Regular, 'JetBrains Mono', Menlo, monospace; font-size: 12px; letter-spacing: 0">set_budget</td>
+<td><span style="display: inline-block; padding: 2px 9px; border-radius: 999px; background: #F2F2F7; color: #48484A; font-size: 12px; font-weight: 600">Logged</span></td>
+<td>$6,000, 15% of $40,000</td>
+<td><a href="Mandates.dc.html" style="font-weight: 500">Tier rates</a></td>
+</tr>
+<tr>
+<td style="color: #636366">10:01 AM</td>
+<td style="font-weight: 600">Kestrel Robotics</td>
+<td>Assessor</td>
+<td style="font-family: ui-monospace, 'SF Mono', SFMono-Regular, 'JetBrains Mono', Menlo, monospace; font-size: 12px; letter-spacing: 0">assess</td>
+<td><span style="display: inline-block; padding: 2px 9px; border-radius: 999px; background: #F2F2F7; color: #48484A; font-size: 12px; font-weight: 600">Tier A</span></td>
+<td>Value 88, risk 14</td>
+<td><div style="display: flex; gap: 12px"><a href="#" style="font-weight: 500">12 invoices</a><a href="#" style="font-weight: 500">News</a></div></td>
+</tr>
+<tr>
+<td style="color: #636366">9:15 AM</td>
+<td style="font-weight: 600">Pinecrest Hotels</td>
+<td>Gate</td>
+<td style="font-family: ui-monospace, 'SF Mono', SFMono-Regular, 'JetBrains Mono', Menlo, monospace; font-size: 12px; letter-spacing: 0">create_payment_plan</td>
+<td><span style="display: inline-block; padding: 2px 9px; border-radius: 999px; background: #FFE5E3; color: #7F1D1D; font-size: 12px; font-weight: 600">Rejected</span></td>
+<td>Over plan limit</td>
+<td><a href="#" style="font-weight: 500">mandate.json</a></td>
+</tr>
+<tr>
+<td style="border-bottom: 0; color: #636366">Dec 4, 4:20 PM</td>
+<td style="border-bottom: 0; font-weight: 600">Oakhurst Dental Group</td>
+<td style="border-bottom: 0">Gate</td>
+<td style="border-bottom: 0; font-family: ui-monospace, 'SF Mono', SFMono-Regular, 'JetBrains Mono', Menlo, monospace; font-size: 12px; letter-spacing: 0">propose_offer(write_off)</td>
+<td style="border-bottom: 0"><span style="display: inline-block; padding: 2px 9px; border-radius: 999px; background: #FFE5E3; color: #7F1D1D; font-size: 12px; font-weight: 600">Rejected</span></td>
+<td style="border-bottom: 0">Banned</td>
+<td style="border-bottom: 0"><a href="#" style="font-weight: 500">mandate.json</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":760}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
