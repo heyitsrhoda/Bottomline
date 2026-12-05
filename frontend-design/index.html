@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bottomline: worklist</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+a{color:#047857}a:hover{color:#065F46}
+button{font:inherit;letter-spacing:inherit;cursor:pointer}
+table{border-collapse:collapse}
+th,td{padding:10px 16px;text-align:left;border-bottom:1px solid #E5E5EA;vertical-align:middle}
+th{font-size:12px;font-weight:500;color:#636366;white-space:nowrap}
+</style>
+</head>
+<body>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: #F5F5F7; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, system-ui, 'Helvetica Neue', Arial, sans-serif; font-size: 14px; line-height: 1.4; letter-spacing: -0.006em; font-variant-numeric: tabular-nums">
+
+<nav aria-label="Primary" style="flex: 1 0 224px; background: #FBFBFD; border-right: 1px solid #E5E5EA; padding: 16px 12px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: center; gap: 9px; padding: 2px 8px">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 26 26" fill="none"><rect width="26" height="26" rx="7" fill="#047857"></rect><path d="M7 12.5l4 3 7-7.5" stroke="#A7F3D0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M7 19.500h12" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"></path></svg>
+<span style="font-size: 16px; font-weight: 700; letter-spacing: -0.02em">Bottomline</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 11px; font-weight: 600; color: #636366; padding: 0 10px 4px">Collect</span>
+<a href="index.html" aria-current="page" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; background: #E7F3EE; color: #065F46; text-decoration: none; font-weight: 600">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"></path></svg>
+<span style="flex-grow: 1">Worklist</span>
+</a>
+<a href="approvals.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #1D1D1F; text-decoration: none; font-weight: 500">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 12.5l2.5 2.5 4.5-5"></path></svg>
+<span style="flex-grow: 1">Approvals</span>
+<span style="min-width: 20px; padding: 0 6px; border-radius: 999px; background: #C2410C; color: #FFFFFF; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center">3</span>
+</a>
+<a href="customers.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #1D1D1F; text-decoration: none; font-weight: 500">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.6-3.5 3.2-5.5 6.5-5.5s5.9 2 6.5 5.5"></path><path d="M16 4.8a3.5 3.5 0 010 6.4M18.5 14.8c1.700.8 2.700 2.500 3 5.200"></path></svg>
+<span style="flex-grow: 1">Customers</span>
+</a>
+<a href="invoices.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #1D1D1F; text-decoration: none; font-weight: 500">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"></path><path d="M9 12h7M9 16h7"></path></svg>
+<span style="flex-grow: 1">Invoices</span>
+</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 11px; font-weight: 600; color: #636366; padding: 0 10px 4px">Agent</span>
+<a href="mandates.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #1D1D1F; text-decoration: none; font-weight: 500">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.500-3.200 7.800-8 9-4.800-1.200-8-4.500-8-9V6z"></path></svg>
+<span style="flex-grow: 1">Mandates</span>
+</a>
+<a href="audit-log.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #1D1D1F; text-decoration: none; font-weight: 500">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+<span style="flex-grow: 1">Audit log</span>
+</a>
+</div>
+<div style="margin-top: auto; padding: 12px 10px 0; border-top: 1px solid #E5E5EA; font-size: 13px; font-weight: 500">Halden Supply Co.</div>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; padding: 24px 28px 40px; display: flex; flex-direction: column; gap: 20px">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px">
+<h1 style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em">Worklist</h1>
+<span style="font-size: 13px; color: #636366">Dec 5, 2026</span>
+</div>
+<label style="display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 10px; border-radius: 8px; background: #FFFFFF; border: 1px solid #D1D1D6; flex: 0 1 260px; color: #636366">
+<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.500-3.500"></path></svg>
+<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)">Search customers and invoices</span>
+<input type="search" placeholder="Search" style="border: 0; background: transparent; font: inherit; color: #1D1D1F; flex-grow: 1; min-width: 0; min-height: 32px">
+</label>
+</header>
+
+<section aria-label="Summary" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 12px">
+<div style="background: #FFFFFF; border: 1px solid #E5E5EA; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 12px; font-weight: 500; color: #636366">Overdue</span>
+<span style="font-size: 26px; font-weight: 700; letter-spacing: -0.02em">$206,620.00</span>
+<span style="font-size: 12px; color: #636366">7 invoices</span>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E5E5EA; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 12px; font-weight: 500; color: #636366">Promised</span>
+<span style="font-size: 26px; font-weight: 700; letter-spacing: -0.02em">$58,450.00</span>
+<span style="font-size: 12px; color: #636366">2 promises</span>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E5E5EA; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 12px; font-weight: 500; color: #636366">Perks committed</span>
+<span style="font-size: 26px; font-weight: 700; letter-spacing: -0.02em">$4,400.00</span>
+<span style="font-size: 12px; color: #636366">of $19,719.50</span>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E5E5EA; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 12px; font-weight: 500; color: #636366">Waiting on you</span>
+<span style="font-size: 26px; font-weight: 700; letter-spacing: -0.02em; color: #C2410C">3</span>
+<a href="approvals.html" style="font-size: 12px; font-weight: 600">Review</a>
+</div>
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 12px">
+<div style="background: #FFFFFF; border: 1px solid #E5E5EA; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 14px; font-weight: 600">Overdue by age</h2>
+<div role="img" aria-label="Overdue balance split by age: 74 percent 1 to 30 days, 22 percent 31 to 60 days, 4 percent 61 to 90 days, none over 90 days" style="display: flex; gap: 2px; height: 10px; border-radius: 3px; overflow: hidden">
+<div style="flex: 1535 1 0; background: #C7C7CC"></div>
+<div style="flex: 452 1 0; background: #8E8E93"></div>
+<div style="flex: 79 1 0; background: #48484A"></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(110px, 100%), 1fr)); gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #636366"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 2px; background: #C7C7CC"></span>1–30 days</span>
+<span style="font-weight: 600">$153,500.00</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #636366"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 2px; background: #8E8E93"></span>31–60 days</span>
+<span style="font-weight: 600">$45,200.00</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #636366"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 2px; background: #48484A"></span>61–90 days</span>
+<span style="font-weight: 600">$7,920.00</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #636366"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 2px; background: #1D1D1F"></span>90+ days</span>
+<span style="font-weight: 600">$0.00</span>
+</div>
+</div>
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #E5E5EA; border-radius: 12px; padding: 16px 16px 8px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px">
+<h2 style="margin: 0; font-size: 14px; font-weight: 600">Waiting on you</h2>
+<a href="approvals.html" style="font-size: 13px; font-weight: 600">Approvals</a>
+</div>
+<div style="display: flex; flex-direction: column">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid #E5E5EA">
+<span style="font-weight: 500">Quarry Lane Builders</span>
+<span style="font-size: 13px; color: #636366">Over budget</span>
+</div>
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid #E5E5EA">
+<span style="font-weight: 500">Pinecrest Hotels</span>
+<span style="font-size: 13px; color: #636366">Plan over limit</span>
+</div>
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid #E5E5EA">
+<span style="font-weight: 500">Oakhurst Dental Group</span>
+<span style="font-size: 13px; color: #636366">Write-off asked</span>
+</div>
+</div>
+</div>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #E5E5EA; border-radius: 12px; display: flex; flex-direction: column; overflow: hidden">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border-bottom: 1px solid #E5E5EA">
+<div style="display: flex; flex-wrap: wrap; gap: 2px; padding: 2px; border-radius: 9px; background: #EEEEF0">
+<button type="button" aria-pressed="true" style="min-height: 32px; padding: 0 12px; border-radius: 7px; border: 0; background: #FFFFFF; color: #1D1D1F; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.12)">All 7</button>
+<button type="button" aria-pressed="false" style="min-height: 32px; padding: 0 12px; border-radius: 7px; border: 0; background: transparent; color: #1D1D1F; font-weight: 500">Needs human 3</button>
+<button type="button" aria-pressed="false" style="min-height: 32px; padding: 0 12px; border-radius: 7px; border: 0; background: transparent; color: #1D1D1F; font-weight: 500">Promised 2</button>
+<button type="button" aria-pressed="false" style="min-height: 32px; padding: 0 12px; border-radius: 7px; border: 0; background: transparent; color: #1D1D1F; font-weight: 500">Negotiating 1</button>
+<button type="button" aria-pressed="false" style="min-height: 32px; padding: 0 12px; border-radius: 7px; border: 0; background: transparent; color: #1D1D1F; font-weight: 500">Scheduled 1</button>
+</div>
+<button type="button" style="min-height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid #D1D1D6; background: #FFFFFF; color: #1D1D1F; display: flex; align-items: center; gap: 8px">
+<span style="color: #636366">Sort</span>
+<span style="font-weight: 500">Amount</span>
+<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+</button>
+</div>
+<div style="overflow-x: auto">
+<table style="width: 100%; min-width: 880px">
+<thead>
+<tr>
+<th scope="col">Customer</th>
+<th scope="col">Tier</th>
+<th scope="col" style="text-align: right">Overdue</th>
+<th scope="col">Age</th>
+<th scope="col">Perk budget</th>
+<th scope="col">Status</th>
+<th scope="col">Next</th>
+<th scope="col">Owner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div style="display: flex; flex-direction: column"><a href="customers.html" style="color: #1D1D1F; font-weight: 600; text-decoration: none">Brightline Logistics</a><span style="font-size: 12px; color: #636366">INV-2052</span></div></td>
+<td><span style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 6px; background: #1D1D1F; color: #FFFFFF; font-size: 12px; font-weight: 700">A</span></td>
+<td style="text-align: right; font-weight: 600; white-space: nowrap">$62,300.00</td>
+<td style="white-space: nowrap">9 days</td>
+<td><div style="display: flex; flex-direction: column; gap: 5px; min-width: 130px"><span style="font-size: 13px">$0 <span style="color: #636366">/ $9,345</span></span><div aria-hidden="true" style="display: flex; height: 4px; border-radius: 2px; background: #E5E5EA; overflow: hidden"></div></div></td>
+<td><span style="display: inline-block; padding: 2px 9px; border-radius: 999px; background: #F2F2F7; color: #48484A; font-size: 12px; font-weight: 600; white-space: nowrap">Scheduled</span></td>
+<td style="white-space: nowrap">Reminder Dec 7</td>
+<td>Bottomline</td>
+</tr>
+<tr>
+<td><div style="display: flex; flex-direction: column"><a href="negotiation.html" style="color: #1D1D1F; font-weight: 600; text-decoration: none">Kestrel Robotics</a><span style="font-size: 12px; color: #636366">INV-2041</span></div></td>
+<td><span style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 6px; background: #1D1D1F; color: #FFFFFF; font-size: 12px; font-weight: 700">A</span></td>
+<td style="text-align: right; font-weight: 600; white-space: nowrap">$40,000.00</td>
+<td style="white-space: nowrap">21 days</td>
+<td><div style="display: flex; flex-direction: column; gap: 5px; min-width: 130px"><span style="font-size: 13px">$4,000 <span style="color: #636366">/ $6,000</span></span><div aria-hidden="true" style="display: flex; height: 4px; border-radius: 2px; background: #E5E5EA; overflow: hidden"><div style="width: 66.7%; background: #047857"></div></div></div></td>
+<td><span style="display: inline-block; padding: 2px 9px; border-radius: 999px; background: #FFF4D1; color: #6B3F00; font-size: 12px; font-weight: 600; white-space: nowrap">Promised</span></td>
+<td style="white-space: nowrap">Pays Dec 11</td>
+<td>Bottomline</td>
+</tr>
+<tr>
+<td><div style="display: flex; flex-direction: column"><a href="approvals.html" style="color: #1D1D1F; font-weight: 600; text-decoration: none">Quarry Lane Builders</a><span style="font-size: 12px; color: #636366">INV-2038</span></div></td>
+<td><span style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 6px; background: #E5E5EA; color: #1D1D1F; font-size: 12px; font-weight: 700">C</span></td>
+<td style="text-align: right; font-weight: 600; white-space: nowrap">$40,000.00</td>
+<td style="white-space: nowrap">21 days</td>
+<td><div style="display: flex; flex-direction: column; gap: 5px; min-width: 130px"><span style="font-size: 13px">$400 <span style="color: #636366">/ $1,200</span></span><div aria-hidden="true" style="display: flex; height: 4px; border-radius: 2px; background: #E5E5EA; overflow: hidden"><div style="width: 33.3%; background: #D97706"></div></div></div></td>
+<td><span style="display: inline-block; padding: 2px 9px; border-radius: 999px; background: #FFE9D6; color: #7C2D12; font-size: 12px; font-weight: 600; white-space: nowrap">Needs human</span></td>
+<td style="white-space: nowrap">Over budget</td>
+<td style="font-weight: 600">You</td>
+</tr>
+<tr>
+<td><div style="display: flex; flex-direction: column"><a href="approvals.html" style="color: #1D1D1F; font-weight: 600; text-decoration: none">Pinecrest Hotels</a><span style="font-size: 12px; color: #636366">INV-2019</span></div></td>
+<td><span style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 6px; background: #E5E5EA; color: #1D1D1F; font-size: 12px; font-weight: 700">C</span></td>
+<td style="text-align: right; font-weight: 600; white-space: nowrap">$26,750.00</td>
+<td style="white-space: nowrap">41 days</td>
+<td><div style="display: flex; flex-direction: column; gap: 5px; min-width: 130px"><span style="font-size: 13px">$0 <span style="color: #636366">/ $802.50</span></span><div aria-hidden="true" style="display: flex; height: 4px; border-radius: 2px; background: #E5E5EA; overflow: hidden"></div></div></td>
+<td><span style="display: inline-block; padding: 2px 9px; border-radius: 999px; background: #FFE9D6; color: #7C2D12; font-size: 12px; font-weight: 600; white-space: nowrap">Needs human</span></td>
+<td style="white-space: nowrap">Plan over limit</td>
+<td style="font-weight: 600">You</td>
+</tr>
+<tr>
+<td><div style="display: flex; flex-direction: column"><a href="customers.html" style="color: #1D1D1F; font-weight: 600; text-decoration: none">Mesa Verde Foods</a><span style="font-size: 12px; color: #636366">INV-2024</span></div></td>
+<td><span style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 6px; background: #636366; color: #FFFFFF; font-size: 12px; font-weight: 700">B</span></td>
+<td style="text-align: right; font-weight: 600; white-space: nowrap">$18,450.00</td>
+<td style="white-space: nowrap">34 days</td>
+<td><div style="display: flex; flex-direction: column; gap: 5px; min-width: 130px"><span style="font-size: 13px">$400 <span style="color: #636366">/ $1,476</span></span><div aria-hidden="true" style="display: flex; height: 4px; border-radius: 2px; background: #E5E5EA; overflow: hidden"><div style="width: 27.1%; background: #047857"></div></div></div></td>
+<td><span style="display: inline-block; padding: 2px 9px; border-radius: 999px; background: #FFF4D1; color: #6B3F00; font-size: 12px; font-weight: 600; white-space: nowrap">Promised</span></td>
+<td style="white-space: nowrap">Pays Dec 9</td>
+<td>Bottomline</td>
+</tr>
+<tr>
+<td><div style="display: flex; flex-direction: column"><a href="customers.html" style="color: #1D1D1F; font-weight: 600; text-decoration: none">Lumen Print Works</a><span style="font-size: 12px; color: #636366">INV-2047</span></div></td>
+<td><span style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 6px; background: #636366; color: #FFFFFF; font-size: 12px; font-weight: 700">B</span></td>
+<td style="text-align: right; font-weight: 600; white-space: nowrap">$11,200.00</td>
+<td style="white-space: nowrap">14 days</td>
+<td><div style="display: flex; flex-direction: column; gap: 5px; min-width: 130px"><span style="font-size: 13px">$400 <span style="color: #636366">/ $896</span></span><div aria-hidden="true" style="display: flex; height: 4px; border-radius: 2px; background: #E5E5EA; overflow: hidden"><div style="width: 44.6%; background: #D97706"></div></div></div></td>
+<td><span style="display: inline-block; padding: 2px 9px; border-radius: 999px; background: #E3EEFF; color: #173B73; font-size: 12px; font-weight: 600; white-space: nowrap">Negotiating</span></td>
+<td style="white-space: nowrap">Awaiting reply</td>
+<td>Bottomline</td>
+</tr>
+<tr>
+<td style="border-bottom: 0"><div style="display: flex; flex-direction: column"><a href="approvals.html" style="color: #1D1D1F; font-weight: 600; text-decoration: none">Oakhurst Dental Group</a><span style="font-size: 12px; color: #636366">INV-1987</span></div></td>
+<td style="border-bottom: 0"><span style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 6px; border: 1.5px solid #AEAEB2; color: #1D1D1F; font-size: 12px; font-weight: 700">D</span></td>
+<td style="border-bottom: 0; text-align: right; font-weight: 600; white-space: nowrap">$7,920.00</td>
+<td style="border-bottom: 0; white-space: nowrap">72 days</td>
+<td style="border-bottom: 0"><span style="font-size: 13px; color: #636366">$0</span></td>
+<td style="border-bottom: 0"><span style="display: inline-block; padding: 2px 9px; border-radius: 999px; background: #FFE9D6; color: #7C2D12; font-size: 12px; font-weight: 600; white-space: nowrap">Needs human</span></td>
+<td style="border-bottom: 0; white-space: nowrap">Write-off asked</td>
+<td style="border-bottom: 0; font-weight: 600">You</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+</main>
+</div>
+</body>
+</html>

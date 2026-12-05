@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bottomline: approvals</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+a{color:#047857}a:hover{color:#065F46}
+button{font:inherit;letter-spacing:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: #F5F5F7; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, system-ui, 'Helvetica Neue', Arial, sans-serif; font-size: 14px; line-height: 1.4; letter-spacing: -0.006em; font-variant-numeric: tabular-nums">
+
+<nav aria-label="Primary" style="flex: 1 0 224px; background: #FBFBFD; border-right: 1px solid #E5E5EA; padding: 16px 12px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: center; gap: 9px; padding: 2px 8px">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 26 26" fill="none"><rect width="26" height="26" rx="7" fill="#047857"></rect><path d="M7 12.5l4 3 7-7.5" stroke="#A7F3D0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M7 19.500h12" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"></path></svg>
+<span style="font-size: 16px; font-weight: 700; letter-spacing: -0.02em">Bottomline</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 11px; font-weight: 600; color: #636366; padding: 0 10px 4px">Collect</span>
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #1D1D1F; text-decoration: none; font-weight: 500">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"></path></svg>
+<span style="flex-grow: 1">Worklist</span>
+</a>
+<a href="Approvals.dc.html" aria-current="page" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; background: #E7F3EE; color: #065F46; text-decoration: none; font-weight: 600">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 12.5l2.5 2.5 4.5-5"></path></svg>
+<span style="flex-grow: 1">Approvals</span>
+<span style="min-width: 20px; padding: 0 6px; border-radius: 999px; background: #C2410C; color: #FFFFFF; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center">3</span>
+</a>
+<a href="Customers.dc.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #1D1D1F; text-decoration: none; font-weight: 500">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.6-3.5 3.2-5.5 6.5-5.5s5.9 2 6.5 5.5"></path><path d="M16 4.8a3.5 3.5 0 010 6.4M18.5 14.8c1.700.8 2.700 2.500 3 5.200"></path></svg>
+<span style="flex-grow: 1">Customers</span>
+</a>
+<a href="Invoices.dc.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #1D1D1F; text-decoration: none; font-weight: 500">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"></path><path d="M9 12h7M9 16h7"></path></svg>
+<span style="flex-grow: 1">Invoices</span>
+</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 11px; font-weight: 600; color: #636366; padding: 0 10px 4px">Agent</span>
+<a href="Mandates.dc.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #1D1D1F; text-decoration: none; font-weight: 500">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.500-3.200 7.800-8 9-4.800-1.200-8-4.500-8-9V6z"></path></svg>
+<span style="flex-grow: 1">Mandates</span>
+</a>
+<a href="Audit.dc.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #1D1D1F; text-decoration: none; font-weight: 500">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+<span style="flex-grow: 1">Audit log</span>
+</a>
+</div>
+<div style="margin-top: auto; padding: 12px 10px 0; border-top: 1px solid #E5E5EA; font-size: 13px; font-weight: 500">Halden Supply Co.</div>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; padding: 24px 28px 40px; display: flex; flex-direction: column; gap: 20px">
+
+<header style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; min-height: 36px">
+<h1 style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em">Approvals</h1>
+<span style="font-size: 13px; color: #636366">3 open</span>
+</header>
+
+<section style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px">
+
+<div style="flex: 1 1 300px; min-width: 0; background: #FFFFFF; border: 1px solid #E5E5EA; border-radius: 12px; display: flex; flex-direction: column; overflow: hidden">
+
+<a href="#" aria-current="true" style="display: flex; flex-direction: column; gap: 8px; padding: 12px 16px; background: #E7F3EE; border-bottom: 1px solid #E5E5EA; color: #1D1D1F; text-decoration: none">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px">
+<span style="font-weight: 600">Quarry Lane Builders</span>
+<span style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 6px; background: #FFFFFF; color: #1D1D1F; font-size: 12px; font-weight: 700">C</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px">
+<span style="padding: 2px 9px; border-radius: 999px; background: #FFE9D6; color: #7C2D12; font-size: 12px; font-weight: 600">Over budget</span>
+<span style="font-size: 13px; color: #48484A">$40,000.00</span>
+</div>
+</a>
+
+<a href="#" style="display: flex; flex-direction: column; gap: 8px; padding: 12px 16px; border-bottom: 1px solid #E5E5EA; color: #1D1D1F; text-decoration: none">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px">
+<span style="font-weight: 600">Pinecrest Hotels</span>
+<span style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 6px; background: #E5E5EA; color: #1D1D1F; font-size: 12px; font-weight: 700">C</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px">
+<span style="padding: 2px 9px; border-radius: 999px; background: #FFE9D6; color: #7C2D12; font-size: 12px; font-weight: 600">Plan over limit</span>
+<span style="font-size: 13px; color: #636366">$26,750.00</span>
+</div>
+</a>
+
+<a href="#" style="display: flex; flex-direction: column; gap: 8px; padding: 12px 16px; color: #1D1D1F; text-decoration: none">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px">
+<span style="font-weight: 600">Oakhurst Dental Group</span>
+<span style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 6px; border: 1.5px solid #AEAEB2; color: #1D1D1F; font-size: 12px; font-weight: 700">D</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px">
+<span style="padding: 2px 9px; border-radius: 999px; background: #FFE5E3; color: #7F1D1D; font-size: 12px; font-weight: 600">Write-off asked</span>
+<span style="font-size: 13px; color: #636366">$7,920.00</span>
+</div>
+</a>
+
+</div>
+
+<article style="flex: 2.6 1 520px; min-width: 0; background: #FFFFFF; border: 1px solid #E5E5EA; border-radius: 12px; display: flex; flex-direction: column">
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; border-bottom: 1px solid #E5E5EA">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+<h2 style="margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.015em">Quarry Lane Builders</h2>
+<span style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 6px; background: #E5E5EA; color: #1D1D1F; font-size: 12px; font-weight: 700">C</span>
+<span style="font-size: 13px; color: #636366">INV-2038</span>
+</div>
+<a href="#" style="font-size: 13px; font-weight: 500">Conversation</a>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 18px; padding: 18px 20px 20px">
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h3 style="margin: 0; font-size: 12px; font-weight: 600; color: #636366">Ask</h3>
+<div style="align-self: flex-start; display: flex; flex-direction: column; gap: 3px; align-items: flex-start">
+<blockquote style="margin: 0; padding: 9px 13px; border-radius: 16px; background: #F2F2F7">Net-60 helps, but I need priority support too.</blockquote>
+<span style="font-size: 12px; color: #636366">Marcus Bell · 11:40 AM</span>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h3 style="margin: 0; font-size: 12px; font-weight: 600; color: #636366">Gate</h3>
+<div style="align-self: flex-start; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border: 1px solid #E5E5EA; border-radius: 14px; font-size: 13px">
+<span style="padding: 2px 9px; border-radius: 999px; background: #FFE5E3; color: #7F1D1D; font-size: 12px; font-weight: 600">Rejected</span>
+<span style="font-family: ui-monospace, 'SF Mono', SFMono-Regular, 'JetBrains Mono', Menlo, monospace; font-size: 12px; letter-spacing: 0">propose_offer(priority_support, pay_by Dec 11)</span>
+<span style="color: #636366">$1,500 · $800 left</span>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h3 style="margin: 0; font-size: 12px; font-weight: 600; color: #636366">Budget</h3>
+<dl style="margin: 0; display: flex; flex-direction: column">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 8px 0; border-top: 1px solid #E5E5EA">
+<dt>Budget <span style="color: #636366">3%</span></dt>
+<dd style="margin: 0; font-weight: 600">$1,200.00</dd>
+</div>
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 8px 0; border-top: 1px solid #E5E5EA">
+<dt>On offer <span style="color: #636366">Net-60</span></dt>
+<dd style="margin: 0; font-weight: 600">$400.00</dd>
+</div>
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 8px 0; border-top: 1px solid #E5E5EA">
+<dt>Left</dt>
+<dd style="margin: 0; font-weight: 600">$800.00</dd>
+</div>
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 8px 0; border-top: 1px solid #E5E5EA">
+<dt>Ask <span style="color: #636366">Priority support</span></dt>
+<dd style="margin: 0; font-weight: 600">$1,500.00</dd>
+</div>
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 8px 0; border-top: 1px solid #1D1D1F">
+<dt style="font-weight: 600">Short by</dt>
+<dd style="margin: 0; font-weight: 700; color: #C2410C">$700.00</dd>
+</div>
+</dl>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px; padding-top: 16px; border-top: 1px solid #E5E5EA">
+<label for="decision-reason" style="font-size: 12px; font-weight: 600; color: #636366">Reason</label>
+<input id="decision-reason" type="text" style="min-height: 36px; padding: 0 12px; border: 1px solid #D1D1D6; border-radius: 8px; background: #FFFFFF; font: inherit; color: #1D1D1F">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px">
+<button type="button" style="min-height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid #047857; background: #047857; color: #FFFFFF; font-weight: 600">Approve +$700</button>
+<button type="button" style="min-height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid #D1D1D6; background: #FFFFFF; color: #1D1D1F; font-weight: 500">Decline</button>
+<button type="button" style="min-height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid transparent; background: transparent; color: #047857; font-weight: 500">Take over</button>
+</div>
+</div>
+
+</div>
+</article>
+
+</section>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1040}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

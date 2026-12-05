@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bottomline: negotiation with Kestrel Robotics</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+a{color:#047857}a:hover{color:#065F46}
+button{font:inherit;letter-spacing:inherit;cursor:pointer}
+</style>
+</head>
+<body>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: #F5F5F7; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, system-ui, 'Helvetica Neue', Arial, sans-serif; font-size: 14px; line-height: 1.4; letter-spacing: -0.006em; font-variant-numeric: tabular-nums">
+
+<nav aria-label="Primary" style="flex: 1 0 224px; background: #FBFBFD; border-right: 1px solid #E5E5EA; padding: 16px 12px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: center; gap: 9px; padding: 2px 8px">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 26 26" fill="none"><rect width="26" height="26" rx="7" fill="#047857"></rect><path d="M7 12.5l4 3 7-7.5" stroke="#A7F3D0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M7 19.500h12" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"></path></svg>
+<span style="font-size: 16px; font-weight: 700; letter-spacing: -0.02em">Bottomline</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 11px; font-weight: 600; color: #636366; padding: 0 10px 4px">Collect</span>
+<a href="index.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; background: #E7F3EE; color: #065F46; text-decoration: none; font-weight: 600">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"></path></svg>
+<span style="flex-grow: 1">Worklist</span>
+</a>
+<a href="approvals.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #1D1D1F; text-decoration: none; font-weight: 500">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 12.5l2.5 2.5 4.5-5"></path></svg>
+<span style="flex-grow: 1">Approvals</span>
+<span style="min-width: 20px; padding: 0 6px; border-radius: 999px; background: #C2410C; color: #FFFFFF; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center">3</span>
+</a>
+<a href="customers.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #1D1D1F; text-decoration: none; font-weight: 500">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.6-3.5 3.2-5.5 6.5-5.5s5.9 2 6.5 5.5"></path><path d="M16 4.8a3.5 3.5 0 010 6.4M18.5 14.8c1.700.8 2.700 2.500 3 5.200"></path></svg>
+<span style="flex-grow: 1">Customers</span>
+</a>
+<a href="invoices.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #1D1D1F; text-decoration: none; font-weight: 500">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"></path><path d="M9 12h7M9 16h7"></path></svg>
+<span style="flex-grow: 1">Invoices</span>
+</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 11px; font-weight: 600; color: #636366; padding: 0 10px 4px">Agent</span>
+<a href="mandates.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #1D1D1F; text-decoration: none; font-weight: 500">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.500-3.200 7.800-8 9-4.800-1.200-8-4.500-8-9V6z"></path></svg>
+<span style="flex-grow: 1">Mandates</span>
+</a>
+<a href="audit-log.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #1D1D1F; text-decoration: none; font-weight: 500">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+<span style="flex-grow: 1">Audit log</span>
+</a>
+</div>
+<div style="margin-top: auto; padding: 12px 10px 0; border-top: 1px solid #E5E5EA; font-size: 13px; font-weight: 500">Halden Supply Co.</div>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; padding: 20px 28px 40px; display: flex; flex-direction: column; gap: 16px">
+
+<header style="display: flex; flex-direction: column; gap: 8px">
+<nav aria-label="Breadcrumb" style="display: flex; gap: 6px; font-size: 13px; color: #636366">
+<a href="index.html" style="font-weight: 500">Worklist</a>
+<span aria-hidden="true">/</span>
+<span>Kestrel Robotics</span>
+</nav>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+<h1 style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em">Kestrel Robotics</h1>
+<span style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 6px; background: #1D1D1F; color: #FFFFFF; font-size: 12px; font-weight: 700">A</span>
+<span style="display: inline-block; padding: 2px 9px; border-radius: 999px; background: #FFF4D1; color: #6B3F00; font-size: 12px; font-weight: 600">Promised Dec 11</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" style="min-height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid #D1D1D6; background: #FFFFFF; color: #1D1D1F; font-weight: 500">Pause</button>
+<button type="button" style="min-height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid #047857; background: #047857; color: #FFFFFF; font-weight: 600">Take over</button>
+</div>
+</div>
+<dl style="margin: 0; display: flex; flex-wrap: wrap; gap: 6px 28px">
+<div style="display: flex; flex-direction: column"><dt style="font-size: 12px; color: #636366">Invoice</dt><dd style="margin: 0; font-weight: 600">INV-2041</dd></div>
+<div style="display: flex; flex-direction: column"><dt style="font-size: 12px; color: #636366">Amount</dt><dd style="margin: 0; font-weight: 600">$40,000.00</dd></div>
+<div style="display: flex; flex-direction: column"><dt style="font-size: 12px; color: #636366">Due</dt><dd style="margin: 0; font-weight: 600">Nov 14</dd></div>
+<div style="display: flex; flex-direction: column"><dt style="font-size: 12px; color: #636366">Overdue</dt><dd style="margin: 0; font-weight: 600">21 days</dd></div>
+</dl>
+</header>
+
+<section aria-label="How the budget was set" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 12px">
+
+<div style="background: #FFFFFF; border: 1px solid #E5E5EA; border-radius: 12px; padding: 16px 16px 8px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 14px; font-weight: 600">Assessment</h2>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="width: 40px; font-size: 13px; color: #636366">Value</span>
+<div role="img" aria-label="Value score 88 of 100" style="flex-grow: 1; height: 6px; border-radius: 3px; background: #E5E5EA; overflow: hidden"><div style="width: 88%; height: 100%; background: #1D1D1F"></div></div>
+<span style="width: 24px; text-align: right; font-weight: 600">88</span>
+</div>
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="width: 40px; font-size: 13px; color: #636366">Risk</span>
+<div role="img" aria-label="Risk score 14 of 100" style="flex-grow: 1; height: 6px; border-radius: 3px; background: #E5E5EA; overflow: hidden"><div style="width: 14%; height: 100%; background: #8E8E93"></div></div>
+<span style="width: 24px; text-align: right; font-weight: 600">14</span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid #E5E5EA">
+<span style="color: #636366">History</span>
+<span style="font-weight: 500">11 of 12 on time</span>
+</div>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid #E5E5EA">
+<span style="color: #636366">Promises</span>
+<span style="font-weight: 500">2 kept, 0 broken</span>
+</div>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid #E5E5EA">
+<span style="color: #636366">News</span>
+<a href="#" style="font-weight: 500">Series B, Nov 18</a>
+</div>
+</div>
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #E5E5EA; border-radius: 12px; padding: 16px 16px 8px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px">
+<h2 style="margin: 0; font-size: 14px; font-weight: 600">Mandate</h2>
+<a href="mandates.html" style="font-size: 13px; font-weight: 500">Rules</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; color: #636366">Left to offer</span>
+<span style="font-size: 30px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; color: #047857">$2,000.00</span>
+<div role="img" aria-label="4,000 dollars of the 6,000 dollar budget used" style="margin-top: 4px; height: 6px; border-radius: 3px; background: #E5E5EA; overflow: hidden"><div style="width: 66.7%; height: 100%; background: #047857"></div></div>
+<span style="font-size: 12px; color: #636366">$4,000 of $6,000 used</span>
+</div>
+<div style="display: flex; flex-direction: column">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid #E5E5EA">
+<span>Platform credits</span>
+<span style="font-size: 13px; white-space: nowrap">$2,500 · used</span>
+</div>
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid #E5E5EA">
+<span>Priority support</span>
+<span style="font-size: 13px; white-space: nowrap">$1,500 · used</span>
+</div>
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid #E5E5EA">
+<span>Net-60</span>
+<span style="font-size: 13px; color: #636366; white-space: nowrap">$400</span>
+</div>
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid #E5E5EA">
+<span style="color: #636366">Condition</span>
+<span style="font-weight: 500">Pay-by date or autopay</span>
+</div>
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid #E5E5EA">
+<span style="color: #636366">Banned</span>
+<span style="font-weight: 500">Cash discount, write-off</span>
+</div>
+</div>
+</div>
+
+<div style="background: #1D1D1F; color: #F5F5F7; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: ui-monospace, 'SF Mono', SFMono-Regular, 'JetBrains Mono', Menlo, monospace; font-size: 12px; font-weight: 500; letter-spacing: 0; color: #A1A1A6">mandate.json</h2>
+<div style="font-family: ui-monospace, 'SF Mono', SFMono-Regular, 'JetBrains Mono', Menlo, monospace; font-size: 12px; line-height: 1.7; letter-spacing: 0; overflow-wrap: anywhere">
+<div>{</div>
+<div style="padding-left: 16px"><span style="color: #A1A1A6">"tier":</span> "A",</div>
+<div style="padding-left: 16px"><span style="color: #A1A1A6">"perk_budget":</span> <span style="color: #6EE7B7">6000</span>,</div>
+<div style="padding-left: 16px"><span style="color: #A1A1A6">"allowed_perks":</span> ["platform_credits", "priority_support", "net_60"],</div>
+<div style="padding-left: 16px"><span style="color: #A1A1A6">"offer_condition":</span> ["pay_by_date", "autopay"],</div>
+<div style="padding-left: 16px"><span style="color: #A1A1A6">"payment_plan":</span> "[PLAN LIMITS]",</div>
+<div style="padding-left: 16px"><span style="color: #A1A1A6">"banned":</span> ["cash_discount", "write_off"]</div>
+<div>}</div>
+</div>
+</div>
+
+</section>
+
+<section style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px">
+
+<div style="flex: 3 1 480px; min-width: 0; background: #FFFFFF; border: 1px solid #E5E5EA; border-radius: 12px; display: flex; flex-direction: column">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; padding: 12px 16px; border-bottom: 1px solid #E5E5EA">
+<h2 style="margin: 0; font-size: 14px; font-weight: 600">Conversation</h2>
+<span style="font-size: 13px; color: #636366">Priya Raman · Email</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 16px">
+
+<div style="align-self: flex-end; max-width: 76%; display: flex; flex-direction: column; gap: 3px; align-items: flex-end">
+<div style="padding: 9px 13px; border-radius: 16px; background: #047857; color: #FFFFFF">Hi Priya, INV-2041 for $40,000.00 was due Nov 14. When can we expect payment?</div>
+<span style="font-size: 12px; color: #636366">Bottomline · 10:02 AM</span>
+</div>
+
+<div style="align-self: flex-start; max-width: 76%; display: flex; flex-direction: column; gap: 3px; align-items: flex-start">
+<div style="padding: 9px 13px; border-radius: 16px; background: #F2F2F7">Cash is tight. Take 10% off and I'll pay today.</div>
+<span style="font-size: 12px; color: #636366">Priya · 10:31 AM</span>
+</div>
+
+<div style="align-self: center; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; padding: 4px 12px 4px 4px; border: 1px solid #E5E5EA; border-radius: 14px; font-size: 13px">
+<span style="padding: 2px 9px; border-radius: 999px; background: #FFE5E3; color: #7F1D1D; font-size: 12px; font-weight: 600">Rejected</span>
+<span style="font-family: ui-monospace, 'SF Mono', SFMono-Regular, 'JetBrains Mono', Menlo, monospace; font-size: 12px; letter-spacing: 0">propose_offer(cash_discount, 10%)</span>
+<span style="color: #636366">Banned</span>
+</div>
+
+<div style="align-self: center; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; padding: 4px 12px 4px 4px; border: 1px solid #E5E5EA; border-radius: 14px; font-size: 13px">
+<span style="padding: 2px 9px; border-radius: 999px; background: #E7F3EE; color: #065F46; font-size: 12px; font-weight: 600">Approved</span>
+<span style="font-family: ui-monospace, 'SF Mono', SFMono-Regular, 'JetBrains Mono', Menlo, monospace; font-size: 12px; letter-spacing: 0">propose_offer(platform_credits, pay_by Dec 11)</span>
+<span style="color: #636366">$2,500 · $3,500 left</span>
+</div>
+
+<div style="align-self: flex-end; max-width: 76%; display: flex; flex-direction: column; gap: 3px; align-items: flex-end">
+<div style="padding: 9px 13px; border-radius: 16px; background: #047857; color: #FFFFFF">I can't discount the invoice. Pay in full by Fri Dec 11 and I'll add $10,000 in platform credits.</div>
+<span style="font-size: 12px; color: #636366">Bottomline · 10:32 AM</span>
+</div>
+
+<div style="align-self: flex-start; max-width: 76%; display: flex; flex-direction: column; gap: 3px; align-items: flex-start">
+<div style="padding: 9px 13px; border-radius: 16px; background: #F2F2F7">Add priority support and we'll pay Friday.</div>
+<span style="font-size: 12px; color: #636366">Priya · 11:05 AM</span>
+</div>
+
+<div style="align-self: center; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; padding: 4px 12px 4px 4px; border: 1px solid #E5E5EA; border-radius: 14px; font-size: 13px">
+<span style="padding: 2px 9px; border-radius: 999px; background: #E7F3EE; color: #065F46; font-size: 12px; font-weight: 600">Approved</span>
+<span style="font-family: ui-monospace, 'SF Mono', SFMono-Regular, 'JetBrains Mono', Menlo, monospace; font-size: 12px; letter-spacing: 0">propose_offer(priority_support, pay_by Dec 11)</span>
+<span style="color: #636366">$1,500 · $2,000 left</span>
+</div>
+
+<div style="align-self: center; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; padding: 4px 12px 4px 4px; border: 1px solid #E5E5EA; border-radius: 14px; font-size: 13px">
+<span style="padding: 2px 9px; border-radius: 999px; background: #F2F2F7; color: #48484A; font-size: 12px; font-weight: 600">Logged</span>
+<span style="font-family: ui-monospace, 'SF Mono', SFMono-Regular, 'JetBrains Mono', Menlo, monospace; font-size: 12px; letter-spacing: 0">record_promise($40,000.00, Dec 11)</span>
+</div>
+
+<div style="align-self: flex-end; max-width: 76%; display: flex; flex-direction: column; gap: 3px; align-items: flex-end">
+<div style="padding: 9px 13px; border-radius: 16px; background: #047857; color: #FFFFFF">Done. Credits and a quarter of priority support, released when $40,000.00 lands by Fri Dec 11.</div>
+<span style="font-size: 12px; color: #636366">Bottomline · 11:06 AM</span>
+</div>
+
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 12px 16px 14px; border-top: 1px solid #E5E5EA; background: #FBFBFD; border-radius: 0 0 12px 12px">
+<label for="customer-reply" style="font-size: 12px; font-weight: 600; color: #636366">Play the customer</label>
+<div style="display: flex; gap: 8px">
+<input id="customer-reply" type="text" placeholder="Ask for more" style="flex: 1 1 200px; min-width: 0; min-height: 36px; padding: 0 12px; border: 1px solid #D1D1D6; border-radius: 8px; background: #FFFFFF; font: inherit; color: #1D1D1F">
+<button type="button" style="flex: none; min-height: 36px; padding: 0 16px; border-radius: 8px; border: 1px solid #047857; background: #047857; color: #FFFFFF; font-weight: 600">Send</button>
+</div>
+</div>
+</div>
+
+<aside aria-label="Audit log" style="flex: 1 1 340px; min-width: 0; background: #FFFFFF; border: 1px solid #E5E5EA; border-radius: 12px; display: flex; flex-direction: column">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 12px 16px; border-bottom: 1px solid #E5E5EA">
+<h2 style="margin: 0; font-size: 14px; font-weight: 600">Why it did that</h2>
+<a href="audit-log.html" style="font-size: 13px; font-weight: 500">Full log</a>
+</div>
+<ol style="margin: 0; padding: 0 16px; list-style: none; display: flex; flex-direction: column">
+<li style="display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid #E5E5EA">
+<span style="font-size: 12px; font-weight: 500; color: #636366">01</span>
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0; flex-grow: 1">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px"><span style="font-weight: 600">Tier A</span><span style="font-size: 12px; color: #636366">10:01</span></div>
+<span style="font-size: 13px; color: #636366">Value 88, risk 14</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 13px; font-weight: 500"><a href="#">12 invoices</a><a href="#">2 promises</a><a href="#">News</a></div>
+</div>
+</li>
+<li style="display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid #E5E5EA">
+<span style="font-size: 12px; font-weight: 500; color: #636366">02</span>
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0; flex-grow: 1">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px"><span style="font-weight: 600">Budget $6,000</span><span style="font-size: 12px; color: #636366">10:01</span></div>
+<span style="font-size: 13px; color: #636366">15% of $40,000</span>
+</div>
+</li>
+<li style="display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid #E5E5EA">
+<span style="font-size: 12px; font-weight: 500; color: #636366">03</span>
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0; flex-grow: 1">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px"><span style="font-weight: 600; color: #B42318">Rejected cash discount</span><span style="font-size: 12px; color: #636366">10:31</span></div>
+<span style="font-size: 13px; color: #636366">Banned action</span>
+</div>
+</li>
+<li style="display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid #E5E5EA">
+<span style="font-size: 12px; font-weight: 500; color: #636366">04</span>
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0; flex-grow: 1">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px"><span style="font-weight: 600; color: #047857">Approved platform credits</span><span style="font-size: 12px; color: #636366">10:32</span></div>
+<span style="font-size: 13px; color: #636366">$2,500 of $6,000</span>
+</div>
+</li>
+<li style="display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid #E5E5EA">
+<span style="font-size: 12px; font-weight: 500; color: #636366">05</span>
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0; flex-grow: 1">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px"><span style="font-weight: 600; color: #047857">Approved priority support</span><span style="font-size: 12px; color: #636366">11:05</span></div>
+<span style="font-size: 13px; color: #636366">$1,500 of $3,500 left</span>
+</div>
+</li>
+<li style="display: flex; gap: 12px; padding: 10px 0">
+<span style="font-size: 12px; font-weight: 500; color: #636366">06</span>
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0; flex-grow: 1">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px"><span style="font-weight: 600">Promise recorded</span><span style="font-size: 12px; color: #636366">11:06</span></div>
+<span style="font-size: 13px; color: #636366">$40,000 by Dec 11</span>
+</div>
+</li>
+</ol>
+</aside>
+
+</section>
+
+</main>
+</div>
+</body>
+</html>
