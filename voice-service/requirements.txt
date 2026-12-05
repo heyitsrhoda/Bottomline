@@ -1,0 +1,4 @@
+google-genai>=3.2.0
+websockets
+audioop-lts; python_version >= '3.13'
+pytest
