@@ -13,8 +13,6 @@ export const env = {
   emailFrom: process.env.EMAIL_FROM ?? 'Bottomline <onboarding@resend.dev>',
   /** Shared secret the AI agent and voice services send as the x-agent-secret header. */
   agentSecret: process.env.AGENT_API_SECRET ?? '',
-  /** When set, the screens and every API call need this password (HTTP Basic, any user name). Set it before exposing the server. */
-  appPassword: process.env.APP_PASSWORD ?? '',
   cogneeUrl: (process.env.COGNEE_API_URL ?? '').replace(/\/$/, ''),
   cogneeKey: process.env.COGNEE_API_KEY ?? '',
   youKey: process.env.YOU_API_KEY ?? '',

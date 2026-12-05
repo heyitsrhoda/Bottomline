@@ -45,28 +45,13 @@ const whole = (v: unknown) => (v === null || v === '' || v === undefined ? null 
 const readJson = (req: IncomingMessage) => new Promise<any>((ok) => { const ch: Buffer[] = []; req.on('data', (d) => ch.push(d)); req.on('end', () => { try { ok(JSON.parse(Buffer.concat(ch).toString() || '{}')); } catch { ok({}); } }); req.on('error', () => ok({})); });
 const send = (res: ServerResponse, status: number, body: string, type = 'text/html; charset=utf-8') => { res.writeHead(status, { 'content-type': type, 'cache-control': 'no-store' }); res.end(body); };
 const json = (res: ServerResponse, status: number, data: unknown) => send(res, status, JSON.stringify(data), 'application/json');
-/** The AI agent and voice services identify themselves with a shared secret, when one is set. */
 const same = (a: unknown, b: string) => typeof a === 'string' && timingSafeEqual(createHash('sha256').update(a).digest(), createHash('sha256').update(b).digest());
-/** APP_PASSWORD, sent by the browser as HTTP Basic (any user name). The pages' own requests carry it automatically. */
-const passwordOk = (req: IncomingMessage) => {
-  const h = req.headers.authorization ?? '';
-  if (!h.startsWith('Basic ')) return false;
-  const text = Buffer.from(h.slice(6), 'base64').toString('utf8');
-  return same(text.slice(text.indexOf(':') + 1), env.appPassword);
-};
-const secretOk = (req: IncomingMessage) => Boolean(env.agentSecret) && same(req.headers['x-agent-secret'], env.agentSecret);
-/** The AI agent and voice services identify themselves with a shared secret, when one is set; a signed-in person passes too. */
-const agentOk = (req: IncomingMessage) => !env.agentSecret || secretOk(req) || (Boolean(env.appPassword) && passwordOk(req));
-const isAgentRoute = (method: string | undefined, path: string) => (method === 'POST' && (path === '/api/conversations' || path === '/api/calls' || /^\/api\/conversations\/[\w-]+\/(actions|messages)$/.test(path))) || (method === 'GET' && /^\/api\/conversations\/[\w-]+$/.test(path));
+/** The AI agent and voice services identify themselves with a shared secret, when one is set. */
+const agentOk = (req: IncomingMessage) => !env.agentSecret || same(req.headers['x-agent-secret'], env.agentSecret);
 
 createServer(async (req, res) => {
   const url = new URL(req.url ?? '/', env.publicUrl), path = url.pathname, GET = req.method === 'GET', POST = req.method === 'POST';
   try {
-    // With APP_PASSWORD set nothing is served without it, except the agent's own routes to a caller that has the agent secret.
-    if (env.appPassword && !passwordOk(req) && !(isAgentRoute(req.method, path) && secretOk(req))) {
-      res.writeHead(401, { 'www-authenticate': 'Basic realm="Bottomline", charset="UTF-8"', 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' });
-      return res.end('Sign in to Bottomline.');
-    }
     // ----- pages -----
     const page = path === '/' ? 'index' : path.match(/^\/([\w-]+)\.html$/)?.[1];
     if (GET && page === 'approvals') { res.writeHead(302, { location: views.approvalTarget(url.searchParams.get('id') ?? undefined) }); return res.end(); } // approvals now live on the negotiation screen
@@ -91,7 +76,7 @@ createServer(async (req, res) => {
     m = path.match(/^\/api\/contracts\/([\w-]+)\.pdf$/);
     if (GET && m) { const pdf = contractPdf(revenue.contract(m[1])); res.writeHead(200, { 'content-type': 'application/pdf', 'content-disposition': `inline; filename="${m[1]}.pdf"`, 'cache-control': 'no-store' }); return res.end(pdf); }
     if (GET && path === '/api/audit.csv') { res.writeHead(200, { 'content-type': 'text/csv; charset=utf-8', 'content-disposition': 'attachment; filename="audit-log.csv"' }); return res.end(views.auditCsv()); }
-    if (GET && path === '/api/state') return json(res, 200, { business: env.business, modes: { ...modes(), agent: agentMode() }, database: dbName(), writes: writeHealth(), protected: Boolean(env.appPassword) });
+    if (GET && path === '/api/state') return json(res, 200, { business: env.business, modes: { ...modes(), agent: agentMode() }, database: dbName(), writes: writeHealth() });
 
     // ----- people -----
     m = path.match(/^\/api\/approvals\/([\w-]+)$/);
