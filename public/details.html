@@ -1,0 +1,894 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>Bottomline · Get paid without chasing</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2210%22%20fill%3D%22%232EAD6B%22/%3E%3Cpath%20d%3D%22M12.5%208v18.5%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.6%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2219%22%20cy%3D%2220.5%22%20r%3D%226.2%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.6%22/%3E%3Cpath%20d%3D%22M8.5%2033h18l5.5-5%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
+<style>
+/* ===== Clean Ledger tokens ===== */
+:root{
+  --bg:#FFFFFF; --panel:#F6F8FA; --border:#E5E7EB; --r:12px;
+  --navy:#1F3A5F; --text:#1A1A1A; --muted:#6B7280;
+  --green:#2EAD6B; --amber:#D97706; --red:#DC2626;
+  --green-bg:#E8F7EF; --amber-bg:#FEF3E2; --red-bg:#FDECEC; --navy-bg:#E9EEF5;
+  --green-ink:#1E7A4A; --amber-ink:#9A5204; --red-ink:#B42318;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 8px 24px rgba(16,24,40,.08);
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font:15px/1.55 var(--font);min-width:1280px;-webkit-font-smoothing:antialiased}
+h1,h2,h3{color:var(--navy);margin:0;line-height:1.2;letter-spacing:-.01em}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid rgba(46,173,107,.45);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+
+/* header */
+.top{background:var(--navy);color:#fff;height:64px;display:flex;align-items:center;padding:0 28px;gap:16px;position:sticky;top:0;z-index:30}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{width:34px;height:34px;border-radius:9px;background:var(--green);display:grid;place-items:center}
+.brand b{font-size:18px;letter-spacing:-.01em}
+.brand small{display:block;color:#C9D6E8;font-size:12.5px;margin-top:-2px}
+.livetag{margin-left:auto;font-size:12px;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.12);color:#E5ECF5;white-space:nowrap}
+.livetag i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#4ADE80;margin-right:6px}
+.livetag b{font-weight:600;color:#fff}
+.today{margin-left:12px;color:#C9D6E8;font-size:13.5px}
+.user{display:flex;align-items:center;gap:10px;padding-left:18px;border-left:1px solid rgba(255,255,255,.18)}
+.user .ava{width:34px;height:34px;border-radius:50%;background:#F2C6A0;color:#5A3414;font-weight:700;display:grid;place-items:center;font-size:13px}
+.user b{display:block;font-size:14px}.user small{color:#C9D6E8;font-size:12px}
+
+/* shell */
+.shell{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:calc(100vh - 64px)}
+.side{border-right:1px solid var(--border);padding:20px 14px;display:flex;flex-direction:column;gap:4px;background:#fff}
+.nav{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;border:0;background:none;color:#374151;font-weight:500;text-align:left;width:100%}
+.nav svg{width:18px;height:18px;flex:none;color:#6B7280}
+.nav:hover{background:var(--panel)}
+.nav.on{background:var(--navy-bg);color:var(--navy);font-weight:600}
+.nav.on svg{color:var(--navy)}
+.nav .cnt{margin-left:auto;background:var(--amber);color:#fff;font-size:12px;font-weight:700;border-radius:99px;min-width:22px;height:22px;display:grid;place-items:center;padding:0 7px}
+.nav .cnt.zero{background:#E5E7EB;color:var(--muted)}
+.side .sep{height:1px;background:var(--border);margin:14px 6px}
+.agentcard{margin-top:auto;background:var(--panel);border:1px solid var(--border);border-radius:var(--r);padding:14px}
+.agentcard .live{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--navy);font-size:14px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px var(--green-bg)}
+.agentcard p{margin:6px 0 0;color:var(--muted);font-size:13px}
+
+main{padding:28px 32px 96px}
+.view{display:none}.view.on{display:block}
+.ph{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}
+.ph h1{font-size:28px}
+.ph p{margin:4px 0 0;color:var(--muted)}
+
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:var(--r)}
+.card{background:#fff;border:1px solid var(--border);border-radius:var(--r)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--border);background:#fff;color:var(--text);font-weight:600;font-size:14px;white-space:nowrap}
+.btn:hover{background:var(--panel)}
+.btn.pri{background:var(--green);border-color:var(--green);color:#fff}
+.btn.pri:hover{background:#25985C}
+.btn.amber{background:var(--amber);border-color:var(--amber);color:#fff}
+.btn.amber:hover{background:#B96404}
+.btn.danger{color:var(--red-ink)}
+.btn.danger:hover{background:var(--red-bg);border-color:#F6C7C3}
+.btn.sm{height:32px;padding:0 12px;font-size:13px}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+
+/* badges */
+.badge{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:99px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.b-high{background:var(--red-bg);color:var(--red-ink)}
+.b-med{background:var(--amber-bg);color:var(--amber-ink)}
+.b-low{background:var(--green-bg);color:var(--green-ink)}
+.b-navy{background:var(--navy-bg);color:var(--navy)}
+.b-grey{background:#EEF0F3;color:#4B5563}
+.b-dot::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+[data-tip]{position:relative;cursor:help}
+[data-tip]:hover::after,[data-tip]:focus::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);width:220px;background:#111827;color:#fff;font-size:12.5px;font-weight:500;line-height:1.45;padding:8px 10px;border-radius:8px;white-space:normal;z-index:20;box-shadow:var(--shadow);text-align:left}
+[data-tip]:hover::before,[data-tip]:focus::before{content:"";position:absolute;bottom:calc(100% + 3px);left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:#111827;z-index:20}
+
+/* dashboard */
+.banner{display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:var(--r);border:1px solid #F5D9B0;background:var(--amber-bg);margin-bottom:20px}
+.banner .ic{width:40px;height:40px;border-radius:10px;background:#fff;display:grid;place-items:center;flex:none;color:var(--amber)}
+.banner b{display:block;color:#7A3E03;font-size:15.5px}
+.banner span{color:#8A5A1F;font-size:14px}
+.banner .btn{margin-left:auto}
+.banner.ok{background:var(--green-bg);border-color:#BFE8D2}
+.banner.ok .ic{color:var(--green)}
+.banner.ok b{color:#14532D}.banner.ok span{color:#256B45}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) 336px;gap:20px;align-items:start}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.stat{padding:16px 18px}
+.stat small{color:var(--muted);font-size:13px;font-weight:500}
+.stat .big{font-size:32px;font-weight:700;color:var(--navy);letter-spacing:-.02em;margin:2px 0 2px}
+.stat .big.red{color:var(--red)}
+.stat .sub{color:var(--muted);font-size:13px}
+.chartcard{padding:18px 18px 10px}
+.chartcard .hd{display:grid;gap:10px}
+.chartcard h3{font-size:16px}
+.chartcard .hd p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.legend{display:flex;gap:16px;font-size:12.5px;color:#4B5563}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.legend i.dash{background:repeating-linear-gradient(90deg,var(--amber) 0 5px,transparent 5px 9px);height:2px}
+svg.chart{display:block;width:100%;height:auto;margin-top:8px}
+svg.chart text{font:12px var(--font);fill:#6B7280}
+
+.tablecard{overflow:hidden}
+.tablecard .hd{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--border)}
+.tablecard h3{font-size:16px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:600;color:var(--muted);font-size:12.5px;padding:10px 18px;background:var(--panel);border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:13px 18px;border-bottom:1px solid var(--border);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+td.money,th.money{text-align:right;white-space:nowrap}
+td .cl{font-weight:600}
+td .mut{color:var(--muted);font-size:13px}
+.late{color:var(--red-ink);font-weight:600;white-space:nowrap}
+.late.soft{color:var(--amber-ink)}
+.late.none{color:var(--muted);font-weight:500}
+.status{font-size:13px;color:#374151;white-space:nowrap}
+.status.paused{color:var(--amber-ink)}
+.status.paid{color:var(--green-ink);font-weight:600}
+tr.paid td{background:#FAFEFC}
+tr.flash td{animation:flash 1.6s ease}
+@keyframes flash{0%{background:#D7F3E3}100%{background:transparent}}
+
+.rcol{display:grid;gap:20px}
+#apprPreview{padding:16px}
+.apprev{border-color:#F5D9B0;background:#FFFBF5}
+.apprev h3,.feed h3{font-size:15px;display:flex;align-items:center;gap:8px}
+.apprev .who{display:flex;justify-content:space-between;margin:12px 0 4px;font-weight:600}
+.apprev q{display:block;color:#4B5563;font-size:13.5px;quotes:"“" "”";margin-bottom:12px}
+.apprev .why{font-size:13px;color:var(--amber-ink);margin-bottom:12px}
+.empty{color:var(--muted);font-size:14px;padding:6px 0 2px}
+.feed{padding:16px}
+.feed ul{list-style:none;margin:10px 0 0;padding:0}
+.feed li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;padding:11px 0;border-top:1px solid var(--border)}
+.feed li:first-child{border-top:0}
+.feed li p{margin:0;font-size:13.5px;color:#374151}
+.feed li time{grid-column:2;color:var(--muted);font-size:12px}
+.lab{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:6px;height:fit-content;margin-top:1px;white-space:nowrap}
+.l-Reminder{background:var(--navy-bg);color:var(--navy)}
+.l-Reply{background:#EEF0F3;color:#374151}
+.l-Flagged{background:var(--amber-bg);color:var(--amber-ink)}
+.l-Paused{background:#FFF7E6;color:#8A5A1F}
+.l-Payment{background:var(--green-bg);color:var(--green-ink)}
+.l-Blocked{background:var(--red-bg);color:var(--red-ink)}
+.l-Thinking{background:#EEF0F3;color:var(--muted)}
+.spin{display:inline-block;width:12px;height:12px;border:2px solid #CBD5E1;border-top-color:var(--navy);border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes sp{to{transform:rotate(360deg)}}
+li.new{animation:rise .4s ease}
+@keyframes rise{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+/* approvals */
+.appr{padding:0;overflow:hidden;margin-bottom:20px}
+.appr .top2{display:flex;align-items:center;gap:14px;padding:20px 24px;border-bottom:1px solid var(--border);background:#fff}
+.appr .top2 .ava{width:44px;height:44px;border-radius:10px;background:#F3E8DC;color:#7A4B1E;display:grid;place-items:center;font-weight:700}
+.appr .top2 h2{font-size:20px}
+.appr .top2 p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+.appr .top2 .amt{margin-left:auto;text-align:right}
+.appr .top2 .amt b{font-size:26px;color:var(--navy);letter-spacing:-.02em}
+.appr .body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding:22px 24px}
+.blk h4{margin:0 0 8px;font-size:13px;color:var(--muted);font-weight:600}
+.quote{background:#fff;border:1px solid var(--border);border-left:4px solid var(--navy);border-radius:10px;padding:14px 16px;font-size:15px}
+.quote small{display:block;color:var(--muted);font-size:12.5px;margin-top:8px}
+.why2{display:flex;gap:10px;background:var(--amber-bg);border:1px solid #F5D9B0;border-radius:10px;padding:12px 14px;color:#7A3E03;font-size:14px;margin-top:14px}
+.amtbox{background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-top:14px}
+.amtbox .row{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700;color:var(--navy)}
+.amtbox .row s{color:var(--muted);font-weight:500}
+.amtbox .row em{font-style:normal;font-size:13px;font-weight:600;color:var(--green-ink);background:var(--green-bg);padding:2px 8px;border-radius:6px}
+.amtbox .cap{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12.5px;margin-top:6px}
+textarea.reply{width:100%;min-height:336px;border:1px solid var(--border);border-radius:10px;padding:14px 16px;font:14.5px/1.6 var(--font);color:var(--text);resize:vertical;background:#fff}
+textarea.reply:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(46,173,107,.2)}
+.appr .foot{display:flex;gap:10px;align-items:center;padding:16px 24px;border-top:1px solid var(--border);background:var(--panel)}
+.appr .foot .note{margin-left:auto;color:var(--muted);font-size:13px}
+.allclear{padding:56px 24px;text-align:center}
+.allclear .ic{width:56px;height:56px;border-radius:50%;background:var(--green-bg);color:var(--green);display:grid;place-items:center;margin:0 auto 14px}
+.allclear p{color:var(--muted);margin:6px 0 0}
+
+/* clients */
+tr.click{cursor:pointer}
+tr.click:hover td{background:#FAFBFC}
+.sw{position:relative;display:inline-flex;align-items:center;gap:10px;font-size:13px;color:#374151;cursor:pointer;white-space:nowrap}
+.sw input{position:absolute;opacity:0;width:1px;height:1px}
+.sw .tr{width:38px;height:22px;border-radius:99px;background:#D1D5DB;position:relative;transition:background .2s;flex:none}
+.sw .tr::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform .2s}
+.sw input:checked+.tr{background:var(--amber)}
+.sw.green input:checked+.tr{background:var(--green)}
+.sw input:checked+.tr::after{transform:translateX(16px)}
+.sw input:focus-visible+.tr{outline:3px solid rgba(46,173,107,.45);outline-offset:2px}
+
+.shade{position:fixed;inset:0;background:rgba(17,24,39,.35);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.shade.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:480px;background:#fff;z-index:41;transform:translateX(100%);transition:transform .25s ease;display:flex;flex-direction:column}
+.drawer.on{transform:none;box-shadow:-12px 0 32px rgba(16,24,40,.14)}
+body.drawer-open .simbtn,body.drawer-open .sim{display:none}
+.drawer .dh{padding:20px 22px;border-bottom:1px solid var(--border);display:flex;gap:12px;align-items:flex-start}
+.drawer .dh h2{font-size:20px}
+.drawer .dh p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+.drawer .x{margin-left:auto;border:0;background:var(--panel);width:34px;height:34px;border-radius:8px;display:grid;place-items:center}
+.drawer .meta{display:flex;gap:8px;flex-wrap:wrap;padding:12px 22px;border-bottom:1px solid var(--border);background:var(--panel)}
+.thread{padding:20px 22px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:14px;background:#FBFCFD}
+.m{max-width:86%}
+.m .w{font-size:12px;color:var(--muted);margin-bottom:4px}
+.m .b{padding:12px 14px;border-radius:12px;font-size:14px;line-height:1.55}
+.m.agent{align-self:flex-end}
+.m.agent .w{text-align:right}
+.m.agent .b{background:var(--navy);color:#fff;border-bottom-right-radius:4px}
+.m.client .b{background:#fff;border:1px solid var(--border);border-bottom-left-radius:4px}
+.m blockquote{margin:10px 0 0;padding:10px 12px;background:rgba(255,255,255,.12);border-left:3px solid #9FB8D6;border-radius:6px;font-size:13.5px}
+.sys{align-self:center;background:#EEF0F3;color:#4B5563;font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:99px}
+.sys.ok{background:var(--green-bg);color:var(--green-ink)}
+.drawer .df{padding:14px 22px;border-top:1px solid var(--border);display:flex;gap:10px}
+
+/* limits */
+.lim{display:grid;gap:16px}
+.lrow{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;padding:20px 22px;align-items:start}
+.lrow h3{font-size:15.5px}
+.lrow .d{color:var(--muted);font-size:13.5px;margin-top:4px}
+.ctl{display:grid;gap:12px}
+.range{display:flex;align-items:center;gap:16px}
+.range input{flex:1;accent-color:var(--green);height:6px}
+.range output{font-size:24px;font-weight:700;color:var(--navy);min-width:64px;text-align:right}
+.inline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}
+.inp{height:38px;border:1px solid var(--border);border-radius:8px;padding:0 10px;font:14px var(--font);width:96px;background:#fff;color:var(--text)}
+.inp:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(46,173,107,.2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid var(--border);border-radius:99px;background:#fff;font-size:13px;font-weight:500;cursor:pointer}
+.chip input{accent-color:var(--green)}
+.chip.on{border-color:#BFE8D2;background:var(--green-bg);color:var(--green-ink)}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.rules .panel{padding:20px 22px}
+.rules ul{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.rules li{display:flex;gap:10px;font-size:14px}
+.rules li svg{flex:none;margin-top:2px}
+.savebar{position:sticky;bottom:0;display:flex;align-items:center;gap:12px;padding:14px 0;background:linear-gradient(transparent,#fff 30%)}
+.savebar p{margin:0;color:var(--muted);font-size:13px}
+
+/* activity */
+.filters{display:flex;gap:8px}
+.fbtn{height:32px;padding:0 12px;border-radius:99px;border:1px solid var(--border);background:#fff;font-size:13px;font-weight:500;color:#374151}
+.fbtn.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.d-Auto{background:var(--green-bg);color:var(--green-ink)}
+.d-Asked{background:var(--amber-bg);color:var(--amber-ink)}
+.d-Blocked{background:var(--red-bg);color:var(--red-ink)}
+
+/* toast + simulator */
+.toasts{position:fixed;top:80px;left:50%;transform:translateX(-50%);z-index:60;display:grid;gap:8px}
+.toast{display:flex;align-items:center;gap:10px;background:#111827;color:#fff;padding:12px 16px;border-radius:10px;box-shadow:var(--shadow);font-size:14px;font-weight:500;animation:rise .25s ease}
+.toast svg{color:var(--green)}
+.simbtn{position:fixed;right:24px;bottom:24px;z-index:50;display:flex;align-items:center;gap:8px;height:46px;padding:0 18px;border-radius:99px;border:0;background:var(--navy);color:#fff;font-weight:600;box-shadow:var(--shadow)}
+.simbtn:hover{background:#18304F}
+.sim{position:fixed;right:24px;bottom:82px;z-index:50;width:320px;padding:16px;background:#fff;border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);display:none}
+.sim.on{display:block;animation:rise .2s ease}
+.sim h4{margin:0;color:var(--navy);font-size:15px}
+.sim p{margin:2px 0 12px;color:var(--muted);font-size:12.5px}
+.sim .opts{display:grid;gap:8px}
+.sim .opts button{text-align:left;border:1px solid var(--border);background:var(--panel);border-radius:10px;padding:10px 12px;font-size:13.5px;color:var(--text);display:flex;gap:10px;align-items:center}
+.sim .opts button:hover{border-color:#C7D2E0;background:#EEF3F9}
+.sim .opts button:disabled{opacity:.5;cursor:wait}
+.sim .opts button.pay{border-color:#BFE8D2;background:var(--green-bg);color:var(--green-ink);font-weight:600}
+.sim .tag{font-size:11px;color:var(--muted);margin-left:auto;white-space:nowrap}
+.demo{position:fixed;left:16px;bottom:16px;font-size:12px;color:var(--muted);z-index:5}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.amtbox .row em.none{background:#EEF0F3;color:#4B5563}
+.amtbox .row{flex-wrap:wrap}
+.amtbox .row span{white-space:nowrap}
+.offmeta{color:#374151;font-size:13px;margin-top:6px}
+.lrow.featured{border-color:#BFE8D2;background:#F4FBF7}
+.rulesteps{gap:10px}
+.rulesteps div{display:flex;gap:10px;align-items:baseline;font-size:14px}
+.rulesteps .badge{flex:none;min-width:84px;justify-content:center}
+.liveonly{display:none}
+body.live .liveonly{display:table-cell}
+td.acts{white-space:nowrap;text-align:right}
+td.acts .btn{margin-left:6px}
+.btn .spin{border-color:rgba(255,255,255,.5);border-top-color:#fff;margin:0}
+.paylink{font-size:12.5px;color:var(--navy);font-weight:600;text-decoration:none}
+.paylink:hover{text-decoration:underline}
+body.live #invRows td,body.live #invRows ~ th,body.live .tablecard thead th{padding-left:12px;padding-right:12px}
+body.live #invRows .status{white-space:normal}
+body.live #invRows td .cl{white-space:nowrap}
+.paidof{color:var(--muted);font-size:12.5px;font-weight:500}
+.bl-logo{display:flex;align-items:center;gap:12px;color:#fff}
+.bl-mark{width:36px;height:36px;flex:none;display:block}
+.bl-text{display:flex;flex-direction:column;align-items:flex-start}
+.bl-word{display:inline-flex;flex-direction:column}
+.bl-wm{font-weight:800;font-size:21px;line-height:1;letter-spacing:-.035em;color:#fff}
+.bl-wm em{font-style:normal;color:#4ADE80}
+.bl-ul{display:block;width:100%;height:6px;margin-top:3px}
+.bl-text small{color:#C9D6E8;font-size:12px;margin-top:3px;line-height:1.2}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+  <div class="bl-logo" role="img" aria-label="Bottomline. Get paid without chasing."><svg class="bl-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#2EAD6B"/><path d="M12.5 8v18.5" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/><circle cx="19" cy="20.5" r="6.2" fill="none" stroke="#fff" stroke-width="3.6"/><path d="M8.5 33h18l5.5-5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="bl-text"><span class="bl-word"><span class="bl-wm">bottom<em>line</em></span><svg class="bl-ul" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><path d="M1 6.5H86L98 1.2" fill="none" stroke="#4ADE80" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></span><small>Get paid without chasing.</small></div></div>
+  </div>
+  <div class="livetag" id="liveTag">Demo data</div>
+  <div class="today">Monday, Dec 1</div>
+  <div class="user"><div class="ava">MR</div><div><b>Maya Reyes</b><small>Fieldnote Studio</small></div></div>
+</header>
+
+<div class="shell">
+  <nav class="side" aria-label="Main">
+    <button class="nav on" data-view="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</button>
+    <button class="nav" data-view="approvals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>Approvals<span class="cnt" id="navCnt">1</span></button>
+    <button class="nav" data-view="clients"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.8 2.6 2.5 3 5.2"/></svg>Clients</button>
+    <button class="nav" data-view="limits"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Agent limits</button>
+    <button class="nav" data-view="activity"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Activity</button>
+    <div class="sep"></div>
+    <div class="agentcard">
+      <div class="live"><span class="dot"></span>Agent is working</div>
+      <p>Chasing 3 invoices within your limits. Next reminder: Lumen Health, Dec 3.</p>
+    </div>
+  </nav>
+
+  <main>
+    <!-- DASHBOARD -->
+    <section class="view on" id="v-dashboard" aria-label="Dashboard">
+      <div class="ph"><div><h1>Good morning, Maya</h1><p>Here's where your money is and what the agent is doing about it.</p></div></div>
+      <div class="banner" id="banner"></div>
+      <div class="grid2">
+        <div>
+          <div class="stats">
+            <div class="panel stat"><small>Total owed</small><div class="big num" id="sOwed"></div><div class="sub" id="sOwedSub"></div></div>
+            <div class="panel stat"><small>Overdue (7+ days)</small><div class="big red num" id="sOver"></div><div class="sub" id="sOverSub"></div></div>
+            <div class="panel stat"><small>Expected in 14 days</small><div class="big num" id="sExp"></div><div class="sub">Lumen Health, Brightside Realty</div></div>
+          </div>
+          <div class="card chartcard">
+            <div class="hd">
+              <div><h3>30-day cash forecast</h3><p id="chartSub">Cash on hand before payroll, Dec 1 to Dec 30</p></div>
+              <div class="legend"><span><i style="background:var(--red)"></i>If 3 invoices stay late</span><span><i style="background:var(--green)"></i>If chased invoices are paid</span><span><i class="dash"></i>Payroll</span></div>
+            </div>
+            <svg class="chart" id="chart" viewBox="0 0 680 420" role="img" aria-label="Cash forecast chart"></svg>
+          </div>
+        </div>
+        <div class="rcol">
+          <div class="card apprev" id="apprPreview"></div>
+          <div class="card feed"><h3>Agent activity</h3><ul id="feed"></ul>
+            <button class="btn sm" style="margin-top:8px;width:100%" data-go="activity">View full activity log</button></div>
+        </div>
+      </div>
+      <div style="margin-top:20px">
+          <div class="card tablecard">
+            <div class="hd"><h3>Open invoices</h3><span class="mut" style="color:var(--muted);font-size:13px">Sorted by what to chase first</span></div>
+            <table>
+              <thead><tr><th>Client</th><th>Invoice</th><th class="money">Amount</th><th>Due</th><th>Days overdue</th><th>Risk</th><th>Status</th><th class="liveonly"></th></tr></thead>
+              <tbody id="invRows"></tbody>
+            </table>
+          </div>
+      </div>
+    </section>
+
+    <!-- APPROVALS -->
+    <section class="view" id="v-approvals" aria-label="Approvals">
+      <div class="ph"><div><h1>Approvals</h1><p>Anything outside your limits waits here for one tap from you.</p></div></div>
+      <div id="apprList"></div>
+    </section>
+
+    <!-- CLIENTS -->
+    <section class="view" id="v-clients" aria-label="Clients">
+      <div class="ph"><div><h1>Clients</h1><p>Click a client to see every message the agent has sent and received.</p></div></div>
+      <div class="card tablecard">
+        <table>
+          <thead><tr><th>Client</th><th>Contact</th><th class="money">Open balance</th><th>Last contact</th><th>Risk</th><th>Chasing</th></tr></thead>
+          <tbody id="clientRows"></tbody>
+        </table>
+      </div>
+      <div class="card tablecard" style="margin-top:20px">
+        <div class="hd"><h3>Next-invoice credits</h3><span style="color:var(--muted);font-size:13px">Offered → earned when paid in full on time → applied to the next invoice</span></div>
+        <table>
+          <thead><tr><th>Client</th><th>Credit</th><th>From invoice</th><th>Status</th><th>Details</th></tr></thead>
+          <tbody id="creditRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- LIMITS -->
+    <section class="view" id="v-limits" aria-label="Agent limits">
+      <div class="ph"><div><h1>What your agent can do without asking you</h1><p>Your authority budget. Inside these limits the agent acts on its own; outside them, it asks you.</p></div></div>
+      <div class="lim">
+        <div class="panel lrow featured">
+          <div><h3>Next-invoice credit <span class="badge b-low" style="vertical-align:2px;margin-left:4px">New</span></h3><div class="d">“Pay the full amount today and get a % off your next invoice.” You get all the cash now; the discount only costs you if they bring more work.</div></div>
+          <div class="ctl">
+            <label class="sw green"><input type="checkbox" id="creditOn" checked><span class="tr"></span>Allowed</label>
+            <div class="range"><input type="range" id="credit" min="0" max="5" step="0.5" value="2" aria-label="Maximum credit percent"><output id="creditOut" class="num">2%</output></div>
+            <div class="inline">Only if the full amount is paid within <input class="inp num" id="creditHrs" value="24" aria-label="Hours to pay" style="width:64px"> hours</div>
+            <div class="chips"><label class="chip on"><input type="checkbox" checked>Only repeat clients (2+ past invoices)</label><label class="chip on"><input type="checkbox" checked>Once per client</label></div>
+          </div>
+        </div>
+        <div class="panel lrow">
+          <div><h3>Early-payment discount</h3><div class="d">A discount on this invoice, for new or one-off clients.</div></div>
+          <div class="ctl">
+            <label class="sw green"><input type="checkbox" id="discOn" checked><span class="tr"></span>Allowed</label>
+            <div class="range"><input type="range" id="disc" min="0" max="5" step="0.5" value="2" aria-label="Maximum discount percent"><output id="discOut" class="num">2%</output></div>
+            <div class="inline">Only if paid within <input class="inp num" id="discHrs" value="48" aria-label="Hours"> hours</div>
+          </div>
+        </div>
+        <div class="panel lrow">
+          <div><h3>How the agent picks an offer</h3><div class="d">Plain rules, not AI. The model only writes the words around them.</div></div>
+          <div class="ctl rulesteps">
+            <div><span class="badge b-low">Credit</span>Repeat client, at least half their invoices paid on time or under 10 days late, never had a credit.</div>
+            <div><span class="badge b-navy">Discount</span>New or one-off client (fewer than 2 past invoices).</div>
+            <div><span class="badge b-grey">No offer</span>Got an offer in the last 90 days, mostly pays late, or offers are turned off.</div>
+          </div>
+        </div>
+        <div class="panel lrow">
+          <div><h3>Payment plans</h3><div class="d">Let clients split a bill without asking you.</div></div>
+          <div class="ctl">
+            <label class="sw green"><input type="checkbox" id="plans" checked><span class="tr"></span>Allowed</label>
+            <div class="inline">Split into up to <input class="inp num" value="2" aria-label="Number of payments" style="width:64px"> payments for invoices under <input class="inp num" value="$5,000" aria-label="Invoice limit" style="width:110px"></div>
+          </div>
+        </div>
+        <div class="panel lrow">
+          <div><h3>Extensions</h3><div class="d">Give a client a few more days.</div></div>
+          <div class="ctl"><div class="inline">Up to <input class="inp num" value="7" aria-label="Days" style="width:64px"> days, <b>once per invoice</b></div></div>
+        </div>
+        <div class="panel lrow">
+          <div><h3>Reminders</h3><div class="d">When the agent follows up.</div></div>
+          <div class="ctl">
+            <div class="chips" id="remChips"></div>
+            <div class="inline">Max <input class="inp num" value="1" aria-label="Messages" style="width:56px"> message per client every <input class="inp num" value="3" aria-label="Days between messages" style="width:56px"> days</div>
+          </div>
+        </div>
+        <div class="rules">
+          <div class="panel"><h3 style="font-size:15.5px">Always asks you first</h3>
+            <ul>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Discounts or credits over your limit</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>A second credit for the same client</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Any credit on a disputed invoice</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Write-offs</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Disputes about the work</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Any change to an invoice amount</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Invoices over $10,000 more than 45 days late</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Any offer on an invoice of $25,000 or more</li>
+            </ul></div>
+          <div class="panel"><h3 style="font-size:15.5px">Never does</h3>
+            <ul>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 8l8 8M16 8l-8 8"/></svg>Threaten legal action or collections</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 8l8 8M16 8l-8 8"/></svg>Change your bank or payment details</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 8l8 8M16 8l-8 8"/></svg>Share one client's information with another</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 8l8 8M16 8l-8 8"/></svg>Combine a credit and a discount on one invoice</li>
+            </ul></div>
+        </div>
+        <div class="savebar"><button class="btn pri" id="saveLimits">Save limits</button><p>Changes apply to the agent's next message.</p></div>
+      </div>
+    </section>
+
+    <!-- ACTIVITY -->
+    <section class="view" id="v-activity" aria-label="Activity">
+      <div class="ph"><div><h1>Activity</h1><p>Every action the agent took, why it took it, and who decided.</p></div>
+        <div class="filters" id="filters"><button class="fbtn on" data-f="all">All</button><button class="fbtn" data-f="Auto">Auto</button><button class="fbtn" data-f="Asked">Asked Maya</button><button class="fbtn" data-f="Blocked">Blocked</button></div></div>
+      <div class="card tablecard">
+        <table>
+          <thead><tr><th style="width:150px">Time</th><th>Action</th><th>Client</th><th>Reason</th><th>Decision</th></tr></thead>
+          <tbody id="logRows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- drawer -->
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer" aria-label="Conversation" aria-hidden="true">
+  <div class="dh"><div><h2 id="dName"></h2><p id="dSub"></p></div><button class="x" id="dClose" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="meta" id="dMeta"></div>
+  <div class="thread" id="dThread"></div>
+  <div class="df" id="dFoot"></div>
+</aside>
+
+<!-- simulator -->
+<div class="sim" id="sim" role="dialog" aria-label="Client simulator">
+  <h4>Client simulator</h4>
+  <p>Demo only: pretend a client just replied.</p>
+  <div class="opts" id="simOpts">
+    <button data-sim="never">“We never got the invoice”<span class="tag">Lumen</span></button>
+    <button data-sim="revisions">“We thought revisions were included”<span class="tag">Harbor</span></button>
+    <button data-sim="discount">“Can we get 20% off?”<span class="tag">Brightside</span></button>
+    <button data-sim="pay" class="pay">Simulate $4,800 payment from Oakline</button>
+  </div>
+</div>
+<button class="simbtn" id="simBtn" aria-expanded="false" aria-controls="sim"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Client simulator</button>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+Math.round(n).toLocaleString('en-US');
+
+/* ---------- fake data (today = Mon, Dec 1) ---------- */
+const PAYROLL=16000;
+let invoices=[
+ {client:'Harbor Coffee Co.',id:'INV-1041',amount:18000,due:'Oct 17',days:45,risk:'High',tip:'Paid 14 days late on 3 of last 4 invoices. Now disputing scope.',status:'Disputed — chasing paused',st:'paused',expect:false},
+ {client:'Lumen Health',id:'INV-1043',amount:6500,due:'Nov 17',days:14,risk:'Medium',tip:'New client. First invoice bounced from their billing inbox.',status:'Invoice resent',st:'',expect:true},
+ {client:'Brightside Realty',id:'INV-1044',amount:3200,due:'Nov 23',days:8,risk:'Low',tip:'Paid within 10 days of due date on 5 of last 5 invoices.',status:'Reminder 2 sent',st:'',expect:true},
+ {client:'Oakline Fitness',id:'INV-1045',amount:4800,due:'Nov 30',days:1,risk:'Low',tip:'Paid on time on 6 of last 6 invoices.',status:'Reminder 1 sent',st:'',expect:false},
+ {client:'Nova Books',id:'INV-1046',amount:2400,due:'Dec 11',days:-10,risk:'Low',tip:'Paid early on the last 2 invoices.',status:'Not due',st:'',expect:false}];
+let clients=[
+ {name:'Harbor Coffee Co.',contact:'Dana Ortiz',email:'dana@harborcoffee.co',last:'Today, 9:40 AM',paused:true},
+ {name:'Lumen Health',contact:'Priya Shah',email:'ap@lumenhealth.com',last:'Nov 29',paused:false},
+ {name:'Brightside Realty',contact:'Tom Becker',email:'tom@brightside.realty',last:'Nov 29',paused:false},
+ {name:'Oakline Fitness',contact:'Jess Alvarez',email:'jess@oaklinefit.com',last:'Nov 30',paused:false},
+ {name:'Nova Books',contact:'Sam Lee',email:'sam@novabooks.store',last:'Nov 11',paused:false}];
+let threads={
+ 'Harbor Coffee Co.':[
+  {k:'agent',w:'Agent · Nov 18',t:'Hi Dana, a friendly reminder that INV-1041 for $18,000 was due on Oct 17. You can pay by card or bank transfer here: pay.fieldnote.studio/INV-1041. Thanks!'},
+  {k:'client',w:'Dana Ortiz · Nov 20',t:'Hi, we’re holding payment because we expected more revisions on the menu boards. The last round didn’t feel finished.'},
+  {k:'agent',w:'Agent · Nov 20',t:'Thanks for explaining, Dana. For reference, the signed proposal says:',q:'Includes logo, brand guidelines and 2 rounds of revisions. Additional revisions billed at $150/hour.',t2:'Both rounds were delivered on Oct 3. Maya is happy to quote any further changes separately.'},
+  {k:'client',w:'Dana Ortiz · Today, 9:40 AM',t:'Given the delay on our side, could you do 20% off if we pay this week?'},
+  {k:'sys',t:'Waiting for Maya’s approval.'}],
+ 'Lumen Health':[
+  {k:'agent',w:'Agent · Nov 18',t:'Hi Priya, INV-1043 for $6,500 was due on Nov 17. Here’s the payment link: pay.fieldnote.studio/INV-1043.'},
+  {k:'client',w:'Priya Shah · Nov 29',t:'Sorry, we don’t have this invoice in our system.'},
+  {k:'agent',w:'Agent · Nov 29',t:'No problem. I’ve attached INV-1043 as a PDF and sent a copy to ap@lumenhealth.com. Let me know if anything else is needed to process it.'}],
+ 'Brightside Realty':[
+  {k:'agent',w:'Agent · Nov 26',t:'Hi Tom, a quick reminder that INV-1044 for $3,200 was due on Nov 23.'},
+  {k:'agent',w:'Agent · Nov 29',t:'Following up on INV-1044 ($3,200). Payment link: pay.fieldnote.studio/INV-1044. Thank you!'}],
+ 'Oakline Fitness':[
+  {k:'agent',w:'Agent · Nov 30',t:'Hi Jess, INV-1045 for $4,800 was due yesterday. Here’s the link whenever you’re ready: pay.fieldnote.studio/INV-1045.'}],
+ 'Nova Books':[
+  {k:'agent',w:'Agent · Nov 11',t:'Hi Sam, here’s INV-1046 for $2,400, due Dec 11. Thanks for the project!'},
+  {k:'sys',t:'Next: reminder 3 days before the due date (Dec 8).'}]};
+let log=[
+ {time:'Dec 1, 9:42 AM',label:'Flagged',action:'Discount request sent to you',client:'Harbor Coffee Co.',reason:'20% is above your 2% limit; invoice is disputed',dec:'Asked',feed:'Harbor Coffee asked for 20% off. Sent to you for approval.'},
+ {time:'Dec 1, 9:41 AM',label:'Paused',action:'Chasing paused',client:'Harbor Coffee Co.',reason:'Client disputed the scope of work',dec:'Auto',feed:'Paused reminders on INV-1041 while the scope question is open.'},
+ {time:'Nov 30, 4:15 PM',label:'Blocked',action:'Draft blocked',client:'Harbor Coffee Co.',reason:'Draft mentioned “collections agency” — blocked by policy.',dec:'Blocked',feed:'Blocked a draft that mentioned a collections agency.'},
+ {time:'Nov 30, 10:00 AM',label:'Reminder',action:'Reminder 1 sent',client:'Oakline Fitness',reason:'1 day after the due date',dec:'Auto',feed:'Reminder 1 sent to Oakline Fitness for $4,800.'},
+ {time:'Nov 29, 2:03 PM',label:'Reply',action:'Invoice resent',client:'Lumen Health',reason:'Client said the invoice never arrived',dec:'Auto',feed:'Lumen Health couldn’t find the invoice. Resent the PDF to their AP inbox.'},
+ {time:'Nov 29, 9:00 AM',label:'Reminder',action:'Reminder 2 sent',client:'Brightside Realty',reason:'7 days late, your reminder schedule',dec:'Auto',feed:'Reminder 2 sent to Brightside Realty.'},
+ {time:'Nov 28, 11:21 AM',label:'Payment',action:'Credit earned',client:'Pinecrest Dental',reason:'Paid INV-1039 in full within 24 hours: 2% off their next invoice',dec:'Auto',feed:'Pinecrest Dental earned a 2% credit on their next invoice.'},
+ {time:'Nov 28, 11:20 AM',label:'Payment',action:'Payment received',client:'Pinecrest Dental',reason:'INV-1039 paid in full, $2,750',dec:'Auto',feed:'Pinecrest Dental paid $2,750.'},
+ {time:'Nov 27, 3:30 PM',label:'Reply',action:'Extension granted',client:'Pinecrest Dental',reason:'5 days, within your 7-day limit',dec:'Auto',feed:'Gave Pinecrest Dental 5 more days.'},
+ {time:'Nov 25, 9:00 AM',label:'Reminder',action:'Reminder skipped',client:'Lumen Health',reason:'Max 1 message every 3 days',dec:'Auto',feed:'Skipped a reminder to respect your 3-day limit.'}];
+let approvals=[{
+ id:'harbor',client:'Harbor Coffee Co.',ini:'HC',inv:'INV-1041',amount:18000,
+ offer:{type:'none',percent:0,deadline:null,reason:'Repeat client, but only 1 of 4 invoices were paid on time or under 10 days late.'},
+ ask:'Given the delay on our side, could you do 20% off if we pay this week?',askBy:'Dana Ortiz, Accounts · Today, 9:40 AM',
+ why:'20% is above your 2% limit, and INV-1041 is disputed.',
+ reply:`Hi Dana,
+
+Thanks for getting back to us, and for being open about the delay.
+
+We aren’t able to offer a discount on INV-1041. The project covered the logo, brand guidelines and 2 rounds of revisions, which we delivered on Oct 3, so the full $18,000 is due. If you’d like more changes to the menu boards, Maya is happy to quote them separately.
+
+You can pay here: pay.fieldnote.studio/INV-1041
+
+Thanks,
+Maya`}];
+let credits=[{client:'Pinecrest Dental',percent:2,src:'INV-1039',status:'earned',note:'Paid $2,750 in full within 24 hours · applies to their next invoice'}];
+let oakPaid=false,thinking=false,filter='all';
+const days=30;
+let LIVE=false,collected=0,payrollLabel='Dec 15',startDate=new Date(2025,11,1),limitsLoaded=false;
+const dayLabel=d=>{const x=new Date(startDate);x.setDate(x.getDate()+d);return x.toLocaleDateString('en-US',{month:'short',day:'numeric'})};
+const bal=i=>i.balance??i.amount;
+const openBal=id=>{const i=invoices.find(x=>x.id===id);return i&&i.st!=='paid'?bal(i):0};
+async function api(path,body){const r=await fetch(path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body||{})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Request failed');return j}
+
+/* ---------- navigation ---------- */
+function go(v){
+  $$('.nav').forEach(b=>b.classList.toggle('on',b.dataset.view===v));
+  $$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  window.scrollTo(0,0);
+}
+$$('.nav').forEach(b=>b.onclick=()=>go(b.dataset.view));
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go)});
+
+/* ---------- toast ---------- */
+function toast(msg){
+  const t=document.createElement('div');t.className='toast';
+  t.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>';
+  t.append(document.createTextNode(msg));$('#toasts').append(t);
+  setTimeout(()=>t.remove(),2800);
+}
+
+/* ---------- forecast ---------- */
+function series(){
+  const late=[],paid=[];
+  for(let d=0;d<days;d++){
+    const base=14000-(1800/14)*d+(LIVE?collected:(oakPaid?4800:0));
+    late.push(base);
+    paid.push(base+(d>=7?openBal('INV-1043'):0)+(d>=9?openBal('INV-1044'):0)+(d>=11?openBal('INV-1041'):0));
+  }
+  return {late,paid};
+}
+const shortfall=()=>Math.round(PAYROLL-series().late[14]);
+
+function drawChart(){
+  const {late,paid}=series();
+  const W=680,H=420,L=52,R=16,T=14,B=30,max=Math.ceil((Math.max(...paid)+5000)/10000)*10000;
+  const x=d=>L+(W-L-R)*d/(days-1), y=v=>T+(H-T-B)*(1-v/max);
+  const path=a=>a.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join(' ');
+  let g='';
+  Array.from({length:max/10000+1},(_,k)=>k*10000).forEach(v=>{g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#EEF0F3"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${v?'$'+v/1000+'k':'$0'}</text>`});
+  [0,7,14,21,28].forEach(d=>{g+=`<text x="${x(d)}" y="${H-8}" text-anchor="middle">${dayLabel(d)}</text>`});
+  const sf=shortfall(), py=y(PAYROLL), dx=x(14), ly=y(late[14]);
+  g+=`<line x1="${dx}" x2="${dx}" y1="${T}" y2="${H-B}" stroke="#CBD5E1" stroke-dasharray="2 4"/>`;
+  g+=`<line x1="${L}" x2="${W-R}" y1="${py}" y2="${py}" stroke="#D97706" stroke-width="1.6" stroke-dasharray="6 5"/>`;
+  g+=`<text x="${W-R}" y="${py-8}" text-anchor="end" style="fill:#9A5204;font-weight:600">Payroll ${payrollLabel} · ${money(PAYROLL)}</text>`;
+  g+=`<path d="${path(paid)}" fill="none" stroke="#2EAD6B" stroke-width="2.5" stroke-linejoin="round"/>`;
+  g+=`<path d="${path(late)}" fill="none" stroke="#DC2626" stroke-width="2.5" stroke-linejoin="round"/>`;
+  if(sf>0){
+    g+=`<line x1="${dx}" x2="${dx}" y1="${py}" y2="${ly}" stroke="#DC2626" stroke-width="2"/>`;
+    g+=`<circle cx="${dx}" cy="${ly}" r="5" fill="#fff" stroke="#DC2626" stroke-width="2.5"/>`;
+    g+=`<rect x="${dx+10}" y="${ly-2}" width="104" height="26" rx="6" fill="#FDECEC"/><text x="${dx+62}" y="${ly+15}" text-anchor="middle" style="fill:#B42318;font-weight:700">${money(sf)} short</text>`;
+  }else{
+    g+=`<circle cx="${dx}" cy="${ly}" r="5" fill="#fff" stroke="#2EAD6B" stroke-width="2.5"/>`;
+    g+=`<rect x="${dx+10}" y="${ly-30}" width="118" height="26" rx="6" fill="#E8F7EF"/><text x="${dx+69}" y="${ly-13}" text-anchor="middle" style="fill:#1E7A4A;font-weight:700">Payroll covered</text>`;
+  }
+  if(openBal('INV-1041'))g+=`<circle cx="${x(11)}" cy="${y(paid[11])}" r="4" fill="#2EAD6B"/><text x="${x(11)-8}" y="${y(paid[11])-10}" text-anchor="end" style="fill:#1E7A4A">Harbor pays ${money(openBal('INV-1041'))}</text>`;
+  $('#chart').innerHTML=g;
+  $('#chartSub').textContent=`Cash on hand before payroll, ${dayLabel(0)} to ${dayLabel(29)}`;
+}
+
+/* ---------- dashboard ---------- */
+function renderBanner(){
+  const sf=shortfall(),b=$('#banner');
+  if(sf>0){
+    b.className='banner';
+    b.innerHTML=`<div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4M12 17v.5"/></svg></div>
+      <div><b>You’ll be ${money(sf)} short for payroll on ${payrollLabel} if 3 invoices stay late.</b><span>Chase Harbor Coffee first: it’s the biggest invoice and the one most likely to slip.</span></div>
+      <button class="btn amber" data-go="approvals">See plan</button>`;
+  }else{
+    b.className='banner ok';
+    b.innerHTML=`<div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></div>
+      <div><b>Payroll on ${payrollLabel} is covered.</b><span>Payments received closed the gap with ${money(-sf)} to spare. The agent keeps chasing the rest.</span></div>
+      <button class="btn" data-go="activity">See activity</button>`;
+  }
+}
+function renderStats(){
+  const open=invoices.filter(i=>i.st!=='paid');
+  const owed=open.reduce((s,i)=>s+bal(i),0);
+  const over=open.filter(i=>i.days>=7);
+  $('#sOwed').textContent=money(owed);
+  $('#sOwedSub').textContent=`${open.length} open invoice${open.length===1?'':'s'}`;
+  $('#sOver').textContent=money(over.reduce((s,i)=>s+bal(i),0));
+  $('#sOverSub').textContent=over.length?`${over.length} invoice${over.length===1?'':'s'}, oldest ${Math.max(...over.map(i=>i.days))} days`:'Nothing 7+ days late';
+  $('#sExp').textContent=money(open.filter(i=>i.expect).reduce((s,i)=>s+bal(i),0));
+}
+const riskCls=r=>r==='High'?'b-high':r==='Medium'?'b-med':'b-low';
+function renderInvoices(flash){
+  $('#invRows').innerHTML=invoices.map(i=>{
+    const paid=i.st==='paid';
+    const late=paid?'<span class="late none">—</span>':i.days<0?`<span class="late none">Due in ${-i.days} days</span>`:`<span class="late${i.days<7?' soft':''}">${i.days} day${i.days===1?'':'s'}</span>`;
+    return `<tr class="${paid?'paid':''}${flash===i.id?' flash':''}"><td><span class="cl">${esc(i.client)}</span></td><td class="num" style="white-space:nowrap">${i.id}${LIVE&&!paid?`<div><a class="paylink" href="${esc(i.payUrl)}" target="_blank" rel="noopener">Pay page ↗</a></div>`:''}</td><td class="money num"><b>${money(paid?i.amount:bal(i))}</b>${!paid&&bal(i)<i.amount?`<div class="paidof">of ${money(i.amount)}</div>`:''}</td><td style="white-space:nowrap">${i.due}</td><td>${late}</td>
+      <td>${paid?'<span class="badge b-low">Paid</span>':`<span class="badge b-dot ${riskCls(i.risk)}" tabindex="0" data-tip="${esc(i.tip)}">${i.risk}</span>`}</td>
+      <td><span class="status ${i.st}">${esc(i.status)}</span></td>${LIVE?`<td class="acts">${paid?'':`<button class="btn sm pri" data-chase="${i.id}">Chase</button>`}</td>`:''}</tr>`}).join('');
+}
+function renderFeed(){
+  const items=(thinking?[{label:'Thinking',feed:'<span class="spin"></span>Agent thinking…',time:'Just now',raw:true,isNew:true}]:[]).concat(log.slice(0,5-(thinking?1:0)));
+  $('#feed').innerHTML=items.map(l=>`<li class="${l.isNew?'new':''}"><span class="lab l-${l.label}">${l.label==='Thinking'?'Working':l.label}</span><p>${l.raw?l.feed:esc(l.feed)}</p><time>${esc(l.time)}</time></li>`).join('');
+  log.forEach(l=>delete l.isNew);
+}
+function renderPreview(){
+  const n=approvals.length,a=approvals[0];
+  $('#apprPreview').innerHTML=n?`<h3><span class="badge b-med">${n}</span>Needs your approval</h3>
+    <div class="who"><span>${esc(a.client)}</span><span class="num">${money(a.amount)}</span></div>
+    <q>${esc(a.ask)}</q>
+    <div class="why">${esc(a.why)}</div>
+    <button class="btn pri" style="width:100%" data-go="approvals">Review${n>1?` ${n} requests`:''}</button>`
+   :`<h3><span class="badge b-low">0</span>Needs your approval</h3><p class="empty">All caught up. The agent will ask you when something is outside your limits.</p>`;
+  apprPreview.classList.toggle('apprev',!!n);
+}
+
+/* ---------- approvals ---------- */
+function renderApprovals(){
+  const drafts={};$$('#apprList .appr').forEach(c=>{const t=c.querySelector('textarea');if(t&&t.value!==t.defaultValue)drafts[c.dataset.id]=t.value});
+  const c=$('#navCnt');c.textContent=approvals.length;c.classList.toggle('zero',!approvals.length);
+  if(!approvals.length){
+    $('#apprList').innerHTML=`<div class="panel allclear"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></div><h2>You’re all caught up</h2><p>Nothing needs your approval right now.</p><button class="btn" style="margin-top:16px" data-go="dashboard">Back to dashboard</button></div>`;
+    return;
+  }
+  $('#apprList').innerHTML=approvals.map(a=>{const o=a.offer;return `
+  <div class="card appr" data-id="${a.id}">
+    <div class="top2"><div class="ava">${a.ini}</div><div><h2>${esc(a.client)}</h2><p>${a.inv} · Discount request · Received ${esc(a.askBy.split('· ')[1]||'today')}</p></div>
+      <div class="amt"><small style="color:var(--muted);font-size:12.5px;display:block">Invoice amount</small><b class="num">${money(a.amount)}</b></div></div>
+    <div class="body">
+      <div class="blk">
+        <h4>Client asked</h4>
+        <div class="quote">“${esc(a.ask)}”<small>${esc(a.askBy)}</small></div>
+        <div class="why2"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="flex:none;margin-top:1px"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4M12 17v.5"/></svg><div><b>Why this needs you</b><br>${esc(a.why)}</div></div>
+        <div class="amtbox">
+          <h4 style="margin:0 0 6px;font-size:13px;color:var(--muted)">Offer picked by your rules</h4>
+          ${o.type==='next_invoice_credit'?`<div class="row num"><span>${money(a.amount)} today</span><span>→</span><span>${o.percent}% off next invoice</span><em>Next-invoice credit</em></div>`
+           :o.type==='early_pay_discount'?`<div class="row num"><s>${money(a.amount)}</s><span>→</span><span>${money(a.amount*(1-o.percent/100))}</span><em>${o.percent}% early-payment discount</em></div>`
+           :`<div class="row num"><span>${money(a.amount)}</span><em class="none">No offer</em></div>`}
+          ${o.deadline?`<div class="offmeta">Pay by <b>${o.deadline}</b></div>`:''}
+          <div class="offmeta">${esc(o.reason)}</div>
+          <div class="cap"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Amounts come from the invoice, never written by AI.</div>
+        </div>
+      </div>
+      <div class="blk">
+        <h4>Agent’s suggested reply <span style="font-weight:500">(you can edit it)</span></h4>
+        <textarea class="reply" aria-label="Suggested reply to ${esc(a.client)}">${esc(a.reply)}</textarea>
+      </div>
+    </div>
+    <div class="foot">
+      <button class="btn pri" data-act="approve"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Approve &amp; send</button>
+      <button class="btn" data-act="edit">Edit</button>
+      <button class="btn danger" data-act="reject">Reject</button>
+      <span class="note">Sends from maya@fieldnote.studio</span>
+    </div>
+  </div>`}).join('');
+  Object.entries(drafts).forEach(([id,v])=>{const t=$(`#apprList .appr[data-id="${CSS.escape(id)}"] textarea`);if(t)t.value=v});
+}
+$('#apprList').addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const card=b.closest('.appr'),a=approvals.find(x=>x.id===card.dataset.id),ta=card.querySelector('textarea');
+  if(b.dataset.act==='edit'){ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);return}
+  if(LIVE){card.querySelectorAll('[data-act]').forEach(x=>x.disabled=true);
+    api(`/api/approvals/${encodeURIComponent(a.id)}`,{action:b.dataset.act,reply:ta.value}).then(r=>toast(r.toast)).catch(err=>{toast('Could not send: '+err.message);card.querySelectorAll('[data-act]').forEach(x=>x.disabled=false)});return}
+  approvals=approvals.filter(x=>x!==a);
+  if(b.dataset.act==='approve'){
+    const o=a.offer,inv=invoices.find(i=>i.client===a.client);
+    let action,reason,feed,status;
+    if(o.type==='next_invoice_credit'){
+      action='Credit offer sent';reason=`Approved by Maya: pay ${money(a.amount)} by ${o.deadline}, ${o.percent}% off next invoice`;
+      feed=`Sent your approved offer to ${a.client}: pay ${money(a.amount)} by ${o.deadline}, get ${o.percent}% off their next invoice.`;status=`Credit offered — ${o.percent}% off next invoice`;
+      credits.unshift({client:a.client,percent:o.percent,src:a.inv,status:'offered',note:`Earned if ${money(a.amount)} is paid in full by ${o.deadline}`});
+    }else if(o.type==='early_pay_discount'){
+      const after=money(a.amount*(1-o.percent/100));
+      action=`${o.percent}% discount offered`;reason=`Approved by Maya: ${after} if paid by ${o.deadline}`;feed=`Sent your approved ${o.percent}% offer to ${a.client} (${after}).`;status=`Offer sent — ${o.percent}% off`;
+    }else{
+      action='Reply sent, no discount';reason='Approved by Maya: full amount due';feed=`Replied to ${a.client}: no discount, full ${money(a.amount)} due.`;status='Reply sent — full amount due';
+    }
+    log.unshift({time:'Dec 1, '+nowTime(),label:'Reply',action,client:a.client,reason,dec:'Asked',feed,isNew:true});
+    if(inv&&inv.st!=='paid'){inv.status=status;inv.st=''}
+    const th=threads[a.client];if(th){const i=th.findIndex(m=>m.k==='sys'&&/approval/.test(m.t));if(i>=0)th.splice(i,1);th.push({k:'agent',w:'Agent · Today, '+nowTime(),t:ta.value},{k:'sys',ok:true,t:'Approved by Maya · reply sent'})}
+    toast(`Approved. Reply sent to ${a.client}.`);
+  }else{
+    log.unshift({time:'Dec 1, '+nowTime(),label:'Flagged',action:'Discount request rejected',client:a.client,reason:'Maya rejected the suggested reply',dec:'Asked',feed:`You rejected the reply to ${a.client}. The agent will hold until you decide what to say.`,isNew:true});
+    const th=threads[a.client];if(th){const i=th.findIndex(m=>m.k==='sys'&&/approval/.test(m.t));if(i>=0)th[i]={k:'sys',t:'Rejected by Maya · agent is holding'}}
+    toast(`Rejected. Nothing was sent to ${a.client}.`);
+  }
+  renderAll();
+});
+let demoMin=9*60+45;
+const nowTime=()=>{const m=demoMin++;const h=Math.floor(m/60),mm=String(m%60).padStart(2,'0');return `${h%12||12}:${mm} ${h<12?'AM':'PM'}`};
+
+/* ---------- clients + drawer ---------- */
+function renderClients(){
+  $('#clientRows').innerHTML=clients.map((c,i)=>{
+    const open=invoices.filter(x=>x.client===c.name&&x.st!=='paid');
+    const bal=open.reduce((s,x)=>s+x.amount,0);
+    const inv=invoices.find(x=>x.client===c.name);
+    return `<tr class="click" data-c="${i}" tabindex="0"><td><span class="cl">${esc(c.name)}</span><div class="mut">${open.length?open.map(x=>x.id).join(', '):'No open invoices'}</div></td>
+     <td>${esc(c.contact)}<div class="mut">${esc(c.email)}</div></td>
+     <td class="money num"><b>${bal?money(bal):'$0'}</b></td><td>${esc(c.last)}</td>
+     <td>${inv.st==='paid'?'<span class="badge b-low">Paid</span>':`<span class="badge b-dot ${riskCls(inv.risk)}">${inv.risk}</span>`}</td>
+     <td><label class="sw" data-sw="${i}"><input type="checkbox" ${c.paused?'checked':''} aria-label="Pause chasing ${esc(c.name)}"><span class="tr"></span>${c.paused?'Paused':'Pause chasing'}</label></td></tr>`}).join('');
+}
+$('#clientRows').addEventListener('change',e=>{
+  const lab=e.target.closest('[data-sw]');if(!lab)return;
+  const c=clients[+lab.dataset.sw];
+  if(LIVE){api(`/api/clients/${c.id}/pause`,{paused:e.target.checked}).then(r=>toast(r.toast)).catch(err=>toast(err.message));return}
+  c.paused=e.target.checked;
+  log.unshift({time:'Dec 1, '+nowTime(),label:'Paused',action:c.paused?'Chasing paused':'Chasing resumed',client:c.name,reason:'Changed by Maya',dec:'Asked',feed:`${c.paused?'Paused':'Resumed'} chasing for ${c.name}.`,isNew:true});
+  toast(c.paused?`Chasing paused for ${c.name}.`:`Chasing resumed for ${c.name}.`);
+  renderAll();
+});
+$('#clientRows').addEventListener('click',e=>{if(e.target.closest('[data-sw]'))return;const r=e.target.closest('[data-c]');if(r)openDrawer(+r.dataset.c)});
+$('#clientRows').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('[data-c]'))openDrawer(+e.target.dataset.c)});
+let drawerFor=null,lastFocus=null;
+function openDrawer(i){
+  drawerFor=i;lastFocus=document.activeElement;
+  const c=clients[i],inv=invoices.find(x=>x.client===c.name);
+  $('#dName').textContent=c.name;
+  $('#dSub').textContent=`${c.contact} · ${c.email}`;
+  $('#dMeta').innerHTML=`<span class="badge b-navy num">${inv.id} · ${money(inv.amount)}</span>${inv.st==='paid'?'<span class="badge b-low">Paid</span>':`<span class="badge b-dot ${riskCls(inv.risk)}">${inv.risk} risk</span>`}<span class="badge ${c.paused?'b-med':'b-grey'}">${c.paused?'Chasing paused':'Chasing on'}</span>`;
+  $('#dThread').innerHTML=(threads[c.name]||[]).map(m=>m.k==='sys'?`<div class="sys${m.ok?' ok':''}">${esc(m.t)}</div>`:
+    `<div class="m ${m.k}"><div class="w">${esc(m.w)}</div><div class="b">${esc(m.t).replace(/\n/g,'<br>')}${m.q?`<blockquote>“${esc(m.q)}”</blockquote>`:''}${m.t2?`<div style="margin-top:10px">${esc(m.t2)}</div>`:''}</div></div>`).join('');
+  const pending=approvals.find(a=>a.client===c.name);
+  const chaseBtn=LIVE&&inv.st!=='paid'?`<button class="btn${pending?'':' pri'}" data-chase="${inv.id}">Chase now</button>`:'';
+  $('#dFoot').innerHTML=pending?`<button class="btn pri" data-go="approvals" id="dGo">Review approval</button>${chaseBtn}<button class="btn" id="dClose2">Close</button>`:`${chaseBtn}<button class="btn" id="dClose2">Close</button>`;
+  document.body.classList.add('drawer-open');$('#drawer').classList.add('on');$('#shade').classList.add('on');$('#drawer').setAttribute('aria-hidden','false');
+  const th=$('#dThread');th.scrollTop=th.scrollHeight;
+  $('#dClose').focus();
+}
+function closeDrawer(){document.body.classList.remove('drawer-open');$('#drawer').classList.remove('on');$('#shade').classList.remove('on');$('#drawer').setAttribute('aria-hidden','true');drawerFor=null;lastFocus&&lastFocus.focus&&lastFocus.focus()}
+$('#dClose').onclick=closeDrawer;$('#shade').onclick=closeDrawer;
+$('#dFoot').addEventListener('click',e=>{if(e.target.closest('#dClose2,#dGo'))closeDrawer()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(drawerFor!==null)closeDrawer();else if($('#sim').classList.contains('on'))toggleSim(false)}});
+
+function renderCredits(){
+  const cls={offered:'b-med',earned:'b-low',applied:'b-navy'};
+  $('#creditRows').innerHTML=credits.map(c=>`<tr><td><span class="cl">${esc(c.client)}</span></td><td class="num"><b>${c.percent}%</b> off next invoice</td><td class="num">${c.src}</td><td><span class="badge b-dot ${cls[c.status]}">${c.status[0].toUpperCase()+c.status.slice(1)}</span></td><td style="color:#374151">${esc(c.note)}</td></tr>`).join('');
+}
+/* ---------- limits ---------- */
+const rems=['3 days before due','On due date','3 days late','7 days late','14 days late'];
+$('#remChips').innerHTML=rems.map(r=>`<label class="chip on"><input type="checkbox" checked>${r}</label>`).join('');
+$('#remChips').addEventListener('change',e=>e.target.closest('.chip').classList.toggle('on',e.target.checked));
+$('#disc').oninput=e=>{$('#discOut').textContent=e.target.value+'%'};
+$('#credit').oninput=e=>{$('#creditOut').textContent=e.target.value+'%'};
+$('#saveLimits').onclick=()=>{if(!LIVE)return toast('Limits saved.');api('/api/limits',{creditOn:$('#creditOn').checked,creditMax:+$('#credit').value,creditHours:+$('#creditHrs').value,discOn:$('#discOn').checked,discMax:+$('#disc').value,discHours:+$('#discHrs').value}).then(r=>toast(r.toast)).catch(err=>toast(err.message))};
+
+/* ---------- activity ---------- */
+function renderLog(){
+  const rows=log.filter(l=>filter==='all'||l.dec===filter);
+  const dl={Auto:'Auto',Asked:'Asked Maya',Blocked:'Blocked'};
+  $('#logRows').innerHTML=rows.map(l=>`<tr><td class="num" style="white-space:nowrap;color:var(--muted)">${esc(l.time)}</td><td><span class="lab l-${l.label}" style="margin-right:8px">${l.label}</span><b style="font-weight:600">${esc(l.action)}</b></td><td>${esc(l.client)}</td><td style="color:#374151">${esc(l.reason)}</td><td><span class="badge d-${l.dec}">${dl[l.dec]}</span></td></tr>`).join('')||`<tr><td colspan="5" style="color:var(--muted);text-align:center;padding:32px">No actions match this filter.</td></tr>`;
+}
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;filter=b.dataset.f;$$('.fbtn').forEach(x=>x.classList.toggle('on',x===b));renderLog()});
+
+/* ---------- simulator ---------- */
+function toggleSim(on){const s=$('#sim');on=on??!s.classList.contains('on');s.classList.toggle('on',on);$('#simBtn').setAttribute('aria-expanded',on)}
+$('#simBtn').onclick=()=>toggleSim();
+const SIMS={
+ never:{label:'Reply',action:'Invoice resent',client:'Lumen Health',reason:'Client said “We never got the invoice”',dec:'Auto',feed:'Lumen Health said they never got the invoice. Resent INV-1043 with the PDF and payment link.',toast:'Agent resent INV-1043 to Lumen Health.'},
+ revisions:{label:'Reply',action:'Scope clarified',client:'Harbor Coffee Co.',reason:'Quoted the contract: 2 rounds included, extra at $150/hour',dec:'Auto',feed:'Harbor Coffee thought revisions were included. Replied quoting the contract: 2 rounds included, extra at $150/hour.',toast:'Agent replied to Harbor Coffee with the contract terms.'},
+ discount:{label:'Flagged',action:'Credit counteroffer sent to you',client:'Brightside Realty',reason:'Asked for 20%, above your 2% limit; suggested a 2% next-invoice credit',dec:'Asked',feed:'Brightside Realty asked for 20% off. Suggested a 2% next-invoice credit instead; waiting for you.',toast:'New approval: Brightside Realty asked for 20% off.'},
+ pay:{label:'Payment',action:'Payment received',client:'Oakline Fitness',reason:'INV-1045 paid in full, $4,800',dec:'Auto',feed:'Oakline Fitness paid $4,800 for INV-1045. Payroll on Dec 15 is now covered.',toast:'Oakline Fitness paid $4,800.'}};
+$('#simOpts').addEventListener('click',e=>{
+  const b=e.target.closest('[data-sim]');if(!b||thinking)return;
+  const k=b.dataset.sim;
+  if(k==='pay'&&oakPaid&&!LIVE){toast('Oakline’s invoice is already paid.');return}
+  thinking=true;$$('#simOpts button').forEach(x=>x.disabled=true);renderFeed();
+  setTimeout(()=>{
+    if(LIVE){api('/api/simulate/'+k).then(r=>toast(r.toast)).catch(err=>toast(err.message)).finally(()=>{thinking=false;$$('#simOpts button').forEach(x=>x.disabled=false);renderFeed()});return}
+    const s=SIMS[k];
+    log.unshift({...s,time:'Dec 1, '+nowTime(),isNew:true});
+    let flash=null;
+    if(k==='pay'){oakPaid=true;const inv=invoices.find(i=>i.id==='INV-1045');inv.st='paid';inv.status='Paid Dec 1';flash='INV-1045';
+      threads['Oakline Fitness'].push({k:'sys',ok:true,t:'Payment of $4,800 received · Dec 1'})}
+    if(k==='discount'&&!approvals.some(a=>a.id==='brightside')){const t0=nowTime(),dl='Tuesday, Dec 2 at '+t0;
+      approvals.push({id:'brightside',client:'Brightside Realty',ini:'BR',inv:'INV-1044',amount:3200,
+      offer:{type:'next_invoice_credit',percent:2,deadline:dl,reason:'Repeat client, paid 5 of 5 invoices within 10 days, no credit used yet.'},
+      ask:'Can we get 20% off? Things have been slow this quarter.',askBy:'Tom Becker · Today, '+t0,why:'Tom asked for 20%, above your 2% limit. The agent suggests your in-limit credit instead.',
+      reply:`Hi Tom,
+
+Thanks for being upfront, and sorry to hear things have been slow.
+
+We can’t do 20% on INV-1044, but here’s what we can offer: if you pay the full $3,200 by ${dl}, we’ll take 2% off your next invoice with us.
+
+Pay here: pay.fieldnote.studio/INV-1044
+
+Thanks,
+Maya`});
+      threads['Brightside Realty'].push({k:'client',w:'Tom Becker · Today, '+nowTime(),t:'Can we get 20% off? Things have been slow this quarter.'},{k:'sys',t:'Waiting for Maya’s approval.'})}
+    if(k==='never')threads['Lumen Health'].push({k:'client',w:'Priya Shah · Today, '+nowTime(),t:'We never got the invoice.'},{k:'agent',w:'Agent · Today, '+nowTime(),t:'Sorry about that! INV-1043 is attached as a PDF, and here’s the payment link: pay.fieldnote.studio/INV-1043.'});
+    if(k==='revisions')threads['Harbor Coffee Co.'].splice(-1,0,{k:'client',w:'Dana Ortiz · Today, '+nowTime(),t:'We thought revisions were included.'},{k:'agent',w:'Agent · Today, '+nowTime(),t:'Two rounds are included, per the proposal:',q:'Includes logo, brand guidelines and 2 rounds of revisions. Additional revisions billed at $150/hour.'});
+    thinking=false;$$('#simOpts button').forEach(x=>x.disabled=false);
+    toast(s.toast);renderAll(flash);
+  },1000);
+});
+
+/* ---------- live: chase ---------- */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-chase]');if(!b||!LIVE||b.disabled)return;
+  const id=b.dataset.chase,label=b.innerHTML;b.disabled=true;b.innerHTML='<span class="spin"></span>Agent writing…';
+  api(`/api/invoices/${id}/chase`).then(r=>toast(r.toast)).catch(err=>toast(err.message)).finally(()=>{if(document.body.contains(b)){b.disabled=false;b.innerHTML=label}});
+});
+/* ---------- render ---------- */
+function renderAll(flash){renderBanner();renderStats();drawChart();renderInvoices(flash);renderFeed();renderPreview();renderApprovals();renderClients();renderCredits();renderLog();
+  if(drawerFor!==null)openDrawer(drawerFor)}
+const apprPreview=$('#apprPreview');
+renderAll();
+function applyState(s){
+  const lastPay=log.find(l=>l.label==='Payment');
+  invoices=s.invoices;clients=s.clients;threads=s.threads;log=s.log;approvals=s.approvals;credits=s.credits;
+  collected=s.collected;payrollLabel=s.payrollLabel;startDate=new Date(s.chartStart);
+  $('.today').textContent=s.today;
+  const m=s.modes,ok=v=>v==='live'||v==='test mode'||v==='Resend';
+  $('#liveTag').innerHTML=`<i></i><b>Live</b> · Claude ${ok(m.claude)?'✓':'(template)'} · Stripe ${m.stripe==='test mode'?'test mode':'(simulated)'} · Email ${ok(m.email)?'✓':'(outbox)'} · <a href="/" style="color:#fff;font-weight:600">← Briefing</a>`;
+  if(!limitsLoaded&&s.limits){limitsLoaded=true;const L=s.limits;
+    $('#creditOn').checked=L.nextInvoiceCredit.enabled;$('#credit').value=L.nextInvoiceCredit.maxPercent;$('#creditOut').textContent=L.nextInvoiceCredit.maxPercent+'%';$('#creditHrs').value=L.nextInvoiceCredit.payWithinHours;
+    $('#discOn').checked=L.earlyPayDiscount.enabled;$('#disc').value=L.earlyPayDiscount.maxPercent;$('#discOut').textContent=L.earlyPayDiscount.maxPercent+'%';$('#discHrs').value=L.earlyPayDiscount.payWithinHours}
+  const newPay=log.find(l=>l.label==='Payment');
+  const flash=newPay&&lastPay&&newPay.time+newPay.feed!==lastPay.time+lastPay.feed?(invoices.find(i=>newPay.reason.startsWith(i.id))||{}).id:null;
+  if(flash)toast(newPay.feed);
+  renderAll(flash);
+}
+if(location.protocol.startsWith('http')){
+  fetch('/api/state').then(r=>r.ok?r.json():Promise.reject()).then(s=>{
+    LIVE=true;document.body.classList.add('live');applyState(s);
+    if(!location.search.includes('snapshot')){const es=new EventSource('/api/events');es.onmessage=e=>applyState(JSON.parse(e.data))}
+  }).catch(()=>{});
+}
+})();
+</script>
+</body>
+</html>

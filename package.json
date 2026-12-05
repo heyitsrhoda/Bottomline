@@ -1,0 +1,19 @@
+{
+  "name": "late-payments-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Negotiation logic for the late-payments agent: offer choice, policy decisions, reply prompt and credits.",
+  "engines": {
+    "node": ">=23.6"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server/index.ts",
+    "test": "node --test \"tests/*.test.ts\""
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "resend": "^6.42.0",
+    "stripe": "^23.2.0"
+  }
+}
