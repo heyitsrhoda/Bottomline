@@ -5,6 +5,8 @@ export const env = {
   port: Number(process.env.PORT ?? 3000),
   publicUrl: (process.env.PUBLIC_URL ?? `http://localhost:${process.env.PORT ?? 3000}`).replace(/\/$/, ''),
   business: process.env.BUSINESS_NAME ?? 'Halden Supply Co.',
+  /** Which demo data an empty database and "reset demo" load: 'construction' (db/seed-construction.sql) or 'design' (db/seed.sql). */
+  seedData: process.env.SEED_DATA === 'design' ? 'design' as const : 'construction' as const,
   /** The only inbox and phone the system may ever reach. No real customer is ever contacted. */
   demoEmail: process.env.DEMO_CLIENT_EMAIL ?? '',
   demoPhone: process.env.DEMO_CLIENT_PHONE ?? '',

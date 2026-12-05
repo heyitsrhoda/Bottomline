@@ -11,7 +11,7 @@ import type { Approval, Mandate, Offer, Perk, Policy, Tier, TierId } from '../li
 export type Evidence = { type: string; ref: string };
 export interface Customer { id: string; name: string; contact_name: string | null; contact_title: string | null; contact_email: string | null; preferred_channel: 'email' | 'sms' | 'call'; created_at: string }
 export interface Invoice { id: string; customer_id: string; amount_cents: number; issued_on: string; due_on: string; status: 'open' | 'paid' | 'void'; paid_on: string | null; sales_order_id?: string | null }
-export interface SalesOrder { id: string; customer_id: string; title: string; contract_type: 'subscription' | 'usage' | 'services' | 'mixed'; signed_on: string; effective_on: string; term_months: number; billing_frequency: 'monthly' | 'quarterly' | 'semiannual' | 'annual' | 'milestone'; payment_terms: string; transaction_price_cents: number; variable_consideration: string | null; customer_signatory: string | null; seller_signatory: string | null; status: 'active' | 'completed' | 'cancelled' }
+export interface SalesOrder { id: string; customer_id: string; title: string; contract_type: 'subscription' | 'usage' | 'services' | 'mixed' | 'supply' | 'supply_services'; signed_on: string; effective_on: string; term_months: number; billing_frequency: 'monthly' | 'quarterly' | 'semiannual' | 'annual' | 'milestone' | 'on_delivery'; payment_terms: string; transaction_price_cents: number; variable_consideration: string | null; customer_signatory: string | null; seller_signatory: string | null; status: 'active' | 'completed' | 'cancelled' }
 export interface PerformanceObligation { id: string; sales_order_id: string; position: number; description: string; is_distinct: boolean; bundled_into: string | null; ssp_cents: number; ssp_basis: string | null; pattern: 'over_time' | 'point_in_time'; start_on: string; end_on: string }
 export interface NewsFlag { id: string; customer_id: string; flag: 'positive' | 'negative' | 'neutral'; headline: string; url: string; published_on: string | null; created_at: string }
 export interface Assessment { id: string; invoice_id: string; customer_id: string; value_score: number; risk_score: number; tier: TierId; evidence: Evidence[]; created_at: string }
@@ -41,6 +41,14 @@ const INDEXES: Record<string, [Record<string, 1 | -1>, { unique?: boolean }?][]>
   approvals: [[{ status: 1, created_at: 1 }]], audit_log: [[{ invoice_id: 1, logged_at: 1 }], [{ logged_at: 1 }]],
 };
 
+/** Documents written by other loaders: a Date becomes the string the app uses ('YYYY-MM-DD' for *_on fields, ISO otherwise), and a tier gets its `tier` field. */
+function plain(doc: any, collection: string): any {
+  const fix = (v: any, key: string): any => v instanceof Date ? (/_on$|^pay_by$/.test(key) ? v.toISOString().slice(0, 10) : v.toISOString()) : Array.isArray(v) ? v.map((x) => fix(x, key)) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, fix(x, k)])) : v;
+  const out = fix(doc, '');
+  if (collection === 'tiers') out.tier ??= out.id;
+  return out;
+}
+
 let mongo: MongoClient | null = null, mdb: Db;
 let transactions = true;
 /** What MongoDB holds right now, per collection: id → the document as JSON. */
@@ -57,7 +65,7 @@ export async function connect(): Promise<Data> {
   const data = emptyData();
   for (const name of COLLECTIONS) {
     const docs = await mdb.collection(name).find().toArray();
-    (data as any)[name] = docs.map(({ _id, ...rest }) => ({ id: _id, ...rest }));
+    (data as any)[name] = docs.map(({ _id, ...rest }) => plain({ id: _id, ...rest }, name));
     saved.set(name, new Map((data as any)[name].map((d: any) => [String(d.id), JSON.stringify(d)])));
   }
   return data;

@@ -3,7 +3,9 @@
 
 export type TierId = 'A' | 'B' | 'C' | 'D';
 export interface Tier { id: TierId; tier: TierId; rate_bps: number; value_min: number; value_max: number; risk_min: number; risk_max: number }
-export interface Perk { id: string; name: string; cost_cents: number; worth_cents: number; active: boolean }
+export interface Perk { id: string; name: string; cost_cents: number; worth_cents: number; active: boolean;
+  /** How accepting the perk changes the contract. Left out, it is read from the perk's name (perkTreatment in server/revenue-views.ts). */
+  accounting?: 'consideration_payable' | 'added_obligation' | 'payment_terms' | 'none' }
 export interface Policy { id: 1; required_conditions: string[]; banned_actions: string[]; max_plan_installments: number | null; max_plan_days: number | null; updated_at: string }
 export interface MandateBody { tier: TierId; perk_budget_cents: number; allowed_perks: string[]; offer_condition: string[]; payment_plan: null | { max_installments: number; max_days: number }; banned: string[] }
 export interface Mandate { id: string; invoice_id: string; assessment_id: string; tier: TierId; rate_bps: number; budget_cents: number; body: MandateBody; created_at: string }

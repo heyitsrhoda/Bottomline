@@ -41,11 +41,11 @@ CREATE TABLE sales_orders (
   id                    TEXT PRIMARY KEY,          -- e.g. SO-1042
   customer_id           TEXT NOT NULL REFERENCES customers (id),
   title                 TEXT NOT NULL,
-  contract_type         TEXT NOT NULL CHECK (contract_type IN ('subscription', 'usage', 'services', 'mixed')),
+  contract_type         TEXT NOT NULL CHECK (contract_type IN ('subscription', 'usage', 'services', 'mixed', 'supply', 'supply_services')),
   signed_on             DATE NOT NULL,
   effective_on          DATE NOT NULL,
   term_months           INTEGER NOT NULL CHECK (term_months > 0),
-  billing_frequency     TEXT NOT NULL CHECK (billing_frequency IN ('monthly', 'quarterly', 'semiannual', 'annual', 'milestone')),
+  billing_frequency     TEXT NOT NULL CHECK (billing_frequency IN ('monthly', 'quarterly', 'semiannual', 'annual', 'milestone', 'on_delivery')),
   payment_terms         TEXT NOT NULL DEFAULT 'Net 30',
   -- Fixed consideration. Variable consideration is described, and stays out of the price while it is constrained.
   transaction_price_cents BIGINT NOT NULL CHECK (transaction_price_cents > 0),

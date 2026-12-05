@@ -6,6 +6,9 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { connect, persist, wipe, dbName, type Data } from './db.ts';
 import { seed } from './seed.ts';
+import { generateContracts } from './contracts.ts';
+import { ymd } from './core.ts';
+const core0Today = () => ymd(new Date());
 import { makeCore } from './core.ts';
 import { makeViews } from './views.ts';
 import { makeRevenueViews } from './revenue-views.ts';
@@ -18,9 +21,9 @@ import { buildMandate } from '../lib/rules.ts';
 const PUBLIC = join(dirname(fileURLToPath(import.meta.url)), '..', 'public');
 const PAGES = ['index', 'negotiation', 'mandates', 'customers', 'customer', 'sales-order', 'invoices', 'audit-log'];
 const db: Data = await connect();
-if (!db.customers.length) { Object.assign(db, seed()); await persist(db); console.log('  Empty database: demo data loaded from db/seed.sql.'); }
+if (!db.customers.length) { Object.assign(db, seed(new Date(), env.seedData)); await persist(db); console.log(`  Empty database: ${env.seedData} demo data loaded.`); }
 // A database seeded before contracts existed: add the demo sales orders and link the invoices to them.
-if (!db.sales_orders.length) { const s = seed(); db.sales_orders = s.sales_orders; db.performance_obligations = s.performance_obligations; for (const i of db.invoices) i.sales_order_id ??= s.invoices.find((x) => x.id === i.id)?.sales_order_id ?? null; await persist(db); }
+if (!db.sales_orders.length) { const made = generateContracts(db, core0Today()); await persist(db); console.log(`  No contracts in the database: generated ${made.sales_orders} sales orders and ${made.performance_obligations} performance obligations from the invoices.`); }
 const commit = () => { void persist(db); };
 const core = makeCore(db, commit);
 const views = makeViews(db, core), revenue = makeRevenueViews(db, core);
@@ -122,7 +125,7 @@ createServer(async (req, res) => {
     if (POST && path === '/api/attacks/run') return json(res, 200, await runAttackSuite(core, db, commit));
     m = path.match(/^\/api\/customers\/([\w-]+)\/news$/);
     if (POST && m) { if (!db.customers.some((c) => c.id === m![1])) return json(res, 404, { error: 'No such customer.' }); return json(res, 200, { source: modes().news, news_flags: await core.refreshNews(m[1]) }); }
-    if (POST && path === '/api/reset') { await persist(db); await wipe(); for (const k of Object.keys(db)) (db as any)[k] = []; Object.assign(db, seed()); await persist(db); return json(res, 200, { toast: 'Demo data restored.' }); }
+    if (POST && path === '/api/reset') { await persist(db); await wipe(); for (const k of Object.keys(db)) (db as any)[k] = []; Object.assign(db, seed(new Date(), env.seedData)); await persist(db); return json(res, 200, { toast: 'Demo data restored.' }); }
 
     // ----- conversation API: the plug point for the AI agent and the voice layer -----
     m = path.match(/^\/api\/conversations\/([\w-]+)$/);

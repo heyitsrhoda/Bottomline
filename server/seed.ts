@@ -1,13 +1,16 @@
 // Demo data. The source is db/seed.sql (written to match the design screens): this file reads its INSERT statements
 // and turns them into MongoDB documents, so the two can never drift apart. The seed's "today" is 2026-12-05; every
 // date is shifted by the same number of days so the demo always looks current.
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { COLLECTIONS, emptyData, type Data } from './db.ts';
 import { DAY_MS } from '../lib/rules.ts';
+import { generateContracts } from './contracts.ts';
 
-const SEED_SQL = join(dirname(fileURLToPath(import.meta.url)), '..', 'db', 'seed.sql');
+const DB_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'db');
+/** 'design' is db/seed.sql, written to match the design screens. 'construction' is db/seed-construction.sql: Halden Supply as a building-materials supplier, 50 customers. */
+export type Dataset = 'design' | 'construction';
 const JSON_COLUMNS = new Set(['required_conditions', 'banned_actions', 'evidence', 'body', 'args']);
 /** Column defaults from db/schema.sql for the columns the INSERTs leave out. */
 const DEFAULTS: Record<string, Record<string, unknown>> = {
@@ -51,7 +54,7 @@ export function parseInserts(sql: string): { table: string; rows: Record<string,
   return out;
 }
 
-export function seed(now = new Date()): Data {
+export function seed(now = new Date(), dataset: Dataset = 'design'): Data {
   const d = emptyData();
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const shift = Math.round((today.getTime() - new Date(2026, 11, 5).getTime()) / DAY_MS);
@@ -66,7 +69,7 @@ export function seed(now = new Date()): Data {
   };
   const dates = (v: unknown): unknown => Array.isArray(v) ? v.map(dates) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, dates(x)])) : date(v);
 
-  for (const { table, rows } of parseInserts(readFileSync(SEED_SQL, 'utf8'))) {
+  for (const { table, rows } of parseInserts(readFileSync(join(DB_DIR, dataset === 'construction' ? 'seed-construction.sql' : 'seed.sql'), 'utf8'))) {
     if (!(COLLECTIONS as readonly string[]).includes(table)) throw new Error(`db/seed.sql inserts into an unknown table: ${table}`);
     for (const r of rows) {
       const doc: Record<string, unknown> = { ...DEFAULTS[table], ...r };
@@ -80,10 +83,18 @@ export function seed(now = new Date()): Data {
   // Not in db/seed.sql, but on the Customers screen: each customer's record of past promises.
   const past = (customer: string, invoice: string, kept: number, broken: number) => {
     for (let k = 0; k < kept + broken; k++) {
-      const pay_by = date(`2026-${String(6 + k).padStart(2, '0')}-15`) as string, inv = d.invoices.find((i) => i.id === invoice)!;
+      const pay_by = date(`2026-${String(6 + k).padStart(2, '0')}-15`) as string, inv = d.invoices.find((i) => i.id === invoice);
+      if (!inv) return;
       d.promises.push({ id: `prm_hist_${customer}_${k + 1}`, invoice_id: invoice, conversation_id: null, amount_cents: inv.amount_cents, pay_by, status: k < kept ? 'kept' : 'broken', recorded_at: date(`2026-${String(6 + k).padStart(2, '0')}-08 10:00:00`) as string, resolved_at: `${pay_by}T17:00:00.000Z`, memory_synced_at: null });
     }
   };
   past('brightline', 'INV-2052', 3, 0); past('kestrel', 'INV-2011', 2, 0); past('mesa', 'INV-2024', 1, 1); past('lumen', 'INV-2030', 1, 1); past('oakhurst', 'INV-1987', 0, 2);
+  if (dataset === 'construction') {
+    // What each invoice was for ("materials, job") is only in the MongoDB mock files; the contracts are built from it.
+    const mock = join(DB_DIR, 'mock', 'invoices.json');
+    if (existsSync(mock)) { const about = new Map<string, string>((JSON.parse(readFileSync(mock, 'utf8')) as any[]).map((x) => [x._id, x.description])); for (const i of d.invoices) if (about.has(i.id)) (i as any).description = about.get(i.id); }
+  }
+  // A data set without contracts gets them generated from its customers and invoices.
+  if (!d.sales_orders.length) generateContracts(d, ymd(today));
   return d;
 }

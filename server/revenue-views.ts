@@ -6,13 +6,26 @@ import type { Data, Invoice, SalesOrder } from './db.ts';
 import { dayLabel, ymd, type Core } from './core.ts';
 import { env } from './services.ts';
 import { addDays, addMonths, draftJournal, monthOf, satisfied, schedule, type Modification, type Pob } from '../lib/revenue.ts';
-import { daysBetween, short, type Offer } from '../lib/rules.ts';
+import { daysBetween, short, type Offer, type Perk } from '../lib/rules.ts';
+import { allocate } from '../lib/revenue.ts';
 
-const TYPE = { subscription: 'Subscription', usage: 'Usage', services: 'Services', mixed: 'Subscription and services' } as const;
-const FREQ = { monthly: 'Monthly in advance', quarterly: 'Quarterly in advance', semiannual: 'Semi-annually in advance', annual: 'Annually in advance', milestone: 'On milestones' } as const;
-const STEP = { monthly: 1, quarterly: 3, semiannual: 6, annual: 12, milestone: 3 } as const;
+const TYPE = { subscription: 'Subscription', usage: 'Usage', services: 'Services', mixed: 'Subscription and services', supply: 'Materials supply', supply_services: 'Materials supply and services' } as const;
+const FREQ = { monthly: 'Monthly in advance', quarterly: 'Quarterly in advance', semiannual: 'Semi-annually in advance', annual: 'Annually in advance', milestone: 'On milestones', on_delivery: 'On each delivery' } as const;
+const STEP = { monthly: 1, quarterly: 3, semiannual: 6, annual: 12, milestone: 3, on_delivery: 1 } as const;
 const long = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 const monthLabel = (ym: string) => new Date(ym + '-15T12:00:00').toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+
+/**
+ * How accepting a perk changes the contract. A perk can say so itself (`accounting`); otherwise it is read from
+ * the name, so a perk added on the Mandates screen is treated without any code change:
+ *   new payment terms → no revenue effect; a credit, rebate or something free → consideration payable to the
+ *   customer; a service → an added performance obligation; anything else → no revenue effect, flagged for review.
+ */
+export function perkTreatment(perk: Pick<Perk, 'name' | 'accounting'>): { kind: 'consideration_payable' | 'added_obligation' | 'payment_terms' | 'none'; months: number } {
+  const n = perk.name.toLowerCase(), months = /\b(year|annual|12 months)\b/.test(n) ? 12 : /\bquarter|3 months\b/.test(n) ? 3 : /\bmonth\b/.test(n) ? 1 : 3;
+  const kind = perk.accounting ?? (/\bnet[- ]?\d+|\bterms\b|\bextended payment/.test(n) ? 'payment_terms' : /\bcredits?\b|\bfree\b|\brebate|\bwaive/.test(n) ? 'consideration_payable' : /\bpriority\b|\bsupport\b|\bdispatch\b|\bservice\b|\btraining\b|\bonboarding\b|\bdedicated\b/.test(n) ? 'added_obligation' : 'none');
+  return { kind, months };
+}
 
 export function makeRevenueViews(db: Data, core: Core) {
   const today = () => core.today();
@@ -34,9 +47,10 @@ export function makeRevenueViews(db: Data, core: Core) {
       for (const offer of db.offers.filter((x) => x.mandate_id === m.id && x.status === 'committed' && x.verdict === 'approved')) {
         const on = ymd(new Date(offer.created_at)), perk = db.perks.find((p) => p.id === offer.perk_id);
         let mod: Modification;
-        if (offer.perk_id === 'platform_credits' && perk) mod = { id: offer.id, on, kind: 'price_change', delta_cents: -perk.worth_cents, label: `${short(perk.worth_cents)} platform credit` };
-        else if (offer.perk_id === 'priority_support' && perk) mod = { id: offer.id, on, kind: 'add_pob', label: 'Priority support, one quarter', pob: { id: `pob_${offer.id}`, description: 'Priority support, one quarter', distinct: true, ssp_cents: perk.worth_cents, pattern: 'over_time', start_on: on, end_on: addDays(addMonths(on, 3), -1) } };
-        else mod = { id: offer.id, on, kind: 'terms', label: offer.kind === 'payment_plan' ? 'Payment plan' : perk?.name ?? offer.kind };
+        const how = perk ? perkTreatment(perk) : null, name = perk?.name ?? '';
+        if (perk && how!.kind === 'consideration_payable') mod = { id: offer.id, on, kind: 'price_change', delta_cents: -perk.worth_cents, label: /^\$/.test(name) ? name : `${name} (${short(perk.worth_cents)})` };
+        else if (perk && how!.kind === 'added_obligation') mod = { id: offer.id, on, kind: 'add_pob', label: name, pob: { id: `pob_${offer.id}`, description: name, distinct: true, ssp_cents: perk.worth_cents, pattern: 'over_time', start_on: on, end_on: addDays(addMonths(on, how!.months), -1) } };
+        else mod = { id: offer.id, on, kind: 'terms', label: offer.kind === 'payment_plan' ? 'Payment plan' : name || offer.kind };
         out.push({ offer, invoice: inv, mod });
       }
     }
@@ -49,6 +63,9 @@ export function makeRevenueViews(db: Data, core: Core) {
     const left = tp - actual.reduce((s, b) => s + b.cents, 0);
     if (left === 0) return actual;
     if (left < 0) return [...actual, { on: creditOn ?? today(), cents: left, planned: false }];
+    // Billed on delivery: the rest is invoiced as each remaining delivery is made, in proportion to its price.
+    const deliveries = o.billing_frequency === 'on_delivery' ? db.performance_obligations.filter((p) => p.sales_order_id === o.id && p.is_distinct && p.pattern === 'point_in_time' && p.start_on > today()).sort((a, b) => a.start_on.localeCompare(b.start_on)) : [];
+    if (deliveries.length) { const parts = allocate(left, deliveries.map((p) => p.ssp_cents)); return [...actual, ...deliveries.map((p, k) => ({ on: p.start_on, cents: parts[k], planned: true }))]; }
     const dates: string[] = [], end = endOf(o);
     for (let k = 1; k * STEP[o.billing_frequency] < o.term_months + STEP[o.billing_frequency]; k++) { const d = addMonths(o.effective_on, k * STEP[o.billing_frequency]); if (d > today() && d <= end) dates.push(d); }
     if (!dates.length) dates.push(addDays(today(), 30) <= end ? addDays(today(), 30) : end > today() ? end : addDays(today(), 30));
@@ -88,14 +105,15 @@ export function makeRevenueViews(db: Data, core: Core) {
     const o = id ? order(id) : db.sales_orders[0];
     if (!o) throw new Error('No sales orders.');
     const c = core.customer(o.customer_id), f = figures(o), a = assessmentOf(c.id), tp0 = o.transaction_price_cents, tp = f.now.tp_cents;
-    const termsMod = f.acc.find((x) => x.mod.kind === 'terms' && x.offer.perk_id === 'net_60');
+    const termsMod = f.acc.find((x) => x.mod.kind === 'terms' && x.offer.kind === 'perk' && db.perks.some((p) => p.id === x.offer.perk_id && perkTreatment(p).kind === 'payment_terms'));
+    const termsNow = termsMod ? db.perks.find((p) => p.id === termsMod.offer.perk_id)!.name : null;
 
     // ----- 1. Performance obligations -----
     const sspTotal = f.now.lines.reduce((s, l) => s + l.ssp_cents, 0);
     const pobs = f.now.lines.map((l, i) => {
       const was = f.before.lines.find((b) => b.pob_id === l.pob_id), src = db.performance_obligations.find((p) => p.id === l.pob_id);
       const rec = l.distinct ? f.now.recognized_by_pob(l.pob_id, today()) : 0;
-      return { id: l.pob_id, n: i + 1, description: l.description, distinct: l.distinct, bundled_label: l.distinct ? null : `Combined with POB ${f.now.lines.findIndex((x) => x.pob_id === l.bundled_into) + 1}`, ssp_cents: l.distinct ? l.ssp_cents : null, ssp_basis: l.added_by ? 'Worth to the customer, perk catalogue' : src?.ssp_basis ?? null,
+      return { id: l.pob_id, n: i + 1, description: l.description, distinct: l.distinct, bundled_label: l.distinct ? null : `Combined with POB ${f.now.lines.findIndex((x) => x.pob_id === l.bundled_into) + 1}`, ssp_cents: l.distinct ? l.ssp_cents : null, ssp_basis: l.added_by ? 'Perk catalogue, worth to the customer' : src?.ssp_basis ?? null,
         allocated_cents: l.distinct ? l.allocated_cents : null, allocated_was_cents: l.distinct && was && was.allocated_cents !== l.allocated_cents ? was.allocated_cents : null, share_pct: l.distinct && sspTotal ? Math.round((l.ssp_cents / sspTotal) * 1000) / 10 : null,
         pattern: l.pattern, pattern_label: l.pattern === 'over_time' ? 'Over time, straight-line' : 'Point in time', start_label: long(l.start_on), end_label: l.pattern === 'over_time' ? long(l.end_on) : null,
         pct_satisfied: Math.round(satisfied(l, today()) * 100), recognized_cents: rec, remaining_cents: l.distinct ? l.allocated_cents - rec : null, added_by_agent: Boolean(l.added_by) };
@@ -128,9 +146,10 @@ export function makeRevenueViews(db: Data, core: Core) {
         summary = `${e.label} added as a new performance obligation at no charge, unrecognized consideration re-allocated over the remaining obligations.`;
         treatment = 'A distinct service added without a matching increase in price is not a separate contract (ASC 606-10-25-12). The consideration not yet recognized is allocated to the remaining obligations, including the new one, at relative standalone selling prices, and recognized prospectively (606-10-25-13(a)).';
       } else {
-        rows.push(x.offer.perk_id === 'net_60' ? { label: 'Payment terms', before: o.payment_terms, after: 'Net 60 on the next three invoices' } : { label: 'Terms', before: 'As contracted', after: e.label });
-        summary = `${x.offer.perk_id === 'net_60' ? 'Payment terms extended to Net 60 on the next three invoices' : e.label + ' granted'}, no change to revenue.`;
-        treatment = 'Payment terms only. No significant financing component: payment falls within one year of transfer (practical expedient, ASC 606-10-32-18). Transaction price, allocation and schedule are unchanged.';
+        const isTerms = perk ? perkTreatment(perk).kind === 'payment_terms' : x.offer.kind === 'payment_plan';
+        rows.push(isTerms ? { label: 'Payment terms', before: o.payment_terms, after: e.label } : { label: 'Terms', before: 'As contracted', after: e.label });
+        summary = `${isTerms ? `Payment terms changed: ${e.label}` : e.label + ' granted'}, no change to revenue.`;
+        treatment = isTerms ? 'Payment terms only. No significant financing component: payment falls within one year of transfer (practical expedient, ASC 606-10-32-18). Transaction price, allocation and schedule are unchanged.' : 'No rule matched this perk, so no revenue effect is assumed. An accountant should confirm how it is treated; set the perk\'s accounting treatment to change this.';
       }
       const paid = x.invoice.status === 'paid', met = paid && (!x.offer.pay_by || x.invoice.paid_on! <= x.offer.pay_by);
       return { id: x.offer.id, n: i + 1, when: x.offer.created_at, when_label: `${dayLabel(x.offer.created_at)}, ${new Date(x.offer.created_at).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}`, title: e.label, kind: e.kind, summary, toast: `Updated by agent: ${summary}`, rows, treatment,
@@ -185,7 +204,7 @@ export function makeRevenueViews(db: Data, core: Core) {
 
     return { ...base(),
       order: { id: o.id, title: o.title, status: o.status, type_label: TYPE[o.contract_type], customer: { id: c.id, name: c.name, href: `customer.html?id=${encodeURIComponent(c.id)}`, tier: a?.tier ?? null }, seller: env.business, customer_signatory: o.customer_signatory, seller_signatory: o.seller_signatory,
-        signed_label: long(o.signed_on), effective_label: long(o.effective_on), end_label: long(endOf(o)), term_label: `${o.term_months} months`, billing_label: FREQ[o.billing_frequency], payment_terms: o.payment_terms, payment_terms_now: termsMod ? 'Net 60 on the next three invoices' : null,
+        signed_label: long(o.signed_on), effective_label: long(o.effective_on), end_label: long(endOf(o)), term_label: `${o.term_months} months`, billing_label: FREQ[o.billing_frequency], payment_terms: o.payment_terms, payment_terms_now: termsNow,
         tp_cents: tp, tp_was_cents: tp !== tp0 ? tp0 : null, variable_consideration: o.variable_consideration, pdf_url: `/api/contracts/${encodeURIComponent(o.id)}.pdf` },
       summary: { tp_cents: tp, billed_cents: f.billed, recognized_cents: f.recognized, deferred_cents: f.deferred, unbilled_cents: tp - f.billed, open_ar_cents: f.open_ar, overdue_cents: f.overdue },
       pobs: { rows: pobs, totals: { ssp_cents: sspTotal, allocated_cents: allocated, allocated_was_cents: tp !== tp0 ? tp0 : null, recognized_cents: f.recognized, remaining_cents: allocated - f.recognized } },
