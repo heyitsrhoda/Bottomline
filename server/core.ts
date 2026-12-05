@@ -411,7 +411,9 @@ export function makeCore(db: Data, commit: () => void) {
     const c = conversation(conversationId), inv = invoice(c.invoice_id), m = ensureMandate(inv);
     if (!alreadyStored) addMessage(c.id, 'customer', customerText);
     if (c.owner === 'human' || c.status === 'paused') return { replied: false, why: c.owner === 'human' ? 'A person owns this conversation.' : 'The agent is paused.' };
-    const t = customerText.toLowerCase(), payBy = ymd(new Date(Date.now() + 6 * DAY_MS)), by = weekdayLabel(payBy), amount = money(inv.amount_cents);
+    // One pay-by date per invoice: a perk already on the table (for example the one picked before a call) sets it for the rest.
+    const standing = db.offers.find((o) => o.mandate_id === m.id && (o.status === 'on_offer' || o.status === 'committed') && o.pay_by && o.pay_by >= today())?.pay_by;
+    const t = customerText.toLowerCase(), payBy = standing ?? ymd(new Date(Date.now() + 6 * DAY_MS)), by = weekdayLabel(payBy), amount = money(inv.amount_cents);
     const allowed = db.perks.filter((p) => m.body.allowed_perks.includes(p.id));
     const taken = () => db.offers.filter((o) => o.mandate_id === m.id && (o.status === 'on_offer' || o.status === 'committed'));
     const said: string[] = [];
