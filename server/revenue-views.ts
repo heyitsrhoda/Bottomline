@@ -213,11 +213,35 @@ export function makeRevenueViews(db: Data, core: Core) {
       changes: changes.reverse() };
   }
 
+  /** One invoice, as a document: who it bills, what for, what is still owed, and what the agent has done about it. */
+  function invoice(id: string) {
+    const i = db.invoices.find((x) => x.id === id);
+    if (!i) throw new Error(`No invoice ${id}.`);
+    const c = core.customer(i.customer_id), o = db.sales_orders.find((x) => x.id === i.sales_order_id), m = core.mandateOf(i.id), conv = core.conversationOf(i.id);
+    const overdue = isOverdue(i), days = overdue ? daysBetween(i.due_on, today()) : 0;
+    const promise = db.promises.filter((p) => p.invoice_id === i.id).sort((a, b) => b.recorded_at.localeCompare(a.recorded_at))[0];
+    const approval = m ? db.approvals.find((x) => x.mandate_id === m.id && x.status === 'open') : undefined;
+    const offers = m ? db.offers.filter((x) => x.mandate_id === m.id && x.verdict === 'approved' && (x.status === 'on_offer' || x.status === 'committed')) : [];
+    const log = db.audit_log.filter((e) => e.invoice_id === i.id).sort((a, b) => b.logged_at.localeCompare(a.logged_at)).slice(0, 8);
+    const words = (s: string) => { const t = s.replace(/_/g, ' '); return t[0].toUpperCase() + t.slice(1); };
+    return { ...base(), invoice: {
+      id: i.id, seller: env.business, customer: { id: c.id, name: c.name, contact: [c.contact_name, c.contact_title].filter(Boolean).join(', '), email: c.contact_email },
+      sales_order: o ? { id: o.id, title: o.title, href: `sales-order.html?id=${encodeURIComponent(o.id)}#invoices` } : null,
+      description: (i as any).description ?? o?.title ?? 'Goods and services', issued_label: long(i.issued_on), due_label: long(i.due_on), terms_label: `Net ${daysBetween(i.issued_on, i.due_on)}`,
+      amount_cents: i.amount_cents, paid_cents: i.status === 'paid' ? i.amount_cents : 0, balance_cents: i.status === 'open' ? i.amount_cents : 0, paid_label: i.paid_on ? long(i.paid_on) : null,
+      status: i.status === 'paid' ? 'paid' : overdue ? 'overdue' : 'open', status_label: i.status === 'paid' ? 'Paid' : overdue ? `${days} days overdue` : `Due in ${daysBetween(today(), i.due_on)} days`,
+      collection: approval ? 'Waiting on a person' : promise?.status === 'open' ? `Promise to pay ${short(promise.amount_cents)} by ${dayLabel(promise.pay_by)}` : i.status === 'paid' ? 'Collected' : overdue ? (conv?.owner === 'human' ? 'With a person' : conv?.status === 'paused' ? 'Agent paused' : conv?.call_at ? `Call scheduled ${dayLabel(conv.call_at)}` : 'With the agent') : 'Not yet due',
+      mandate: m ? { tier: m.tier, budget_cents: core.budget(m).budget_cents, used_cents: core.budget(m).used_cents } : null,
+      perks: offers.map((x) => ({ name: db.perks.find((p) => p.id === x.perk_id)?.name ?? x.kind, status: x.status === 'committed' ? 'Committed' : 'On offer', condition: x.condition_type === 'autopay' ? 'if autopay is set up' : x.pay_by ? `if paid by ${dayLabel(x.pay_by)}` : '' })),
+      activity: log.map((e) => ({ when: `${dayLabel(e.logged_at)}, ${new Date(e.logged_at).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}`, who: words(e.source), what: words(e.action), result: words(e.result), detail: e.reason })),
+      negotiation_href: m ? `negotiation.html?invoice=${encodeURIComponent(i.id)}` : null } };
+  }
+
   /** What the contract PDF prints. */
   function contract(id: string) {
     const o = order(id), c = core.customer(o.customer_id), pobs = pobsOf(o), list = pobs.filter((p) => p.distinct).reduce((s, p) => s + p.ssp_cents, 0);
     return { order: o, customer: c, seller: env.business, end_on: endOf(o), pobs, list_cents: list, type_label: TYPE[o.contract_type], billing_label: FREQ[o.billing_frequency], long };
   }
 
-  return { customer, salesOrder, contract };
+  return { customer, salesOrder, invoice, contract };
 }

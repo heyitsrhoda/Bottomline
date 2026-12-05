@@ -4,81 +4,82 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bottomline: customer</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
 *{box-sizing:border-box}
-a{color:#047857}a:hover{color:#065F46}
+a{color:#D9480F}a:hover{color:#9A3412}
 button{font:inherit;letter-spacing:inherit;cursor:pointer}
 table{border-collapse:collapse}
-th,td{padding:10px 16px;text-align:left;border-bottom:1px solid #E5E5EA;vertical-align:middle;white-space:nowrap}
-th{font-size:12px;font-weight:500;color:#636366}
+th,td{padding:10px 16px;text-align:left;border-bottom:1px solid #EADFD2;vertical-align:middle;white-space:nowrap}
+th{font-size:12px;font-weight:500;color:#7A6A5D}
 
-.card{background:#FFFFFF;border:1px solid #E5E5EA;border-radius:12px}
-.muted{color:#636366}
+.card{background:#FFFDFA;border:1px solid #EADFD2;border-radius:12px}
+.muted{color:#7A6A5D}
 .num{text-align:right}
 th.num{text-align:right}
-.crumbs{display:flex;gap:6px;font-size:13px;color:#636366}
-.crumbs a{color:#636366;text-decoration:none}.crumbs a:hover{color:#047857}
+.crumbs{display:flex;gap:6px;font-size:13px;color:#7A6A5D}
+.crumbs a{color:#7A6A5D;text-decoration:none}.crumbs a:hover{color:#D9480F}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:12px}
 .tile{padding:14px 16px;display:flex;flex-direction:column;gap:2px}
-.tile .k{font-size:12px;font-weight:500;color:#636366}
+.tile .k{font-size:12px;font-weight:500;color:#7A6A5D}
 .tile .v{font-size:22px;font-weight:700;letter-spacing:-0.02em;line-height:1.2}
-.tile .s{font-size:12px;color:#636366}
-.chip{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;background:#F2F2F7;color:#48484A;white-space:nowrap}
-.chip.good{background:#E7F3EE;color:#065F46}.chip.warn{background:#FFE9D6;color:#7C2D12}.chip.note{background:#FFF4D1;color:#6B3F00}.chip.info{background:#E3EEFF;color:#1E3A8A}
-.tier{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:#1D1D1F;color:#FFFFFF;font-size:12px;font-weight:700}
+.tile .s{font-size:12px;color:#7A6A5D}
+.chip{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;background:#F3EADF;color:#5A4B40;white-space:nowrap}
+.chip.good{background:#E3F4E1;color:#1E7B34}.chip.warn{background:#FFE9D6;color:#7C2D12}.chip.note{background:#FFF4D1;color:#6B3F00}.chip.info{background:#E3EEFF;color:#1E3A8A}
+.tier{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:#2B211B;color:#FFFDFA;font-size:12px;font-weight:700}
 table.grid{width:100%}
 table.grid tbody tr:last-child td{border-bottom:0}
-table.grid tfoot td{border-top:1px solid #D1D1D6;border-bottom:0;font-weight:600;background:#FBFBFD}
+table.grid tfoot td{border-top:1px solid #DCCFC0;border-bottom:0;font-weight:600;background:#F8F0E6}
 table.grid td.wrap{white-space:normal;min-width:220px}
-tr.link{cursor:pointer}tr.link:hover td{background:#FBFBFD}
+tr.link{cursor:pointer}tr.link:hover td{background:#F8F0E6}
 tr.changed td{background:#FFFBEB}
-s.old{color:#8E8E93;font-weight:400;margin-right:6px}
-.sub{display:block;font-size:12px;color:#636366;font-weight:400}
+s.old{color:#9A8B7D;font-weight:400;margin-right:6px}
+.sub{display:block;font-size:12px;color:#7A6A5D;font-weight:400}
 .scroll{overflow-x:auto}
 </style>
+<link rel="stylesheet" href="/theme.css">
 </head>
 <body>
-<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: #F5F5F7; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, system-ui, 'Helvetica Neue', Arial, sans-serif; font-size: 14px; line-height: 1.4; letter-spacing: -0.006em; font-variant-numeric: tabular-nums">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: #FBF4EC; color: #2B211B; font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; font-size: 14px; line-height: 1.4; letter-spacing: -0.006em; font-variant-numeric: tabular-nums">
 
-<nav aria-label="Primary" style="flex: 1 0 224px; background: #FBFBFD; border-right: 1px solid #E5E5EA; padding: 16px 12px; display: flex; flex-direction: column; gap: 20px">
+<nav aria-label="Primary" style="flex: 1 0 224px; background: #F8F0E6; border-right: 1px solid #EADFD2; padding: 16px 12px; display: flex; flex-direction: column; gap: 20px">
 <div style="display: flex; align-items: center; gap: 9px; padding: 2px 8px">
-<svg aria-hidden="true" width="24" height="24" viewBox="0 0 26 26" fill="none"><rect width="26" height="26" rx="7" fill="#047857"></rect><path d="M7 12.5l4 3 7-7.5" stroke="#A7F3D0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M7 19.500h12" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"></path></svg>
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 26 26" fill="none"><rect width="26" height="26" rx="7" fill="#D9480F"></rect><path d="M7 12.5l4 3 7-7.5" stroke="#FFD9BF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M7 19.500h12" stroke="#FFFDFA" stroke-width="2.4" stroke-linecap="round"></path></svg>
 <span style="font-size: 16px; font-weight: 700; letter-spacing: -0.02em">Bottomline</span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 2px">
-<span style="font-size: 11px; font-weight: 600; color: #636366; padding: 0 10px 4px">Collect</span>
-<a href="index.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #1D1D1F; text-decoration: none; font-weight: 500">
+<span style="font-size: 11px; font-weight: 600; color: #7A6A5D; padding: 0 10px 4px">Collect</span>
+<a href="index.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #2B211B; text-decoration: none; font-weight: 500">
 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"></path></svg>
 <span style="flex-grow: 1">Worklist</span>
 </a>
-<a href="approvals.html" hidden style="display: none; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #1D1D1F; text-decoration: none; font-weight: 500">
+<a href="approvals.html" hidden style="display: none; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #2B211B; text-decoration: none; font-weight: 500">
 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 12.5l2.5 2.5 4.5-5"></path></svg>
 <span style="flex-grow: 1">Approvals</span>
-<span style="min-width: 20px; padding: 0 6px; border-radius: 999px; background: #C2410C; color: #FFFFFF; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center" hidden></span>
+<span style="min-width: 20px; padding: 0 6px; border-radius: 999px; background: #B42318; color: #FFFDFA; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center" hidden></span>
 </a>
-<a href="customers.html" aria-current="page" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; background: #E7F3EE; color: #065F46; text-decoration: none; font-weight: 600">
+<a href="customers.html" aria-current="page" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; background: #FBE3D2; color: #9A3412; text-decoration: none; font-weight: 600">
 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.6-3.5 3.2-5.5 6.5-5.5s5.9 2 6.5 5.5"></path><path d="M16 4.8a3.5 3.5 0 010 6.4M18.5 14.8c1.700.8 2.700 2.500 3 5.200"></path></svg>
 <span style="flex-grow: 1">Customers</span>
 </a>
-<a href="invoices.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #1D1D1F; text-decoration: none; font-weight: 500">
+<a href="invoices.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #2B211B; text-decoration: none; font-weight: 500">
 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"></path><path d="M9 12h7M9 16h7"></path></svg>
 <span style="flex-grow: 1">Invoices</span>
 </a>
 </div>
 <div style="display: flex; flex-direction: column; gap: 2px">
-<span style="font-size: 11px; font-weight: 600; color: #636366; padding: 0 10px 4px">Agent</span>
-<a href="mandates.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #1D1D1F; text-decoration: none; font-weight: 500">
+<span style="font-size: 11px; font-weight: 600; color: #7A6A5D; padding: 0 10px 4px">Agent</span>
+<a href="mandates.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #2B211B; text-decoration: none; font-weight: 500">
 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.500-3.200 7.800-8 9-4.800-1.200-8-4.500-8-9V6z"></path></svg>
 <span style="flex-grow: 1">Mandates</span>
 </a>
-<a href="audit-log.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #1D1D1F; text-decoration: none; font-weight: 500">
+<a href="audit-log.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #2B211B; text-decoration: none; font-weight: 500">
 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
 <span style="flex-grow: 1">Audit log</span>
 </a>
 </div>
-<div style="margin-top: auto; padding: 12px 10px 0; border-top: 1px solid #E5E5EA; font-size: 13px; font-weight: 500"></div>
+<div style="margin-top: auto; padding: 12px 10px 0; border-top: 1px solid #EADFD2; font-size: 13px; font-weight: 500"></div>
 </nav>
 
 <main style="flex: 999 1 560px; min-width: 0; padding: 24px 28px 40px; display: flex; flex-direction: column; gap: 16px">
@@ -90,7 +91,7 @@ s.old{color:#8E8E93;font-weight:400;margin-right:6px}
 </header>
 <section aria-label="Account summary" id="tiles" class="tiles"></section>
 <section class="card" style="display: flex; flex-direction: column; overflow: hidden">
-<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 12px 16px; border-bottom: 1px solid #E5E5EA">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 12px 16px; border-bottom: 1px solid #EADFD2">
 <h2 style="margin: 0; font-size: 15px; font-weight: 600">Sales orders</h2>
 <span id="count" class="muted" style="font-size: 13px"></span>
 </div>
@@ -137,7 +138,7 @@ s.old{color:#8E8E93;font-weight:400;margin-right:6px}
     setHTML($('tiles'),
       tile('Total contract value', esc(money(h.tcv_cents)), d.orders.length + (d.orders.length === 1 ? ' sales order' : ' sales orders')) +
       tile('Open AR', esc(money(h.open_ar_cents)), 'Billed ' + esc(money(h.billed_cents)) + ' to date') +
-      tile('Overdue', '<span style="color: ' + (h.overdue_cents ? '#C2410C' : 'inherit') + '">' + esc(money(h.overdue_cents)) + '</span>', h.overdue_count + (h.overdue_count === 1 ? ' invoice past due' : ' invoices past due')) +
+      tile('Overdue', '<span style="color: ' + (h.overdue_cents ? '#B42318' : 'inherit') + '">' + esc(money(h.overdue_cents)) + '</span>', h.overdue_count + (h.overdue_count === 1 ? ' invoice past due' : ' invoices past due')) +
       tile('Deferred revenue', esc(money(h.deferred_cents)), 'Recognized ' + esc(money(h.recognized_cents)) + ' to date') +
       tile('Tier', c.tier ? 'Tier ' + esc(c.tier) : DASH, c.value_score != null ? 'Value ' + c.value_score + ' · risk ' + c.risk_score + ' · promises ' + h.promises_kept + ' kept, ' + h.promises_broken + ' broken' : 'Not assessed yet'));
     $('count').textContent = d.orders.length + (d.orders.length === 1 ? ' contract' : ' contracts');
@@ -148,7 +149,7 @@ s.old{color:#8E8E93;font-weight:400;margin-right:6px}
         '<td>' + esc(o.term_label) + '<span class="sub">' + esc(o.effective_label) + ' to ' + esc(o.end_label) + '</span></td>' +
         '<td class="num" style="font-weight: 600">' + was(o.tcv_was_cents) + esc(money(o.tcv_cents)) + (o.agent_changes ? '<span class="sub">' + o.agent_changes + (o.agent_changes === 1 ? ' agent change' : ' agent changes') + '</span>' : '') + '</td>' +
         '<td class="num">' + esc(money(o.billed_cents)) + '</td><td class="num">' + esc(money(o.recognized_cents)) + '</td><td class="num">' + esc(money(o.deferred_cents)) + '</td>' +
-        '<td class="num">' + esc(money(o.open_ar_cents)) + (o.overdue_cents ? '<span class="sub" style="color: #C2410C">' + esc(money(o.overdue_cents)) + ' overdue</span>' : '') + '</td>' +
+        '<td class="num">' + esc(money(o.open_ar_cents)) + (o.overdue_cents ? '<span class="sub" style="color: #B42318">' + esc(money(o.overdue_cents)) + ' overdue</span>' : '') + '</td>' +
         '<td><span class="chip ' + (o.overdue_cents ? 'warn' : o.status === 'active' ? 'good' : '') + '">' + esc(o.status_label) + '</span></td></tr>';
     }).join('') || '<tr><td colspan="9" class="muted">No sales orders for this customer.</td></tr>');
     var t = d.totals;
@@ -159,5 +160,6 @@ s.old{color:#8E8E93;font-weight:400;margin-right:6px}
   load(); setInterval(load, 5000);
 })();
 </script>
+<script src="/ui.js"></script>
 </body>
 </html>

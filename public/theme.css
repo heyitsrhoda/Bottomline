@@ -1,0 +1,196 @@
+/* Shared look for every screen. The pages carry their own layout; this file is the component layer on top:
+   type, tables, pills, cards, controls. Loaded after each page's own <style>, so these rules win. */
+:root {
+  --page: #FBF4EC; --side: #F8F0E6; --card: #FFFDFA; --fill: #FCF7F0; --line: #EADFD2; --line-strong: #DCCFC0;
+  --ink: #2B211B; --ink-2: #5A4B40; --muted: #7A6A5D; --faint: #B5A698;
+  --accent: #D9480F; --accent-ink: #9A3412; --accent-tint: #FBE3D2;
+  --good: #1E7B34; --good-tint: #E3F4E1; --bad: #B42318;
+  --sans: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+body { background: var(--page); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+::selection { background: var(--accent-tint); }
+a { color: var(--accent); } a:hover { color: var(--accent-ink); }
+
+/* ---------- Type: quiet headings, large light figures ---------- */
+h1 { font-weight: 500 !important; letter-spacing: -0.025em !important; color: var(--ink); }
+h2 { font-weight: 500 !important; font-size: 16px !important; letter-spacing: -0.01em; color: var(--ink-2); }
+/* Headline figures on stat cards */
+span[style*="font-size: 30px"], span[style*="font-size: 26px"], span[style*="font-size: 24px"], span[style*="font-size: 22px"][style*="font-weight: 700"], .tile .v {
+  font-family: var(--sans); font-weight: 500 !important; letter-spacing: -0.03em !important; font-size: 28px !important; line-height: 1.15 !important;
+}
+.tile .k, span[style*="font-size: 12px; font-weight: 500; color"] { font-size: 13px !important; color: var(--ink-2) !important; font-weight: 500 !important; }
+.tile .s { font-family: var(--mono); font-size: 11px !important; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.tile { padding: 16px 18px !important; gap: 6px !important; }
+
+/* ---------- Sidebar ---------- */
+nav[aria-label="Primary"] { background: var(--side) !important; border-right: 1px solid var(--line) !important; }
+nav[aria-label="Primary"] > div > span[style*="font-size: 11px"] { font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 500 !important; color: var(--muted) !important; }
+nav[aria-label="Primary"] a { border-radius: 8px; transition: background 0.12s; }
+nav[aria-label="Primary"] a:not([aria-current]):hover { background: #F1E5D8; color: var(--ink) !important; }
+
+/* ---------- Cards ---------- */
+.card, section > div[style*="border-radius: 12px"], section[style*="border-radius: 12px"], aside[style*="border-radius: 12px"], div[style*="border: 1px solid"][style*="border-radius: 12px"] { border-radius: 14px !important; }
+
+/* ---------- Tables: a ruled ledger ---------- */
+table { border-collapse: separate; border-spacing: 0; }
+th, td { padding: 10px 14px; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); vertical-align: middle; }
+th:last-child, td:last-child { border-right: 0; }
+thead th { background: var(--fill); color: var(--ink-2); font-family: var(--sans); font-size: 13px; font-weight: 500; white-space: nowrap; position: sticky; top: 0; z-index: 1; }
+tbody td { font-family: var(--mono); font-size: 12.5px; color: var(--ink-2); letter-spacing: 0; }
+tbody tr:hover td { background: #FEF9F3; }
+tr.changed td, tr.changed:hover td { background: #FFF6E3 !important; }
+/* Names and links inside a table stay in the reading face */
+tbody td a, tbody td span[style*="font-weight: 500"], tbody td .sub { font-family: var(--sans); letter-spacing: -0.006em; }
+tbody td a { color: var(--ink); font-weight: 600; }
+tbody td a:hover { color: var(--accent); }
+tbody td .sub, tbody td span[style*="font-size: 12px"] { font-size: 12px; color: var(--muted); }
+tfoot td { font-family: var(--mono); font-size: 12.5px; background: var(--fill) !important; border-top: 1px solid var(--line-strong) !important; color: var(--ink); }
+s.old { color: var(--faint); }
+.scroll, div[style*="overflow-x: auto"] { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+
+/* ---------- Pills: small, uppercase, outlined ---------- */
+.chip, td span[style*="border-radius: 999px"], header span[style*="border-radius: 999px"], li span[style*="border-radius: 999px"], div > span[style*="border-radius: 999px"][style*="font-size: 12px"] {
+  font-family: var(--mono) !important; font-size: 10.5px !important; font-weight: 500 !important; text-transform: uppercase; letter-spacing: 0.05em !important;
+  padding: 3px 8px !important; border-radius: 999px; border: 1px solid color-mix(in srgb, currentColor 32%, transparent); line-height: 1.3; white-space: nowrap;
+}
+/* Count badges in the sidebar and on tabs are not pills */
+nav span[style*="border-radius: 999px"], .tabs .n { text-transform: none; border: 0 !important; }
+.tier, span[style*="width: 22px; height: 22px"] { font-family: var(--mono) !important; font-weight: 600 !important; border-radius: 6px !important; }
+
+/* ---------- Controls ---------- */
+button { font-family: var(--sans); transition: background 0.12s, border-color 0.12s, opacity 0.12s; }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+button[style*="border: 1px solid #DCCFC0"]:not(:disabled):hover { background: #F6ECE0 !important; }
+button[style*="background: #D9480F"]:not(:disabled):hover { background: #C2410C !important; }
+input, select, textarea { font-family: var(--sans); color: var(--ink); }
+input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+label[style*="border: 1px solid"] { background: var(--card) !important; }
+
+/* ---------- Tabs (sales order) ---------- */
+.tabs { border-bottom: 1px solid var(--line) !important; gap: 2px !important; }
+.tabs button { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); padding: 10px 12px !important; }
+.tabs button[aria-selected="true"] { color: var(--accent-ink) !important; border-bottom-color: var(--accent) !important; font-weight: 500 !important; }
+
+/* ---------- Definition lists and small labels ---------- */
+dt, dl.facts dt { font-family: var(--mono); font-size: 10.5px !important; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted) !important; }
+dd { font-family: var(--sans); }
+.crumbs, nav[aria-label="Breadcrumb"] { font-family: var(--mono); font-size: 11px !important; text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* ---------- Activity lists (dashboard) ---------- */
+.feed { list-style: none; margin: 0; padding: 0; }
+.feed li { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.feed li:last-child { border-bottom: 0; }
+.feed .t { font-weight: 500; color: var(--ink); }
+.feed .m { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.feed .m b { font-weight: 500; color: var(--accent); }
+.feed a.go { margin-left: auto; font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.feed .tag { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); white-space: nowrap; }
+.dot { flex: none; width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; }
+.dot.ok { background: var(--good); } .dot.flag { background: var(--accent); } .dot.no { background: var(--bad); }
+
+/* Long descriptions under a name stay on one line */
+tbody td:first-child:has(a) { min-width: 230px; }
+tbody td span[style*="font-size: 12px; color"], tbody td .sub { font-family: var(--sans); }
+tbody td div > span[style*="font-size: 12px"], tbody td > span[style*="display: block; font-size: 12px"] { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 300px; }
+
+/* Editable values (Mandates): text edits read as text, numbers stay in the ledger face */
+td [data-edit][data-kind="text"] { font-family: var(--sans); font-weight: 500; color: var(--ink); font-size: 13.5px; }
+td [data-edit] { border-bottom-color: var(--line-strong) !important; }
+td select { font-family: var(--sans) !important; border-color: var(--line-strong) !important; background: var(--card) !important; border-radius: 8px !important; }
+/* Chat bubbles from the customer */
+div[style*="border-radius: 16px; background: #F3EADF"] { background: #F3EADF !important; border: 1px solid var(--line); }
+
+/* ---------- Popups ---------- */
+.modal-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(43, 33, 27, 0.38); display: flex; align-items: flex-start; justify-content: center; padding: 5vh 20px; overflow-y: auto; backdrop-filter: blur(2px); }
+.modal { position: relative; width: 100%; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 24px 60px rgba(43, 33, 27, 0.22); font-family: var(--sans); font-size: 14px; line-height: 1.4; color: var(--ink); outline: none; }
+.modal-body { padding: 22px 24px 24px; }
+.modal-close { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink-2); font-size: 20px; line-height: 1; cursor: pointer; }
+.modal-close:hover { background: #F6ECE0; }
+.modal-loading { padding: 40px 0; text-align: center; color: var(--muted); }
+.modal-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-right: 40px; }
+.modal-title { margin: 0; font-size: 22px !important; font-weight: 500; letter-spacing: -0.025em; color: var(--ink) !important; }
+.modal-sub { font-size: 13px; color: var(--muted); margin-left: 2px; }
+.modal-label { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 3px; }
+.modal-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0; margin-top: 18px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.modal-stat { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-right: 1px solid var(--line); background: var(--fill); }
+.modal-stat:last-child { border-right: 0; }
+.modal-stat .k { font-size: 12.5px; color: var(--ink-2); font-weight: 500; }
+.modal-stat .v { font-size: 22px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.15; }
+.modal-stat .s { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.modal-section { margin-top: 20px; }
+.modal-section h3 { margin: 0 0 10px; font-size: 15px; font-weight: 500; color: var(--ink-2); }
+.modal-table { border: 1px solid var(--line); border-radius: 12px; overflow-x: auto; }
+.modal-table tbody tr:last-child td { border-bottom: 0; }
+.modal-table .num, .modal .num { text-align: right; }
+.modal-table tr.link { cursor: pointer; }
+.modal-doc { margin-top: 18px; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: #FFFFFF; }
+.modal .sub { display: block; font-size: 12px; color: var(--muted); font-weight: 400; }
+.modal .chip.good { background: var(--good-tint); color: var(--good); } .modal .chip.warn { background: #FFE9D6; color: #7C2D12; } .modal .chip.note { background: #FFF4D1; color: #6B3F00; text-transform: none; letter-spacing: 0 !important; }
+.modal .chip { display: inline-block; background: #F3EADF; color: var(--ink-2); }
+.modal .tier { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; background: var(--ink); color: var(--card); font-size: 12px; }
+
+/* ---------- Sales order: contract pane on the right, resizable ---------- */
+.split { display: flex; align-items: stretch; min-width: 0; }
+.split-left { flex: 1 1 0; min-width: 0; padding: 24px 24px 40px 28px; display: flex; flex-direction: column; gap: 16px; }
+.split-handle { flex: none; width: 9px; cursor: col-resize; position: sticky; top: 0; height: 100vh; display: flex; align-items: center; justify-content: center; background: transparent; touch-action: none; }
+.split-handle::before { content: ''; width: 3px; height: 44px; border-radius: 2px; background: var(--line-strong); transition: background 0.12s, height 0.12s; }
+.split-handle:hover::before, .split-handle.dragging::before { background: var(--accent); height: 72px; }
+.split-right { flex: none; position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; background: var(--card); border-left: 1px solid var(--line); min-width: 280px; }
+.split-right iframe { flex: 1 1 auto; border: 0; width: 100%; background: var(--page); }
+.split.dragging iframe { pointer-events: none; }
+.split.dragging { user-select: none; cursor: col-resize; }
+
+/* Unread count on the activity button */
+#activity-count { border: 0 !important; text-transform: none; padding: 0 5px !important; font-size: 11px !important; font-family: var(--sans) !important; font-weight: 700 !important; letter-spacing: 0 !important; line-height: 18px !important; }
+#activity-button[aria-expanded="true"] { background: #F6ECE0 !important; }
+
+/* ---------- Page content sits in a centred column ---------- */
+main { align-items: center; }
+main > * { width: 100%; max-width: 1320px; }
+
+/* ---------- Tabs: one row, side by side ---------- */
+.tabs { display: flex !important; flex-wrap: nowrap !important; align-items: stretch; overflow-x: auto; scrollbar-width: none; }
+.tabs button { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; flex: none; }
+.tabs .n { margin-left: 0 !important; background: #F3EADF; color: var(--ink-2); font-family: var(--mono); font-size: 10.5px; padding: 1px 6px; border-radius: 999px; }
+
+/* ---------- Mandates: tiers and perks as rows of fields, not tables ---------- */
+.rows { display: flex; flex-direction: column; }
+.rowitem { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; padding: 14px 16px; border-top: 1px solid var(--line); }
+.rowitem .field { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.rowitem .field > .lab { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.rowitem .field > .val { font-family: var(--mono); font-size: 13px; color: var(--ink); }
+.rowitem .big { font-size: 22px; font-weight: 500; letter-spacing: -0.03em; font-family: var(--sans); }
+.rowitem [data-edit] { cursor: text; border-bottom: 1px dashed var(--line-strong); }
+.rowitem [data-edit][data-kind="text"] { font-family: var(--sans); font-weight: 500; font-size: 14px; color: var(--ink); }
+.rowitem select { font-family: var(--sans); font-size: 13px; min-height: 30px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--card); max-width: 100%; }
+.rowitem .x { border: 0; background: transparent; color: var(--faint); font-size: 18px; line-height: 1; padding: 2px 6px; border-radius: 6px; }
+.rowitem .x:hover { color: var(--bad); background: #FBE2DD; }
+
+/* ---------- Sales order, Contract tab: details and document as a matched pair ---------- */
+.pair { display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px; }
+.pair > div { display: flex; }
+.pair > div > .card { flex: 1 1 auto; width: 100%; }
+dl.kvs { margin: 0; display: flex; flex-direction: column; flex: 1 1 auto; }
+dl.kvs .kv { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 16px; border-bottom: 1px solid var(--line); flex: 1 1 auto; }
+dl.kvs .kv:last-child { border-bottom: 0; }
+dl.kvs dt { flex: none; }
+dl.kvs dd { margin: 0; text-align: right; font-size: 14px; color: var(--ink); min-width: 0; }
+
+/* Mandates rows, compact */
+.rowitem { padding: 8px 16px; gap: 6px 16px; }
+.rowitem .field { gap: 1px; }
+.rowitem .field > .lab { font-size: 9.5px; }
+.rowitem .field > .val { font-size: 12.5px; }
+.rowitem .big { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+.rowitem [data-edit][data-kind="text"] { font-size: 13.5px; }
+.rowitem select { min-height: 28px; font-size: 12.5px; }
+
+/* Popups sit in the middle of the window; a tall one scrolls */
+.modal-backdrop { align-items: flex-start; padding: 24px 20px; }
+.modal { margin: auto; }   /* auto margins centre it both ways, and let a tall popup scroll from its top */
+
+/* Mandates: a perk is one line; the two cards are as tall as their content */
+#perk-rows .rowitem { flex-wrap: nowrap; }
+#perk-rows .rowitem .x { flex: none; }
+section:has(> div > #tier-rows) { align-items: start; }

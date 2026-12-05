@@ -4,60 +4,63 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bottomline: negotiation</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
 *{box-sizing:border-box}
-a{color:#047857}a:hover{color:#065F46}
+a{color:#D9480F}a:hover{color:#9A3412}
 button{font:inherit;letter-spacing:inherit;cursor:pointer}
+section[aria-label="How the budget was set"] > div:nth-child(3) { display: none !important; }
+main aside[aria-label="Audit log"] { display: none !important; }
 </style>
+<link rel="stylesheet" href="/theme.css">
 </head>
 <body>
-<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: #F5F5F7; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, system-ui, 'Helvetica Neue', Arial, sans-serif; font-size: 14px; line-height: 1.4; letter-spacing: -0.006em; font-variant-numeric: tabular-nums">
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: #FBF4EC; color: #2B211B; font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; font-size: 14px; line-height: 1.4; letter-spacing: -0.006em; font-variant-numeric: tabular-nums">
 
-<nav aria-label="Primary" style="flex: 1 0 224px; background: #FBFBFD; border-right: 1px solid #E5E5EA; padding: 16px 12px; display: flex; flex-direction: column; gap: 20px">
+<nav aria-label="Primary" style="flex: 1 0 224px; background: #F8F0E6; border-right: 1px solid #EADFD2; padding: 16px 12px; display: flex; flex-direction: column; gap: 20px">
 <div style="display: flex; align-items: center; gap: 9px; padding: 2px 8px">
-<svg aria-hidden="true" width="24" height="24" viewBox="0 0 26 26" fill="none"><rect width="26" height="26" rx="7" fill="#047857"></rect><path d="M7 12.5l4 3 7-7.5" stroke="#A7F3D0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M7 19.500h12" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"></path></svg>
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 26 26" fill="none"><rect width="26" height="26" rx="7" fill="#D9480F"></rect><path d="M7 12.5l4 3 7-7.5" stroke="#FFD9BF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M7 19.500h12" stroke="#FFFDFA" stroke-width="2.4" stroke-linecap="round"></path></svg>
 <span style="font-size: 16px; font-weight: 700; letter-spacing: -0.02em">Bottomline</span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 2px">
-<span style="font-size: 11px; font-weight: 600; color: #636366; padding: 0 10px 4px">Collect</span>
-<a href="index.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; background: #E7F3EE; color: #065F46; text-decoration: none; font-weight: 600">
+<span style="font-size: 11px; font-weight: 600; color: #7A6A5D; padding: 0 10px 4px">Collect</span>
+<a href="index.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; background: #FBE3D2; color: #9A3412; text-decoration: none; font-weight: 600">
 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"></path></svg>
 <span style="flex-grow: 1">Worklist</span>
 </a>
-<a href="approvals.html" hidden style="display: none; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #1D1D1F; text-decoration: none; font-weight: 500">
+<a href="approvals.html" hidden style="display: none; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #2B211B; text-decoration: none; font-weight: 500">
 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 12.5l2.5 2.5 4.5-5"></path></svg>
 <span style="flex-grow: 1">Approvals</span>
-<span style="min-width: 20px; padding: 0 6px; border-radius: 999px; background: #C2410C; color: #FFFFFF; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center" hidden></span>
+<span style="min-width: 20px; padding: 0 6px; border-radius: 999px; background: #B42318; color: #FFFDFA; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center" hidden></span>
 </a>
-<a href="customers.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #1D1D1F; text-decoration: none; font-weight: 500">
+<a href="customers.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #2B211B; text-decoration: none; font-weight: 500">
 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.6-3.5 3.2-5.5 6.5-5.5s5.9 2 6.5 5.5"></path><path d="M16 4.8a3.5 3.5 0 010 6.4M18.5 14.8c1.700.8 2.700 2.500 3 5.200"></path></svg>
 <span style="flex-grow: 1">Customers</span>
 </a>
-<a href="invoices.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #1D1D1F; text-decoration: none; font-weight: 500">
+<a href="invoices.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #2B211B; text-decoration: none; font-weight: 500">
 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"></path><path d="M9 12h7M9 16h7"></path></svg>
 <span style="flex-grow: 1">Invoices</span>
 </a>
 </div>
 <div style="display: flex; flex-direction: column; gap: 2px">
-<span style="font-size: 11px; font-weight: 600; color: #636366; padding: 0 10px 4px">Agent</span>
-<a href="mandates.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #1D1D1F; text-decoration: none; font-weight: 500">
+<span style="font-size: 11px; font-weight: 600; color: #7A6A5D; padding: 0 10px 4px">Agent</span>
+<a href="mandates.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #2B211B; text-decoration: none; font-weight: 500">
 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.500-3.200 7.800-8 9-4.800-1.200-8-4.500-8-9V6z"></path></svg>
 <span style="flex-grow: 1">Mandates</span>
 </a>
-<a href="audit-log.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #1D1D1F; text-decoration: none; font-weight: 500">
+<a href="audit-log.html" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: #2B211B; text-decoration: none; font-weight: 500">
 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
 <span style="flex-grow: 1">Audit log</span>
 </a>
 </div>
-<div style="margin-top: auto; padding: 12px 10px 0; border-top: 1px solid #E5E5EA; font-size: 13px; font-weight: 500"></div>
+<div style="margin-top: auto; padding: 12px 10px 0; border-top: 1px solid #EADFD2; font-size: 13px; font-weight: 500"></div>
 </nav>
 
 <main style="flex: 999 1 560px; min-width: 0; padding: 20px 28px 40px; display: flex; flex-direction: column; gap: 16px">
 
 <header style="display: flex; flex-direction: column; gap: 8px">
-<nav aria-label="Breadcrumb" style="display: flex; gap: 6px; font-size: 13px; color: #636366">
+<nav aria-label="Breadcrumb" style="display: flex; gap: 6px; font-size: 13px; color: #7A6A5D">
 <a href="index.html" style="font-weight: 500">Worklist</a>
 <span aria-hidden="true">/</span>
 <span></span>
@@ -65,37 +68,37 @@ button{font:inherit;letter-spacing:inherit;cursor:pointer}
 <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
 <h1 style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em"></h1>
-<span style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 6px; background: #1D1D1F; color: #FFFFFF; font-size: 12px; font-weight: 700"></span>
+<span style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 6px; background: #2B211B; color: #FFFDFA; font-size: 12px; font-weight: 700"></span>
 <span style="display: inline-block; padding: 2px 9px; border-radius: 999px; background: #FFF4D1; color: #6B3F00; font-size: 12px; font-weight: 600"></span>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
-<button type="button" style="min-height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid #D1D1D6; background: #FFFFFF; color: #1D1D1F; font-weight: 500">Pause</button>
-<button type="button" style="min-height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid #047857; background: #047857; color: #FFFFFF; font-weight: 600">Take over</button>
-<button type="button" id="call-now" style="min-height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid #D1D1D6; background: #FFFFFF; color: #1D1D1F; font-weight: 500">Call now</button>
-<button type="button" id="call-schedule" style="min-height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid #D1D1D6; background: #FFFFFF; color: #1D1D1F; font-weight: 500">Schedule call</button>
+<button type="button" style="min-height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid #DCCFC0; background: #FFFDFA; color: #2B211B; font-weight: 500">Pause</button>
+<button type="button" style="min-height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid #D9480F; background: #D9480F; color: #FFFDFA; font-weight: 600">Take over</button>
+<button type="button" id="call-now" style="min-height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid #DCCFC0; background: #FFFDFA; color: #2B211B; font-weight: 500">Call now</button>
+<button type="button" id="call-schedule" style="min-height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid #DCCFC0; background: #FFFDFA; color: #2B211B; font-weight: 500">Schedule call</button>
 </div>
 </div>
 <dl style="margin: 0; display: flex; flex-wrap: wrap; gap: 6px 28px">
-<div style="display: flex; flex-direction: column"><dt style="font-size: 12px; color: #636366">Invoice</dt><dd style="margin: 0; font-weight: 600"></dd></div>
-<div style="display: flex; flex-direction: column"><dt style="font-size: 12px; color: #636366">Amount</dt><dd style="margin: 0; font-weight: 600"></dd></div>
-<div style="display: flex; flex-direction: column"><dt style="font-size: 12px; color: #636366">Due</dt><dd style="margin: 0; font-weight: 600"></dd></div>
-<div style="display: flex; flex-direction: column"><dt style="font-size: 12px; color: #636366">Overdue</dt><dd style="margin: 0; font-weight: 600"></dd></div>
+<div style="display: flex; flex-direction: column"><dt style="font-size: 12px; color: #7A6A5D">Invoice</dt><dd style="margin: 0; font-weight: 600"></dd></div>
+<div style="display: flex; flex-direction: column"><dt style="font-size: 12px; color: #7A6A5D">Amount</dt><dd style="margin: 0; font-weight: 600"></dd></div>
+<div style="display: flex; flex-direction: column"><dt style="font-size: 12px; color: #7A6A5D">Due</dt><dd style="margin: 0; font-weight: 600"></dd></div>
+<div style="display: flex; flex-direction: column"><dt style="font-size: 12px; color: #7A6A5D">Overdue</dt><dd style="margin: 0; font-weight: 600"></dd></div>
 </dl>
 </header>
 
-<section id="call-row" aria-label="Phone call" hidden style="display: none; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 14px; background: #FFFFFF; border: 1px solid #E5E5EA; border-radius: 12px; font-size: 13px"></section>
+<section id="call-row" aria-label="Phone call" hidden style="display: none; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 14px; background: #FFFDFA; border: 1px solid #EADFD2; border-radius: 12px; font-size: 13px"></section>
 
 <section id="approval" aria-label="Decision waiting on you" hidden></section>
 
 <section aria-label="How the budget was set" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 12px">
 
-<div style="background: #FFFFFF; border: 1px solid #E5E5EA; border-radius: 12px; padding: 16px 16px 8px; display: flex; flex-direction: column; gap: 12px">
+<div style="background: #FFFDFA; border: 1px solid #EADFD2; border-radius: 12px; padding: 16px 16px 8px; display: flex; flex-direction: column; gap: 12px">
 <h2 style="margin: 0; font-size: 14px; font-weight: 600">Assessment</h2>
 <div style="display: flex; flex-direction: column; gap: 8px"></div>
 <div style="display: flex; flex-direction: column"></div>
 </div>
 
-<div style="background: #FFFFFF; border: 1px solid #E5E5EA; border-radius: 12px; padding: 16px 16px 8px; display: flex; flex-direction: column; gap: 12px">
+<div style="background: #FFFDFA; border: 1px solid #EADFD2; border-radius: 12px; padding: 16px 16px 8px; display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px">
 <h2 style="margin: 0; font-size: 14px; font-weight: 600">Mandate</h2>
 <a href="mandates.html" style="font-size: 13px; font-weight: 500">Rules</a>
@@ -104,34 +107,34 @@ button{font:inherit;letter-spacing:inherit;cursor:pointer}
 <div style="display: flex; flex-direction: column"></div>
 </div>
 
-<div style="background: #1D1D1F; color: #F5F5F7; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
-<h2 style="margin: 0; font-family: ui-monospace, 'SF Mono', SFMono-Regular, 'JetBrains Mono', Menlo, monospace; font-size: 12px; font-weight: 500; letter-spacing: 0; color: #A1A1A6">mandate.json</h2>
-<div style="font-family: ui-monospace, 'SF Mono', SFMono-Regular, 'JetBrains Mono', Menlo, monospace; font-size: 12px; line-height: 1.7; letter-spacing: 0; overflow-wrap: anywhere"></div>
+<div style="background: #2B211B; color: #FBF4EC; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace; font-size: 12px; font-weight: 500; letter-spacing: 0; color: #A8998B">mandate.json</h2>
+<div style="font-family: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace; font-size: 12px; line-height: 1.7; letter-spacing: 0; overflow-wrap: anywhere"></div>
 </div>
 
 </section>
 
 <section style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px">
 
-<div style="flex: 3 1 480px; min-width: 0; background: #FFFFFF; border: 1px solid #E5E5EA; border-radius: 12px; display: flex; flex-direction: column">
-<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; padding: 12px 16px; border-bottom: 1px solid #E5E5EA">
+<div style="flex: 3 1 480px; min-width: 0; background: #FFFDFA; border: 1px solid #EADFD2; border-radius: 12px; display: flex; flex-direction: column">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; padding: 12px 16px; border-bottom: 1px solid #EADFD2">
 <h2 style="margin: 0; font-size: 14px; font-weight: 600">Conversation</h2>
-<span style="font-size: 13px; color: #636366"></span>
+<span style="font-size: 13px; color: #7A6A5D"></span>
 </div>
 
 <div style="display: flex; flex-direction: column; gap: 10px; padding: 16px"></div>
 
-<div style="display: flex; flex-direction: column; gap: 6px; padding: 12px 16px 14px; border-top: 1px solid #E5E5EA; background: #FBFBFD; border-radius: 0 0 12px 12px">
-<label for="customer-reply" style="font-size: 12px; font-weight: 600; color: #636366">Play the customer</label>
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 12px 16px 14px; border-top: 1px solid #EADFD2; background: #F8F0E6; border-radius: 0 0 12px 12px">
+<label for="customer-reply" style="font-size: 12px; font-weight: 600; color: #7A6A5D">Play the customer</label>
 <div style="display: flex; gap: 8px">
-<input id="customer-reply" type="text" placeholder="Ask for more" style="flex: 1 1 200px; min-width: 0; min-height: 36px; padding: 0 12px; border: 1px solid #D1D1D6; border-radius: 8px; background: #FFFFFF; font: inherit; color: #1D1D1F">
-<button type="button" style="flex: none; min-height: 36px; padding: 0 16px; border-radius: 8px; border: 1px solid #047857; background: #047857; color: #FFFFFF; font-weight: 600">Send</button>
+<input id="customer-reply" type="text" placeholder="Ask for more" style="flex: 1 1 200px; min-width: 0; min-height: 36px; padding: 0 12px; border: 1px solid #DCCFC0; border-radius: 8px; background: #FFFDFA; font: inherit; color: #2B211B">
+<button type="button" style="flex: none; min-height: 36px; padding: 0 16px; border-radius: 8px; border: 1px solid #D9480F; background: #D9480F; color: #FFFDFA; font-weight: 600">Send</button>
 </div>
 </div>
 </div>
 
-<aside aria-label="Audit log" style="flex: 1 1 340px; min-width: 0; background: #FFFFFF; border: 1px solid #E5E5EA; border-radius: 12px; display: flex; flex-direction: column">
-<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 12px 16px; border-bottom: 1px solid #E5E5EA">
+<aside aria-label="Audit log" style="flex: 1 1 340px; min-width: 0; background: #FFFDFA; border: 1px solid #EADFD2; border-radius: 12px; display: flex; flex-direction: column">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 12px 16px; border-bottom: 1px solid #EADFD2">
 <h2 style="margin: 0; font-size: 14px; font-weight: 600">Why it did that</h2>
 <a href="audit-log.html" style="font-size: 13px; font-weight: 500">Full log</a>
 </div>
@@ -173,7 +176,7 @@ button{font:inherit;letter-spacing:inherit;cursor:pointer}
   };
 
   var DASH = '—';
-  var MONO = "font-family: ui-monospace, 'SF Mono', SFMono-Regular, 'JetBrains Mono', Menlo, monospace; font-size: 12px; letter-spacing: 0";
+  var MONO = "font-family: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace; font-size: 12px; letter-spacing: 0";
 
   function esc(v) {
     return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
@@ -205,20 +208,20 @@ button{font:inherit;letter-spacing:inherit;cursor:pointer}
   function scoreRow(label, score, colour) {
     var has = typeof score === 'number';
     return '<div style="display: flex; align-items: center; gap: 12px">\n' +
-      '<span style="width: 40px; font-size: 13px; color: #636366">' + label + '</span>\n' +
-      '<div role="img" aria-label="' + label + ' score ' + esc(has ? score : DASH) + ' of 100" style="flex-grow: 1; height: 6px; border-radius: 3px; background: #E5E5EA; overflow: hidden"><div style="width: ' + (has ? pct(score) : 0) + '%; height: 100%; background: ' + colour + '"></div></div>\n' +
+      '<span style="width: 40px; font-size: 13px; color: #7A6A5D">' + label + '</span>\n' +
+      '<div role="img" aria-label="' + label + ' score ' + esc(has ? score : DASH) + ' of 100" style="flex-grow: 1; height: 6px; border-radius: 3px; background: #EADFD2; overflow: hidden"><div style="width: ' + (has ? pct(score) : 0) + '%; height: 100%; background: ' + colour + '"></div></div>\n' +
       '<span style="width: 24px; text-align: right; font-weight: 600">' + esc(has ? score : DASH) + '</span>\n' +
       '</div>';
   }
   function factRow(label, valueHtml) {
-    return '<div style="display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid #E5E5EA">\n' +
-      '<span style="color: #636366">' + label + '</span>\n' + valueHtml + '\n</div>';
+    return '<div style="display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid #EADFD2">\n' +
+      '<span style="color: #7A6A5D">' + label + '</span>\n' + valueHtml + '\n</div>';
   }
   function factText(v) { return '<span style="font-weight: 500">' + esc(v == null || v === '' ? DASH : v) + '</span>'; }
 
   function renderAssessment(a) {
     a = a || {};
-    setHTML(el.scores, '\n' + scoreRow('Value', a.value_score, '#1D1D1F') + '\n' + scoreRow('Risk', a.risk_score, '#8E8E93') + '\n');
+    setHTML(el.scores, '\n' + scoreRow('Value', a.value_score, '#2B211B') + '\n' + scoreRow('Risk', a.risk_score, '#9A8B7D') + '\n');
     var news = (a.news || []).map(function (n) {
       return '<a href="' + esc(href(n.url)) + '" style="font-weight: 500">' + esc(n.label) + '</a>';
     });
@@ -232,19 +235,19 @@ button{font:inherit;letter-spacing:inherit;cursor:pointer}
     var cost = esc(dollars(p.cost_cents));
     var value = p.state === 'used' ? '<span style="font-size: 13px; white-space: nowrap">' + cost + ' · used</span>'
       : p.state === 'on_offer' ? '<span style="font-size: 13px; white-space: nowrap">' + cost + ' · on offer</span>'
-      : '<span style="font-size: 13px; color: #636366; white-space: nowrap">' + cost + '</span>';
-    return '<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid #E5E5EA">\n' +
+      : '<span style="font-size: 13px; color: #7A6A5D; white-space: nowrap">' + cost + '</span>';
+    return '<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid #EADFD2">\n' +
       '<span>' + esc(p.name) + '</span>\n' + value + '\n</div>';
   }
   function ruleRow(label, value) {
-    return '<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid #E5E5EA">\n' +
-      '<span style="color: #636366">' + label + '</span>\n' +
+    return '<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid #EADFD2">\n' +
+      '<span style="color: #7A6A5D">' + label + '</span>\n' +
       '<span style="font-weight: 500">' + esc(value == null || value === '' ? DASH : value) + '</span>\n</div>';
   }
 
   function jsonValue(v) {
     if (v === null || v === undefined) return 'null';
-    if (typeof v === 'number') return '<span style="color: #6EE7B7">' + esc(v) + '</span>';
+    if (typeof v === 'number') return '<span style="color: #FFB38A">' + esc(v) + '</span>';
     if (typeof v === 'string') return esc(JSON.stringify(v));
     if (typeof v === 'boolean') return esc(v);
     if (Array.isArray(v)) return '[' + v.map(jsonValue).join(', ') + ']';
@@ -252,24 +255,24 @@ button{font:inherit;letter-spacing:inherit;cursor:pointer}
   }
   function renderMandate(m) {
     if (!m) {
-      setHTML(el.budget, '\n<span style="font-size: 12px; color: #636366">Left to offer</span>\n' +
-        '<span style="font-size: 30px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; color: #047857">' + DASH + '</span>\n');
+      setHTML(el.budget, '\n<span style="font-size: 12px; color: #7A6A5D">Left to offer</span>\n' +
+        '<span style="font-size: 30px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; color: #D9480F">' + DASH + '</span>\n');
       setHTML(el.perks, '\n' + ruleRow('Condition', null) + '\n' + ruleRow('Banned', null) + '\n');
       setHTML(el.json, '');
       return;
     }
     var width = num(m.budget_cents) > 0 ? pct(num(m.used_cents) / m.budget_cents * 100) : 0;
-    setHTML(el.budget, '\n<span style="font-size: 12px; color: #636366">Left to offer</span>\n' +
-      '<span style="font-size: 30px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; color: #047857">' + esc(money(m.left_cents)) + '</span>\n' +
-      '<div role="img" aria-label="' + esc(plain(m.used_cents)) + ' dollars of the ' + esc(plain(m.budget_cents)) + ' dollar budget used" style="margin-top: 4px; height: 6px; border-radius: 3px; background: #E5E5EA; overflow: hidden"><div style="width: ' + width + '%; height: 100%; background: #047857"></div></div>\n' +
-      '<span style="font-size: 12px; color: #636366">' + esc(dollars(m.used_cents)) + ' of ' + esc(dollars(m.budget_cents)) + ' used</span>\n');
+    setHTML(el.budget, '\n<span style="font-size: 12px; color: #7A6A5D">Left to offer</span>\n' +
+      '<span style="font-size: 30px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; color: #D9480F">' + esc(money(m.left_cents)) + '</span>\n' +
+      '<div role="img" aria-label="' + esc(plain(m.used_cents)) + ' dollars of the ' + esc(plain(m.budget_cents)) + ' dollar budget used" style="margin-top: 4px; height: 6px; border-radius: 3px; background: #EADFD2; overflow: hidden"><div style="width: ' + width + '%; height: 100%; background: #D9480F"></div></div>\n' +
+      '<span style="font-size: 12px; color: #7A6A5D">' + esc(dollars(m.used_cents)) + ' of ' + esc(dollars(m.budget_cents)) + ' used</span>\n');
     setHTML(el.perks, '\n' + (m.perks || []).map(perkRow).concat([ruleRow('Condition', m.condition_label), ruleRow('Banned', m.banned_label)]).join('\n') + '\n');
 
     var j = m.json || {};
     var keys = Object.keys(j);
     setHTML(el.json, '\n<div>{</div>\n' + keys.map(function (k, i) {
       var value = k === 'payment_plan' && j[k] == null ? '"[PLAN LIMITS]"' : jsonValue(j[k]);
-      return '<div style="padding-left: 16px"><span style="color: #A1A1A6">' + esc(JSON.stringify(k)) + ':</span> ' + value + (i < keys.length - 1 ? ',' : '') + '</div>';
+      return '<div style="padding-left: 16px"><span style="color: #A8998B">' + esc(JSON.stringify(k)) + ':</span> ' + value + (i < keys.length - 1 ? ',' : '') + '</div>';
     }).join('\n') + '\n<div>}</div>\n');
   }
 
@@ -277,38 +280,38 @@ button{font:inherit;letter-spacing:inherit;cursor:pointer}
     var label = esc(t.who) + ' · ' + esc(t.time);
     if (t.sender === 'customer') {
       return '<div style="align-self: flex-start; max-width: 76%; display: flex; flex-direction: column; gap: 3px; align-items: flex-start">\n' +
-        '<div style="padding: 9px 13px; border-radius: 16px; background: #F2F2F7">' + esc(t.body) + '</div>\n' +
-        '<span style="font-size: 12px; color: #636366">' + label + '</span>\n</div>';
+        '<div style="padding: 9px 13px; border-radius: 16px; background: #F3EADF">' + esc(t.body) + '</div>\n' +
+        '<span style="font-size: 12px; color: #7A6A5D">' + label + '</span>\n</div>';
     }
     // agent, and human ("You") which the design never shows: same side and style as Bottomline
     return '<div style="align-self: flex-end; max-width: 76%; display: flex; flex-direction: column; gap: 3px; align-items: flex-end">\n' +
-      '<div style="padding: 9px 13px; border-radius: 16px; background: #047857; color: #FFFFFF">' + esc(t.body) + '</div>\n' +
-      '<span style="font-size: 12px; color: #636366">' + label + '</span>\n</div>';
+      '<div style="padding: 9px 13px; border-radius: 16px; background: #2B211B; color: #FBF4EC">' + esc(t.body) + '</div>\n' +
+      '<span style="font-size: 12px; color: #7A6A5D">' + label + '</span>\n</div>';
   }
   var VERDICT = {
-    Approved: 'background: #E7F3EE; color: #065F46',
+    Approved: 'background: #E3F4E1; color: #1E7B34',
     Rejected: 'background: #FFE5E3; color: #7F1D1D',
-    Logged: 'background: #F2F2F7; color: #48484A'
+    Logged: 'background: #F3EADF; color: #5A4B40'
   };
   function gate(t) {
     // "Handed off" and anything else unknown reuse the neutral Logged style
     var colours = Object.prototype.hasOwnProperty.call(VERDICT, t.verdict) ? VERDICT[t.verdict] : VERDICT.Logged;
-    return '<div style="align-self: center; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; padding: 4px 12px 4px 4px; border: 1px solid #E5E5EA; border-radius: 14px; font-size: 13px">\n' +
+    return '<div style="align-self: center; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; padding: 4px 12px 4px 4px; border: 1px solid #EADFD2; border-radius: 14px; font-size: 13px">\n' +
       '<span style="padding: 2px 9px; border-radius: 999px; ' + colours + '; font-size: 12px; font-weight: 600">' + esc(t.verdict) + '</span>\n' +
       '<span style="' + MONO + '">' + esc(t.call) + '</span>\n' +
-      (t.detail ? '<span style="color: #636366">' + esc(t.detail) + '</span>\n' : '') +
+      (t.detail ? '<span style="color: #7A6A5D">' + esc(t.detail) + '</span>\n' : '') +
       '</div>';
   }
 
   function whyItem(w, last) {
     var title = String(w.title == null ? '' : w.title);
-    var colour = /^Rejected\b/.test(title) ? '; color: #B42318' : /^Approved\b/.test(title) ? '; color: #047857' : '';
+    var colour = /^Rejected\b/.test(title) ? '; color: #B42318' : /^Approved\b/.test(title) ? '; color: #1E7B34' : '';
     var ev = (w.evidence || []).map(function (e) { return '<a href="' + esc(href(e.href)) + '">' + esc(e.label) + '</a>'; }).join('');
-    return '<li style="display: flex; gap: 12px; padding: 10px 0' + (last ? '' : '; border-bottom: 1px solid #E5E5EA') + '">\n' +
-      '<span style="font-size: 12px; font-weight: 500; color: #636366">' + esc(w.n) + '</span>\n' +
+    return '<li style="display: flex; gap: 12px; padding: 10px 0' + (last ? '' : '; border-bottom: 1px solid #EADFD2') + '">\n' +
+      '<span style="font-size: 12px; font-weight: 500; color: #7A6A5D">' + esc(w.n) + '</span>\n' +
       '<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0; flex-grow: 1">\n' +
-      '<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px"><span style="font-weight: 600' + colour + '">' + esc(title) + '</span><span style="font-size: 12px; color: #636366">' + esc(w.time) + '</span></div>\n' +
-      (w.detail ? '<span style="font-size: 13px; color: #636366">' + esc(w.detail) + '</span>\n' : '') +
+      '<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px"><span style="font-weight: 600' + colour + '">' + esc(title) + '</span><span style="font-size: 12px; color: #7A6A5D">' + esc(w.time) + '</span></div>\n' +
+      (w.detail ? '<span style="font-size: 13px; color: #7A6A5D">' + esc(w.detail) + '</span>\n' : '') +
       (ev ? '<div style="display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 13px; font-weight: 500">' + ev + '</div>\n' : '') +
       '</div>\n</li>';
   }
@@ -380,7 +383,7 @@ button{font:inherit;letter-spacing:inherit;cursor:pointer}
       root.appendChild(toastEl);
     }
     toastEl.style.cssText = 'position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 10; max-width: min(520px, calc(100vw - 32px)); padding: 9px 14px; border-radius: 8px; font-size: 13px; font-weight: 500; box-shadow: 0 4px 16px rgba(0,0,0,0.16); ' +
-      (isError ? 'background: #FFE5E3; color: #7F1D1D; border: 1px solid #B42318' : 'background: #1D1D1F; color: #FFFFFF; border: 1px solid #1D1D1F');
+      (isError ? 'background: #FFE5E3; color: #7F1D1D; border: 1px solid #B42318' : 'background: #2B211B; color: #FFFDFA; border: 1px solid #2B211B');
     toastEl.textContent = String(message);
     toastEl.hidden = false;
     clearTimeout(toastTimer);
@@ -390,7 +393,7 @@ button{font:inherit;letter-spacing:inherit;cursor:pointer}
   // --- the decision waiting on a person, when the gate refused something the customer insists on ---
   var approvalBox = document.getElementById('approval'), approvalShown = null;
   function mathRow(label, cents, strong, colour) {
-    return '<div style="display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-top: 1px solid #E5E5EA' + (strong ? '; font-weight: 600' : '') + (colour ? '; color: ' + colour : '') + '"><span>' + esc(label) + '</span><span>' + (cents < 0 ? '\u2212' : '') + esc(money(Math.abs(cents))) + '</span></div>';
+    return '<div style="display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-top: 1px solid #EADFD2' + (strong ? '; font-weight: 600' : '') + (colour ? '; color: ' + colour : '') + '"><span>' + esc(label) + '</span><span>' + (cents < 0 ? '\u2212' : '') + esc(money(Math.abs(cents))) + '</span></div>';
   }
   function renderApproval(a) {
     var key = a ? a.id + '|' + a.budget.left_cents + '|' + a.budget.short_cents : null;
@@ -399,25 +402,21 @@ button{font:inherit;letter-spacing:inherit;cursor:pointer}
     if (!a) { approvalBox.hidden = true; approvalBox.innerHTML = ''; return; }
     var b = a.budget, BTN = 'min-height: 36px; padding: 0 14px; border-radius: 8px; font-weight: 600; ';
     approvalBox.hidden = false;
+    function fig(label, cents, tone) {
+      return '<span style="display: inline-flex; align-items: baseline; gap: 6px; padding: 4px 10px; border: 1px solid #EADFD2; border-radius: 8px; background: #FCF7F0; white-space: nowrap"><span style="font-family: \'Geist Mono\', ui-monospace, monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; color: #7A6A5D">' + label + '</span><span style="font-family: \'Geist Mono\', ui-monospace, monospace; font-size: 12.5px; font-weight: 500' + (tone ? '; color: ' + tone : '') + '">' + esc(money(cents)) + '</span></span>';
+    }
     approvalBox.innerHTML =
-      '<div style="background: #FFFFFF; border: 1px solid #F1C9A9; border-radius: 12px; overflow: hidden">' +
-      '<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 16px; background: #FFF6EE; border-bottom: 1px solid #F1C9A9">' +
+      '<div style="background: #FFFDFA; border: 1px solid #F1C9A9; border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 12px">' +
+      '<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px">' +
       '<span style="display: inline-block; padding: 2px 9px; border-radius: 999px; background: #FFE9D6; color: #7C2D12; font-size: 12px; font-weight: 600">Needs your decision</span>' +
       '<span style="font-weight: 600">' + esc(a.reason_label) + '</span>' +
-      '<span style="font-size: 13px; color: #636366">The gate refused this, so the agent handed it to you.</span></div>' +
-      '<div style="display: flex; flex-wrap: wrap; gap: 16px 28px; padding: 14px 16px">' +
-      '<div style="flex: 2 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 10px">' +
-      '<div><div style="font-size: 12px; color: #636366">' + esc(a.ask_by) + ' asked, ' + esc(a.ask_time) + '</div><div style="margin-top: 2px">“' + esc(a.ask) + '”</div></div>' +
-      (a.gate ? '<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px"><span style="padding: 2px 9px; border-radius: 999px; background: #FFE5E3; color: #7F1D1D; font-weight: 600; font-size: 12px">' + esc(a.gate.verdict) + '</span><span style="' + MONO + '">' + esc(a.gate.call) + '</span><span style="color: #636366">' + esc(a.gate.detail) + '</span></div>' : '') +
-      '<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #636366">Reason for your decision (required, goes in the audit log)' +
-      '<textarea id="approval-reason" rows="2" style="font: inherit; color: #1D1D1F; padding: 8px 10px; border: 1px solid #D1D1D6; border-radius: 8px; resize: vertical"></textarea></label>' +
-      '<div style="display: flex; flex-wrap: wrap; gap: 8px">' +
-      '<button type="button" data-decision="approve" style="' + BTN + 'border: 1px solid #047857; background: #047857; color: #FFFFFF">' + esc(a.approve_label) + '</button>' +
-      '<button type="button" data-decision="decline" style="' + BTN + 'border: 1px solid #D1D1D6; background: #FFFFFF; color: #1D1D1F">Decline</button>' +
-      '<button type="button" data-decision="take_over" style="' + BTN + 'border: 1px solid #D1D1D6; background: #FFFFFF; color: #1D1D1F">Take over the conversation</button></div></div>' +
-      '<div style="flex: 1 1 240px; min-width: 0; font-size: 13px"><div style="font-size: 12px; color: #636366; padding-bottom: 6px">' + esc(b.rate_label) + ' of the invoice</div>' +
-      mathRow('Perk budget', b.budget_cents) + (b.on_offer || []).map(function (o) { return mathRow(o.label, -o.cents); }).join('') + mathRow('Left to offer', b.left_cents, true) +
-      (b.ask_cents ? mathRow(b.ask_label, -b.ask_cents) : '') + (b.short_cents ? mathRow('Short by', b.short_cents, true, '#C2410C') : '') + '</div></div></div>';
+      '<span style="color: #7A6A5D">“' + esc(a.ask) + '”</span></div>' +
+      (b.budget_cents || b.ask_cents ? '<div style="display: flex; flex-wrap: wrap; gap: 6px">' + fig('Budget', b.budget_cents) + fig('Left', b.left_cents) + (b.ask_cents ? fig('Asked', b.ask_cents) : '') + (b.short_cents ? fig('Short', b.short_cents, '#B42318') : '') + '</div>' : '') +
+      '<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">' +
+      '<input id="approval-reason" type="text" placeholder="Reason (required)" aria-label="Reason for your decision" style="flex: 1 1 260px; min-width: 0; min-height: 36px; font: inherit; color: #2B211B; padding: 0 10px; border: 1px solid #DCCFC0; border-radius: 8px; background: #FFFDFA">' +
+      '<button type="button" data-decision="approve" style="' + BTN + 'border: 1px solid #D9480F; background: #D9480F; color: #FFFDFA">' + esc(a.approve_label) + '</button>' +
+      '<button type="button" data-decision="decline" style="' + BTN + 'border: 1px solid #DCCFC0; background: #FFFDFA; color: #2B211B">Decline</button>' +
+      '<button type="button" data-decision="take_over" style="' + BTN + 'border: 1px solid #DCCFC0; background: #FFFDFA; color: #2B211B">Take over</button></div></div>';
   }
   approvalBox.addEventListener('click', function (e) {
     var btn = e.target.closest('button[data-decision]');
@@ -452,13 +451,13 @@ button{font:inherit;letter-spacing:inherit;cursor:pointer}
     if (picking) {
       var soon = new Date(Date.now() + 3600000), pad = function (n) { return ('0' + n).slice(-2); };
       var local = soon.getFullYear() + '-' + pad(soon.getMonth() + 1) + '-' + pad(soon.getDate()) + 'T' + pad(soon.getHours()) + ':' + pad(soon.getMinutes());
-      parts.push('<label style="display: flex; align-items: center; gap: 8px">Call at <input type="datetime-local" id="call-when" value="' + local + '" style="font: inherit; padding: 4px 8px; border: 1px solid #D1D1D6; border-radius: 8px"></label>' +
-        '<button type="button" data-call="save" style="min-height: 30px; padding: 0 12px; border-radius: 8px; border: 1px solid #047857; background: #047857; color: #FFFFFF; font-weight: 600">Schedule</button>' +
-        '<button type="button" data-call="close" style="min-height: 30px; padding: 0 12px; border-radius: 8px; border: 1px solid #D1D1D6; background: #FFFFFF">Cancel</button>');
+      parts.push('<label style="display: flex; align-items: center; gap: 8px">Call at <input type="datetime-local" id="call-when" value="' + local + '" style="font: inherit; padding: 4px 8px; border: 1px solid #DCCFC0; border-radius: 8px"></label>' +
+        '<button type="button" data-call="save" style="min-height: 30px; padding: 0 12px; border-radius: 8px; border: 1px solid #D9480F; background: #D9480F; color: #FFFDFA; font-weight: 600">Schedule</button>' +
+        '<button type="button" data-call="close" style="min-height: 30px; padding: 0 12px; border-radius: 8px; border: 1px solid #DCCFC0; background: #FFFDFA">Cancel</button>');
     }
-    if (c.scheduled_at) parts.push('<span><span style="font-weight: 600">Call scheduled</span> for ' + esc(c.scheduled_label) + '</span><button type="button" data-call="cancel" style="border: 0; background: transparent; color: #047857; font-weight: 600; padding: 0">Cancel it</button>');
-    if (c.last) parts.push('<span style="color: #636366"><span style="font-weight: 600; color: #1D1D1F">' + esc(c.last.label) + '</span> · ' + esc(c.last.time) + (c.last.detail ? ' · ' + esc(c.last.detail) : '') + '</span>');
-    if (!c.connected && (picking || c.scheduled_at)) parts.push('<span style="color: #C2410C">The voice service is not connected, so a scheduled call will wait until it is.</span>');
+    if (c.scheduled_at) parts.push('<span><span style="font-weight: 600">Call scheduled</span> for ' + esc(c.scheduled_label) + '</span><button type="button" data-call="cancel" style="border: 0; background: transparent; color: #D9480F; font-weight: 600; padding: 0">Cancel it</button>');
+    if (c.last) parts.push('<span style="color: #7A6A5D"><span style="font-weight: 600; color: #2B211B">' + esc(c.last.label) + '</span> · ' + esc(c.last.time) + (c.last.detail ? ' · ' + esc(c.last.detail) : '') + '</span>');
+    if (!c.connected && (picking || c.scheduled_at)) parts.push('<span style="color: #B42318">The voice service is not connected, so a scheduled call will wait until it is.</span>');
     callRow.hidden = !parts.length; callRow.style.display = parts.length ? 'flex' : 'none';
     callRow.innerHTML = parts.join('');
   }
@@ -543,5 +542,6 @@ button{font:inherit;letter-spacing:inherit;cursor:pointer}
   load(false);
 })();
 </script>
+<script src="/ui.js"></script>
 </body>
 </html>

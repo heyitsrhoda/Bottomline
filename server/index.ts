@@ -57,6 +57,8 @@ createServer(async (req, res) => {
     const page = path === '/' ? 'index' : path.match(/^\/([\w-]+)\.html$/)?.[1];
     if (GET && page === 'approvals') { res.writeHead(302, { location: views.approvalTarget(url.searchParams.get('id') ?? undefined) }); return res.end(); } // approvals now live on the negotiation screen
     if (GET && page && PAGES.includes(page)) { const f = join(PUBLIC, `${page}.html`); return existsSync(f) ? send(res, 200, readFileSync(f, 'utf8')) : send(res, 404, 'Page not built yet'); }
+    if (GET && path === '/ui.js') return send(res, 200, readFileSync(join(PUBLIC, 'ui.js'), 'utf8'), 'text/javascript; charset=utf-8');
+    if (GET && path === '/theme.css') return send(res, 200, readFileSync(join(PUBLIC, 'theme.css'), 'utf8'), 'text/css; charset=utf-8');
     if (GET && path === '/app.js') return send(res, 200, readFileSync(join(PUBLIC, 'app.js'), 'utf8'), 'text/javascript; charset=utf-8');
 
     // ----- what each screen shows -----
@@ -71,6 +73,7 @@ createServer(async (req, res) => {
       if (v === 'invoices') return json(res, 200, views.invoices());
       if (v === 'customer') return json(res, 200, revenue.customer(q.get('id') ?? undefined));
       if (v === 'sales-order') return json(res, 200, revenue.salesOrder(q.get('id') ?? undefined));
+      if (v === 'invoice') return json(res, 200, revenue.invoice(q.get('id') ?? ''));
       if (v === 'audit') return json(res, 200, views.audit());
       return json(res, 404, { error: 'No such view.' });
     }

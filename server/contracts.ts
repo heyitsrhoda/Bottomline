@@ -55,7 +55,7 @@ export function generateContracts(db: Data, today: string): { sales_orders: numb
       drafts.push({ invoices: invs, pobs, order: {
         customer_id: c.id, title: job === 'Open account' ? 'Materials supply, open account' : `${job}: materials supply${serviced ? ' and dispatch' : ''}`,
         contract_type: serviced ? 'supply_services' : 'supply', signed_on: addDays(effective, -5), effective_on: effective, term_months: term, billing_frequency: 'on_delivery', payment_terms: `Net ${terms || 30}`,
-        transaction_price_cents: price, variable_consideration: h % 5 === 0 ? `Volume rebate of 2% of purchases if this job exceeds $${Math.round((price * 1.5) / 100 / 5_000) * 5_000 ? (Math.round((price * 1.5) / 100 / 5_000) * 5_000).toLocaleString('en-US') : '50,000'}. Constrained to $0: the threshold is not expected to be reached.` : null,
+        transaction_price_cents: price, variable_consideration: h % 5 === 0 ? `2% volume rebate above $${(Math.round((price * 1.5) / 100 / 5_000) * 5_000 || 50_000).toLocaleString('en-US')}. Constrained to $0.` : null,
         customer_signatory: [c.contact_name, c.contact_title].filter(Boolean).join(', ') || c.name, seller_signatory: 'Dana Whitfield, Owner', status: done && invs.every((i) => i.status === 'paid') ? 'completed' : 'active' } });
     }
   }
