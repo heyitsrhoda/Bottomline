@@ -56,6 +56,8 @@ SCENARIOS = {
     "voicemail": "You are a voicemail system. Say exactly: 'You have reached the voicemail of Jess Alvarez. Please leave a message after the tone.' then make a beep sound by saying 'beep' and stay silent.",
     "screening": "You are first a robotic Google-style call screening assistant. Immediately say: 'Hi, if you record your name and reason for calling, I'll see if this person is available.' Then listen. After the caller speaks, say only: 'Thanks. Please stay on the line while I check.' Then say nothing at all for about ten seconds. After that you become Jess Alvarez, a real person, and say in a natural human voice: 'Hello? Hi, this is Jess, who's this?' Then be friendly, say you forgot about the invoice, and agree to pay in full this Friday. Speak briefly like a real person.",
     "screening_timeout": "You are a robotic Google-style call screening assistant. Immediately say: 'Hi, if you record your name and reason for calling, I'll see if this person is available.' After the caller speaks, say only: 'Thanks. Please stay on the line while I check.' Then say nothing else for the rest of the call, no matter what.",
+    "silent": "You are Jess Alvarez of Oakline Fitness. You pick up the phone and say NOTHING at first: wait for the caller to speak and ask you something. Then answer briefly and naturally, say you forgot about the invoice and agree to pay in full this Friday.",
+    "mute": "You pick up a phone call and never say a single word, no matter what the caller says. Stay completely silent for the whole call.",
     "stop": "You are Jess Alvarez of Oakline Fitness. You are annoyed and tell the caller to stop calling you. Speak briefly like a real person.",
 }
 
